@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { useSearchParams } from 'react-router-dom'
 import AdminLayout from '../../components/layout/AdminLayout'
 import StatusBadge from '../../components/ui/StatusBadge'
@@ -133,8 +134,8 @@ export default function ManagePayments() {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10
 
-  const load = () => {
-    setLoading(true)
+  const load = (silent = false) => {
+    if (!silent) setLoading(true)
     Promise.allSettled([paymentService.getAll(), eventPaymentService.getAll()])
       .then(([bookingResult, eventResult]) => {
         // Booking payments – tampilkan error hanya jika request gagal total
@@ -179,7 +180,8 @@ export default function ManagePayments() {
       .finally(() => setLoading(false))
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(false) }, [])
+  useAutoRefresh(() => load(true), 15000)
 
   useEffect(() => {
     let data = payments

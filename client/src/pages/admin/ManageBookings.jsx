@@ -1,4 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { useSearchParams } from 'react-router-dom'
 import AdminLayout from '../../components/layout/AdminLayout'
 import StatusBadge from '../../components/ui/StatusBadge'
@@ -83,15 +84,16 @@ export default function ManageBookings() {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10
 
-  const load = () => {
-    setLoading(true)
+  const load = (silent = false) => {
+    if (!silent) setLoading(true)
     bookingService.getAll()
       .then(({ data }) => { setBookings(data.data); setFiltered(data.data) })
       .catch(() => {})
-      .finally(() => setLoading(false))
+      .finally(() => { if (!silent) setLoading(false) })
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(false) }, [])
+  useAutoRefresh(() => load(true), 15000)
 
   useEffect(() => {
     let data = bookings

@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AdminLayout from '../../components/layout/AdminLayout'
 import LoadingSpinner from '../../components/ui/LoadingSpinner'
 import { useAuth } from '../../context/AuthContext'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { reportService } from '../../services'
 import {
   FaCalendarCheck, FaMoneyBillWave, FaUsers, FaStar,
@@ -70,12 +71,19 @@ export default function AdminDashboard() {
   const [stats,   setStats]   = useState(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
+  const fetchStats = useCallback((silent = false) => {
+    if (!silent) setLoading(true)
     reportService.getDashboard()
       .then(({ data }) => setStats(data.data))
       .catch(() => {})
-      .finally(() => setLoading(false))
+      .finally(() => { if (!silent) setLoading(false) })
   }, [])
+
+  useEffect(() => {
+    fetchStats(false)
+  }, [fetchStats])
+
+  useAutoRefresh(() => fetchStats(true), 15000)
 
   if (loading) {
     return (

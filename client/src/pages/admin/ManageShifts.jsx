@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import AdminLayout from '../../components/layout/AdminLayout'
 import LoadingSpinner from '../../components/ui/LoadingSpinner'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { operatorShiftService } from '../../services'
 import { sendOperatorWaReminder } from '../../utils/whatsappHelper'
 import toast from 'react-hot-toast'
@@ -29,8 +30,8 @@ export default function ManageShifts() {
   })
   const [submitting, setSubmitting] = useState(false)
 
-  const loadData = async () => {
-    setLoading(true)
+  const loadData = async (silent = false) => {
+    if (!silent) setLoading(true)
     try {
       const res = await operatorShiftService.getAll()
       if (res.data?.success) {
@@ -39,15 +40,17 @@ export default function ManageShifts() {
         setStats(res.data.data.stats || [])
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Gagal memuat data shift operator')
+      if (!silent) toast.error(err.response?.data?.message || 'Gagal memuat data shift operator')
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }
 
   useEffect(() => {
-    loadData()
+    loadData(false)
   }, [])
+
+  useAutoRefresh(() => loadData(true), 15000)
 
   const handleCreateShift = async (e) => {
     e.preventDefault()
