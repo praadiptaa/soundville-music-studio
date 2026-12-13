@@ -152,6 +152,46 @@
 .soundwave-bar:nth-child(3) { background: #F7CF28; animation: soundwave 0.75s ease-in-out 0.22s infinite; }
 .soundwave-bar:nth-child(5) { animation: soundwave 0.75s ease-in-out 0.42s infinite; }
 
+/* Zine & Vinyl Music Animations */
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-spin {
+  animation: vinylSpin 5s linear infinite;
+}
+
+.vinyl-spin-paused {
+  animation: vinylSpin 5s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-grooves {
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #141418 0px,
+      #141418 3px,
+      #22222b 4px,
+      #141418 5px
+    );
+}
+
+@keyframes padBurst {
+  0% { opacity: 0; transform: scale(0.6) rotate(-8deg) translateY(6px); }
+  35% { opacity: 1; transform: scale(1.12) rotate(3deg) translateY(-10px); }
+  100% { opacity: 0; transform: scale(0.95) rotate(-2deg) translateY(-22px); }
+}
+
+.animate-pad-burst {
+  animation: padBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zine-card {
+  @apply bg-[#FFF8E7] text-[#0E0E11] rounded-2xl border-2 border-black shadow-[5px_5px_0_#000] transition-all duration-150;
+}
+
 /* Subtle Comic Float & Wobble Micro-Animations */
 @keyframes comicWobble {
   0%, 100% { transform: rotate(-2deg) translateY(0px); }
