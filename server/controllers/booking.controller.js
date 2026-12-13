@@ -661,23 +661,43 @@ const rescheduleBooking = async (req, res) => {
     const durasiJam     = jamSelesaiNum - jamMulaiNum;
     const total_harga   = durasiJam * parseFloat(studio?.harga_per_jam || 0);
 
-    const updatedNote = !isStaff
-      ? `[RESCHEDULED] ${catatan || booking.catatan || ''}`.trim()
-      : (catatan || booking.catatan || null);
+    if (isStaff) {
+      // Admin/Operator langsung ubah jadwal
+      const updatedNote = (catatan || booking.catatan || null);
+      await db.query(
+        `UPDATE bookings
+         SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, catatan = ?
+         WHERE id_booking = ?`,
+        [normalizedDate, jam_mulai, jam_selesai, total_harga, updatedNote, id_booking]
+      );
+    } else {
+      // Customer mengajukan reschedule: simpan jadwal baru di catatan dulu, jadwal asli tetap sampai disetujui
+      const reqPayload = JSON.stringify({
+        tanggal: normalizedDate,
+        jam_mulai,
+        jam_selesai,
+        total_harga,
+      });
+      const baseNote = String(catatan || booking.catatan || '')
+        .replace(/\[RESCHEDULE_REQ:\{[^\}]*\}\]\s*/g, '')
+        .replace(/\[RESCHEDULED\]\s*/g, '')
+        .trim();
+      const updatedNote = `[RESCHEDULED] [RESCHEDULE_REQ:${reqPayload}] ${baseNote}`.trim();
 
-    await db.query(
-      `UPDATE bookings
-       SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, catatan = ?,
-           status_booking = CASE WHEN ? THEN 'pending'::status_booking_type ELSE status_booking END,
-           created_at = CASE WHEN ? THEN CURRENT_TIMESTAMP ELSE created_at END
-       WHERE id_booking = ?`,
-      [normalizedDate, jam_mulai, jam_selesai, total_harga, updatedNote, !isStaff, !isStaff, id_booking]
-    );
+      await db.query(
+        `UPDATE bookings
+         SET catatan = ?, created_at = CURRENT_TIMESTAMP
+         WHERE id_booking = ?`,
+        [updatedNote, id_booking]
+      );
+    }
 
     const updated = await BookingModel.findById(id_booking);
     res.json({
       success: true,
-      message: 'Jadwal booking berhasil di-reschedule!',
+      message: isStaff
+        ? 'Jadwal booking berhasil di-reschedule!'
+        : 'Pengajuan reschedule terkirim! Menunggu persetujuan admin.',
       data: updated,
     });
   } catch (err) {
@@ -712,17 +732,37 @@ const decideReschedule = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Akses ditolak.' });
     }
 
-    const cleanNote = String(booking.catatan || '').replace(/\[RESCHEDULED\]\s*/g, '').trim();
+    const rawCatatan = String(booking.catatan || '');
+    const reqMatch = rawCatatan.match(/\[RESCHEDULE_REQ:(\{[^\}]*\})\]/);
+    let pendingReq = null;
+    if (reqMatch) {
+      try { pendingReq = JSON.parse(reqMatch[1]); } catch {}
+    }
+
+    const cleanNote = rawCatatan
+      .replace(/\[RESCHEDULE_REQ:\{[^\}]*\}\]\s*/g, '')
+      .replace(/\[RESCHEDULED\]\s*/g, '')
+      .trim();
+
     if (decision === 'approve') {
       const nextCatatan = `[RESCHEDULE DISETUJUI] ${cleanNote}`.trim();
-      await db.query(
-        `UPDATE bookings SET status_booking = 'confirmed', catatan = ? WHERE id_booking = ?`,
-        [nextCatatan, id_booking]
-      );
+      if (pendingReq && pendingReq.tanggal && pendingReq.jam_mulai && pendingReq.jam_selesai) {
+        await db.query(
+          `UPDATE bookings
+           SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, status_booking = 'confirmed', catatan = ?
+           WHERE id_booking = ?`,
+          [pendingReq.tanggal, pendingReq.jam_mulai, pendingReq.jam_selesai, pendingReq.total_harga ?? booking.total_harga, nextCatatan, id_booking]
+        );
+      } else {
+        await db.query(
+          `UPDATE bookings SET status_booking = 'confirmed', catatan = ? WHERE id_booking = ?`,
+          [nextCatatan, id_booking]
+        );
+      }
     } else {
       const rejectNote = note.trim();
       const nextCatatan = `[RESCHEDULE DITOLAK: ${rejectNote}] ${cleanNote}`.trim();
-      // Cukup tolak reschedule saja tanpa menolak/membatalkan booking-nya
+      // Cukup tolak reschedule saja — jadwal asli & status booking tidak berubah
       await db.query(
         `UPDATE bookings SET catatan_admin = ?, catatan = ? WHERE id_booking = ?`,
         [rejectNote, nextCatatan, id_booking]
