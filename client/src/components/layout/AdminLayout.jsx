@@ -417,12 +417,20 @@ export default function AdminLayout({ children, title }) {
                           rejected: { cls: 'badge-rejected', label: 'Ditolak' },
                           cancelled: { cls: 'badge-cancelled', label: 'Batal' },
                         }
+                        const isRescheduled = String(b.catatan || '').includes('[RESCHEDULED]')
                         const st = statusMap[b.status_booking] || statusMap.pending
                         return (
                           <div key={`${notifTab}-${b.id_booking}`} className="p-3.5 hover:bg-white/[0.03] space-y-2">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <p className="font-semibold text-xs text-white">{b.nama_studio}</p>
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <p className="font-semibold text-xs text-white">{b.nama_studio}</p>
+                                  {isRescheduled && (
+                                    <span className="px-1.5 py-0.5 rounded bg-primary-400 text-black font-mono text-[9px] font-bold uppercase border border-black">
+                                      Reschedule
+                                    </span>
+                                  )}
+                                </div>
                                 <p className="text-[11px] text-zinc-400">
                                   {b.nama_customer} · {bookingDate} ({String(b.jam_mulai).substring(0, 5)}–{String(b.jam_selesai).substring(0, 5)})
                                 </p>

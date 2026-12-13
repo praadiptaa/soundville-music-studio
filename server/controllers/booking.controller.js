@@ -541,7 +541,7 @@ const createGuestBooking = async (req, res) => {
 const getBookingNotifications = async (req, res) => {
   try {
     const [pendingRows] = await db.query(`
-      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
+      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.catatan, b.created_at,
              s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer,
              p.tipe_pembayaran, p.status_payment
       FROM bookings b
@@ -563,7 +563,7 @@ const getBookingNotifications = async (req, res) => {
     `);
 
     const [historyRows] = await db.query(`
-      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
+      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.catatan, b.created_at,
              s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer,
              p.tipe_pembayaran, p.status_payment
       FROM bookings b
@@ -661,11 +661,17 @@ const rescheduleBooking = async (req, res) => {
     const durasiJam     = jamSelesaiNum - jamMulaiNum;
     const total_harga   = durasiJam * parseFloat(studio?.harga_per_jam || 0);
 
+    const updatedNote = !isStaff
+      ? `[RESCHEDULED] ${catatan || booking.catatan || ''}`.trim()
+      : (catatan || booking.catatan || null);
+
     await db.query(
       `UPDATE bookings
-       SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, catatan = COALESCE(?, catatan)
+       SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, catatan = ?,
+           status_booking = CASE WHEN ? THEN 'pending'::status_booking_type ELSE status_booking END,
+           created_at = CASE WHEN ? THEN CURRENT_TIMESTAMP ELSE created_at END
        WHERE id_booking = ?`,
-      [normalizedDate, jam_mulai, jam_selesai, total_harga, catatan || null, id_booking]
+      [normalizedDate, jam_mulai, jam_selesai, total_harga, updatedNote, !isStaff, !isStaff, id_booking]
     );
 
     const updated = await BookingModel.findById(id_booking);
