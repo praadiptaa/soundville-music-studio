@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import AdminLayout from '../../components/layout/AdminLayout'
 import StatusBadge from '../../components/ui/StatusBadge'
 import LoadingSpinner from '../../components/ui/LoadingSpinner'
+import ReschedulePicker from '../../components/booking/ReschedulePicker'
 import { bookingService, operatorShiftService } from '../../services'
 import { sendOperatorWaReminder } from '../../utils/whatsappHelper'
 import toast from 'react-hot-toast'
@@ -488,7 +489,7 @@ export default function ManageBookings() {
       {/* Modal Cancel / Reschedule Admin */}
       {actionModal.show && actionModal.booking && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="card w-full max-w-md space-y-4">
+          <div className="card w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="font-display font-bold text-lg text-white">
                 Kelola Jadwal #{actionModal.booking.id_booking}
@@ -538,40 +539,14 @@ export default function ManageBookings() {
                   />
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-300 mb-1">Tanggal Baru *</label>
-                    <input
-                      type="date"
-                      required
-                      value={actionModal.tanggal}
-                      onChange={e => setActionModal({ ...actionModal, tanggal: e.target.value })}
-                      className="input-field"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1">Jam Mulai *</label>
-                      <input
-                        type="time"
-                        required
-                        value={actionModal.jam_mulai}
-                        onChange={e => setActionModal({ ...actionModal, jam_mulai: e.target.value })}
-                        className="input-field"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1">Jam Selesai *</label>
-                      <input
-                        type="time"
-                        required
-                        value={actionModal.jam_selesai}
-                        onChange={e => setActionModal({ ...actionModal, jam_selesai: e.target.value })}
-                        className="input-field"
-                      />
-                    </div>
-                  </div>
-                </div>
+                <ReschedulePicker
+                  studioId={actionModal.booking.id_studio}
+                  excludeBookingId={actionModal.booking.id_booking}
+                  tanggal={actionModal.tanggal}
+                  jamMulai={actionModal.jam_mulai}
+                  jamSelesai={actionModal.jam_selesai}
+                  onChange={(next) => setActionModal({ ...actionModal, ...next })}
+                />
               )}
 
               <div className="flex justify-end gap-2 pt-2">

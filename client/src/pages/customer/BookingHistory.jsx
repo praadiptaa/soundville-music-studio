@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../../components/layout/Navbar'
 import StatusBadge from '../../components/ui/StatusBadge'
 import LoadingSpinner from '../../components/ui/LoadingSpinner'
+import ReschedulePicker from '../../components/booking/ReschedulePicker'
 import { bookingService } from '../../services'
 import toast from 'react-hot-toast'
 import { FaCalendarAlt, FaClock, FaBuilding, FaArrowRight, FaInfoCircle, FaTimes } from 'react-icons/fa'
@@ -57,7 +58,7 @@ function CancelModal({ booking, onConfirm, onRescheduleDone, onCancel, isLoading
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="card max-w-md w-full p-6 space-y-4">
+      <div className="card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
         <div>
           <h2 className="font-display text-xl font-bold text-white">Reschedule / Batalkan Booking</h2>
           <p className="text-zinc-400 text-sm mt-1">
@@ -87,37 +88,18 @@ function CancelModal({ booking, onConfirm, onRescheduleDone, onCancel, isLoading
         </div>
 
         {mode === 'reschedule' ? (
-          <div className="space-y-3">
-            <div>
-              <label className="block mb-1 text-xs font-medium text-zinc-300">Tanggal Baru *</label>
-              <input
-                type="date"
-                value={tanggal}
-                onChange={e => setTanggal(e.target.value)}
-                className="input-field"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block mb-1 text-xs font-medium text-zinc-300">Jam Mulai *</label>
-                <input
-                  type="time"
-                  value={jamMulai}
-                  onChange={e => setJamMulai(e.target.value)}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="block mb-1 text-xs font-medium text-zinc-300">Jam Selesai *</label>
-                <input
-                  type="time"
-                  value={jamSelesai}
-                  onChange={e => setJamSelesai(e.target.value)}
-                  className="input-field"
-                />
-              </div>
-            </div>
-          </div>
+          <ReschedulePicker
+            studioId={booking.id_studio}
+            excludeBookingId={booking.id_booking}
+            tanggal={tanggal}
+            jamMulai={jamMulai}
+            jamSelesai={jamSelesai}
+            onChange={(next) => {
+              if (next.tanggal !== undefined) setTanggal(next.tanggal)
+              if (next.jam_mulai !== undefined) setJamMulai(next.jam_mulai)
+              if (next.jam_selesai !== undefined) setJamSelesai(next.jam_selesai)
+            }}
+          />
         ) : (
           <div>
             <label className="block mb-2 text-xs font-medium text-zinc-300">
