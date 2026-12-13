@@ -100,21 +100,49 @@ export default function AdminLayout({ children, title }) {
   const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], history: [], operators: [], upcomingShifts: [] })
   const prevCountRef = useRef(null)
   const notifRef = useRef(null)
+  const audioCtxRef = useRef(null)
+
+  const unlockAudio = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext
+      if (!AudioCtx) return
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new AudioCtx()
+      }
+      if (audioCtxRef.current.state === 'suspended') {
+        audioCtxRef.current.resume().catch(() => {})
+      }
+    } catch {
+      // Ignore audio errors
+    }
+  }
+
+  useEffect(() => {
+    window.addEventListener('pointerdown', unlockAudio, { once: true })
+    window.addEventListener('keydown', unlockAudio, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
+    }
+  }, [])
 
   const playChime = () => {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)()
+      unlockAudio()
+      const ctx = audioCtxRef.current
+      if (!ctx) return
+      const now = ctx.currentTime
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
-      osc.type = 'triangle'
-      osc.frequency.setValueAtTime(660, ctx.currentTime)
-      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1)
-      gain.gain.setValueAtTime(0.08, ctx.currentTime)
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35)
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(880, now)
+      osc.frequency.setValueAtTime(1174.66, now + 0.14)
+      gain.gain.setValueAtTime(0.25, now)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
       osc.connect(gain)
       gain.connect(ctx.destination)
-      osc.start()
-      osc.stop(ctx.currentTime + 0.35)
+      osc.start(now)
+      osc.stop(now + 0.45)
     } catch {
       // Ignore audio autoplay restrictions
     }

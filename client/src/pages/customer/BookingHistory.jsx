@@ -26,18 +26,22 @@ function CancelModal({ booking, onConfirm, onRescheduleDone, onCancel, isLoading
         return
       }
       setRescheduling(true)
+      let ok = false
       try {
         await bookingService.reschedule(booking.id_booking, {
           tanggal,
           jam_mulai: jamMulai,
           jam_selesai: jamSelesai,
         })
-        toast.success('Jadwal berhasil di-reschedule!')
-        onRescheduleDone?.()
+        ok = true
       } catch (err) {
         toast.error(err.response?.data?.message || 'Gagal reschedule jadwal')
       } finally {
         setRescheduling(false)
+      }
+      if (ok) {
+        toast.success('Jadwal berhasil di-reschedule!')
+        onRescheduleDone?.()
       }
       return
     }
