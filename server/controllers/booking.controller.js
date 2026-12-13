@@ -722,8 +722,9 @@ const decideReschedule = async (req, res) => {
     } else {
       const rejectNote = note.trim();
       const nextCatatan = `[RESCHEDULE DITOLAK: ${rejectNote}] ${cleanNote}`.trim();
+      // Cukup tolak reschedule saja tanpa menolak/membatalkan booking-nya
       await db.query(
-        `UPDATE bookings SET status_booking = 'rejected', catatan_admin = ?, catatan = ? WHERE id_booking = ?`,
+        `UPDATE bookings SET catatan_admin = ?, catatan = ? WHERE id_booking = ?`,
         [rejectNote, nextCatatan, id_booking]
       );
     }
