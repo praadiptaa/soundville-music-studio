@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { Link } from 'react-router-dom'
 import Navbar from '../../components/layout/Navbar'
 import StatusBadge from '../../components/ui/StatusBadge'
@@ -149,15 +150,17 @@ export default function BookingHistory() {
   const [isProcessing, setIsProcessing] = useState(false)
 
   useEffect(() => {
-    loadBookings()
+    loadBookings(false)
   }, [])
 
-  const loadBookings = () => {
-    setLoading(true)
+  useAutoRefresh(() => loadBookings(true), 5000)
+
+  const loadBookings = (silent = false) => {
+    if (!silent) setLoading(true)
     bookingService.getMy()
       .then(({ data }) => setBookings(data.data))
       .catch(() => {})
-      .finally(() => setLoading(false))
+      .finally(() => { if (!silent) setLoading(false) })
   }
 
   const handleCancelClick = (booking) => {

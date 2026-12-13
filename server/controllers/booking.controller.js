@@ -742,20 +742,22 @@ const decideReschedule = async (req, res) => {
     const cleanNote = rawCatatan
       .replace(/\[RESCHEDULE_REQ:\{[^\}]*\}\]\s*/g, '')
       .replace(/\[RESCHEDULED\]\s*/g, '')
+      .replace(/\[RESCHEDULE DITOLAK:[^\]]*\]\s*/g, '')
+      .replace(/\[RESCHEDULE DISETUJUI\]\s*/g, '')
       .trim();
 
     if (decision === 'approve') {
-      const nextCatatan = `[RESCHEDULE DISETUJUI] ${cleanNote}`.trim();
+      const nextCatatan = cleanNote ? `[RESCHEDULE DISETUJUI] ${cleanNote}` : '[RESCHEDULE DISETUJUI]';
       if (pendingReq && pendingReq.tanggal && pendingReq.jam_mulai && pendingReq.jam_selesai) {
         await db.query(
           `UPDATE bookings
-           SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, status_booking = 'confirmed', catatan = ?
+           SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, status_booking = 'confirmed', catatan = ?, catatan_admin = NULL
            WHERE id_booking = ?`,
           [pendingReq.tanggal, pendingReq.jam_mulai, pendingReq.jam_selesai, pendingReq.total_harga ?? booking.total_harga, nextCatatan, id_booking]
         );
       } else {
         await db.query(
-          `UPDATE bookings SET status_booking = 'confirmed', catatan = ? WHERE id_booking = ?`,
+          `UPDATE bookings SET status_booking = 'confirmed', catatan = ?, catatan_admin = NULL WHERE id_booking = ?`,
           [nextCatatan, id_booking]
         );
       }

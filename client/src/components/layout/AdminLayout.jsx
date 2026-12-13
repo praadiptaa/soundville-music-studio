@@ -98,7 +98,8 @@ export default function AdminLayout({ children, title }) {
   const [notifOpen, setNotifOpen] = useState(false)
   const [notifTab, setNotifTab] = useState('pending') // 'pending' | 'history' | 'shift'
   const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], history: [], operators: [], upcomingShifts: [] })
-  const prevCountRef = useRef(null)
+  const [unreadCount, setUnreadCount] = useState(0)
+  const seenSigRef = useRef(null)
   const notifRef = useRef(null)
   const audioCtxRef = useRef(null)
 
@@ -158,18 +159,42 @@ export default function AdminLayout({ children, title }) {
       try {
         const { data } = await bookingService.getNotifications()
         if (!active || !data?.data) return
-        const nextCount = data.data.pendingCount || 0
-        if (prevCountRef.current !== null && nextCount > prevCountRef.current) {
-          playChime()
-          toast.success(`Ada ${nextCount - prevCountRef.current} booking baru masuk!`, { duration: 5000 })
-          if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification('Soundville — Booking Baru Masuk!', {
-              body: `${nextCount} booking menunggu konfirmasi.`,
-              icon: '/logo.png',
-            })
+
+        const history = data.data.history || []
+        const sig = history
+          .map(b => `${b.id_booking}:${b.status_booking}:${String(b.catatan || '').includes('[RESCHEDULED]') ? 'R' : ''}:${b.created_at || ''}`)
+          .join('|')
+
+        if (seenSigRef.current !== null && sig !== seenSigRef.current) {
+          const prevSet = new Set(seenSigRef.current.split('|').filter(Boolean))
+          const newItems = history.filter(b => {
+            const k = `${b.id_booking}:${b.status_booking}:${String(b.catatan || '').includes('[RESCHEDULED]') ? 'R' : ''}:${b.created_at || ''}`
+            return !prevSet.has(k)
+          })
+          if (newItems.length > 0) {
+            const hasResched = newItems.some(b => String(b.catatan || '').includes('[RESCHEDULED]'))
+            playChime()
+            toast.success(
+              hasResched
+                ? `Customer mengajukan reschedule (${newItems.length})!`
+                : `Ada ${newItems.length} booking baru masuk!`,
+              { duration: 5000 }
+            )
+            setUnreadCount(prev => prev + newItems.length)
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(hasResched ? 'Soundville — Pengajuan Reschedule!' : 'Soundville — Booking Baru Masuk!', {
+                body: `${newItems.length} notifikasi baru menunggu dicek.`,
+                icon: '/logo.png',
+              })
+            }
           }
+        } else if (seenSigRef.current === null) {
+          const lastSeen = Number(localStorage.getItem('sv_notif_seen_ts') || 0)
+          const initialUnread = history.filter(b => new Date(b.created_at || 0).getTime() > lastSeen).length
+          setUnreadCount(initialUnread > 0 ? initialUnread : (data.data.pendingCount || 0))
         }
-        prevCountRef.current = nextCount
+
+        seenSigRef.current = sig
         setNotifData(data.data)
       } catch {
         // Silent fail on background poll
@@ -177,10 +202,13 @@ export default function AdminLayout({ children, title }) {
     }
 
     fetchNotifs()
-    const timer = setInterval(fetchNotifs, 20000)
+    const timer = setInterval(fetchNotifs, 5000)
+    const onFocus = () => fetchNotifs()
+    window.addEventListener('focus', onFocus)
     return () => {
       active = false
       clearInterval(timer)
+      window.removeEventListener('focus', onFocus)
     }
   }, [])
 
@@ -329,7 +357,12 @@ export default function AdminLayout({ children, title }) {
             <div className="relative" ref={notifRef}>
               <button
                 onClick={() => {
-                  setNotifOpen(!notifOpen)
+                  const nextOpen = !notifOpen
+                  setNotifOpen(nextOpen)
+                  if (nextOpen) {
+                    setUnreadCount(0)
+                    localStorage.setItem('sv_notif_seen_ts', String(Date.now()))
+                  }
                   if ('Notification' in window && Notification.permission === 'default') {
                     Notification.requestPermission().catch(() => {})
                   }
@@ -338,9 +371,9 @@ export default function AdminLayout({ children, title }) {
                 className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-[#1E1E24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-200 transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
                 <FaBell className="text-sm" />
-                {notifData.pendingCount > 0 && (
+                {unreadCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C9332B] text-white border border-black font-mono text-[10px] font-bold flex items-center justify-center animate-bounce">
-                    {notifData.pendingCount}
+                    {unreadCount}
                   </span>
                 )}
               </button>
