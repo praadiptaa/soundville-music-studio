@@ -379,7 +379,11 @@ export default function AdminLayout({ children, title }) {
                       </div>
                     ) : (
                       (notifTab === 'pending' ? notifData.recentPending : (notifData.history || [])).map((b) => {
-                        const defaultOp = notifData.operators?.[0]
+                        const bookingDate = String(b.tanggal).split('T')[0]
+                        const shiftOp = (notifData.upcomingShifts || []).find(s => s.tanggal === bookingDate)
+                        const targetOp = shiftOp
+                          ? { nama: shiftOp.nama_operator, no_hp: shiftOp.no_hp }
+                          : notifData.operators?.[0]
                         const statusMap = {
                           pending: { cls: 'badge-pending', label: 'Pending' },
                           confirmed: { cls: 'badge-confirmed', label: 'Confirmed' },
@@ -393,7 +397,7 @@ export default function AdminLayout({ children, title }) {
                               <div>
                                 <p className="font-semibold text-xs text-white">{b.nama_studio}</p>
                                 <p className="text-[11px] text-zinc-400">
-                                  {b.nama_customer} · {String(b.tanggal).split('T')[0]} ({String(b.jam_mulai).substring(0, 5)}–{String(b.jam_selesai).substring(0, 5)})
+                                  {b.nama_customer} · {bookingDate} ({String(b.jam_mulai).substring(0, 5)}–{String(b.jam_selesai).substring(0, 5)})
                                 </p>
                                 <p className="font-mono text-[10px] text-zinc-500 mt-0.5">
                                   Masuk: {formatNotifDate(b.created_at)}
@@ -403,15 +407,13 @@ export default function AdminLayout({ children, title }) {
                             </div>
 
                             <div className="flex items-center gap-2">
-                              {b.status_booking === 'pending' && (
-                                <button
-                                  onClick={() => sendOperatorReminder(b, defaultOp)}
-                                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
-                                >
-                                  <FaWhatsapp className="text-xs" />
-                                  Reminder Operator
-                                </button>
-                              )}
+                              <button
+                                onClick={() => sendOperatorReminder(b, targetOp)}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
+                              >
+                                <FaWhatsapp className="text-xs" />
+                                {shiftOp ? `Reminder ${shiftOp.nama_operator}` : 'Reminder Operator'}
+                              </button>
                               <button
                                 onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
                                 className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] text-zinc-200 text-[11px] font-medium hover:bg-white/[0.12]"
