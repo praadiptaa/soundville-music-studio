@@ -183,38 +183,31 @@ export default function AdminLayout({ children, title }) {
   }
 
   const sendOperatorReminder = (booking, operator) => {
-    const targetPhone = formatWaPhone(operator?.no_hp || '')
     const tgl = booking.tanggal ? String(booking.tanggal).split('T')[0] : '-'
     const jam = `${String(booking.jam_mulai || '').substring(0, 5)} - ${String(booking.jam_selesai || '').substring(0, 5)}`
+    const opText = operator?.nama ? ` (Piket: *${operator.nama}*)` : ''
     const msg =
-      `*REMINDER BOOKING BARU - SOUNDVILLE*\n\n` +
-      `Halo ${operator?.nama || 'Operator'}, ada booking masuk yang perlu dicek:\n` +
+      `*INFO BOOKING MASUK - SOUNDVILLE*${opText}\n\n` +
       `• Studio: *${booking.nama_studio}*\n` +
       `• Tanggal: ${tgl}\n` +
       `• Jam: ${jam}\n` +
       `• Customer: ${booking.nama_customer} (${booking.no_hp_customer || '-'})\n` +
       `• Total: Rp ${Number(booking.total_harga || 0).toLocaleString('id-ID')}\n\n` +
-      `Silakan cek panel admin/operator untuk konfirmasi ya!`
-    const url = targetPhone
-      ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+      `Mohon dicek & dikonfirmasi di panel admin ya!`
+    // Tanpa nomor tujuan agar langsung muncul pilihan Grup Kantor di WhatsApp
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer')
   }
 
   const sendShiftReminder = (shift) => {
-    const targetPhone = formatWaPhone(shift?.no_hp || '')
     const jam = `${String(shift.jam_mulai || '').substring(0, 5)} - ${String(shift.jam_selesai || '').substring(0, 5)}`
     const msg =
-      `*REMINDER SHIFT OPERATOR - SOUNDVILLE*\n\n` +
-      `Halo *${shift.nama_operator}*, mengingatkan jadwal piket/shift Anda:\n` +
+      `*REMINDER SHIFT PIKET - SOUNDVILLE*\n\n` +
+      `• Operator Piket: *${shift.nama_operator}*\n` +
       `• Tanggal: ${shift.tanggal}\n` +
       `• Jam Piket: ${jam}\n` +
       (shift.catatan ? `• Catatan: ${shift.catatan}\n` : '') +
-      `\nMohon bersiap dan konfirmasi kehadiran ya. Terima kasih!`
-    const url = targetPhone
-      ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+      `\nMohon bersiap dan konfirmasi kehadiran di grup ya. Terima kasih!`
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer')
   }
 
   useEffect(() => {
@@ -361,7 +354,7 @@ export default function AdminLayout({ children, title }) {
                                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
                               >
                                 <FaWhatsapp className="text-xs" />
-                                Reminder Shift (WA)
+                                Kirim ke Grup WA
                               </button>
                               <button
                                 onClick={() => { setNotifOpen(false); navigate('/admin/shifts') }}
@@ -412,7 +405,7 @@ export default function AdminLayout({ children, title }) {
                                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
                               >
                                 <FaWhatsapp className="text-xs" />
-                                {shiftOp ? `Reminder ${shiftOp.nama_operator}` : 'Reminder Operator'}
+                                {shiftOp ? `Grup WA (${shiftOp.nama_operator})` : 'Kirim ke Grup WA'}
                               </button>
                               <button
                                 onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
