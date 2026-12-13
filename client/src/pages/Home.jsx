@@ -3,397 +3,392 @@ import Navbar from '../components/layout/Navbar'
 import SoundwaveEqualizer from '../components/ui/SoundwaveEqualizer'
 import ScrollAnimation from '../components/ui/ScrollAnimation'
 import GoogleMap from '../components/ui/GoogleMap'
-import { FaCalendarAlt, FaBolt, FaStar, FaArrowRight, FaMapMarkerAlt, FaInstagram, FaTiktok, FaImage } from 'react-icons/fa'
+import {
+  FaArrowRight, FaMapMarkerAlt, FaInstagram, FaTiktok,
+  FaCalendarAlt, FaBolt, FaStar, FaPhoneAlt, FaClock, FaCheck
+} from 'react-icons/fa'
 
 const features = [
-  { icon: <FaCalendarAlt className="text-2xl text-primary-400" />, title: 'Booking Mudah', desc: 'Pesan studio favoritmu kapan saja dan di mana saja secara online.' },
-  { icon: <FaBolt className="text-2xl text-primary-400" />,        title: 'Jadwal Real-Time', desc: 'Cek ketersediaan jadwal studio secara langsung tanpa perlu telepon.' },
-  { icon: <FaStar className="text-2xl text-primary-400" />,        title: 'Layanan Event', desc: 'Kami juga melayani event live music, private event, dan lainnya.' },
+  {
+    num: '01',
+    icon: <FaCalendarAlt />,
+    title: 'Booking Instan',
+    desc: 'Pilih ruangan, tanggal, dan jam langsung dari browser tanpa chat bolak-balik.',
+  },
+  {
+    num: '02',
+    icon: <FaBolt />,
+    title: 'Jadwal Real-Time',
+    desc: 'Deteksi anti-bentrok otomatis. Slot yang kamu lihat selalu sinkron dengan studio.',
+  },
+  {
+    num: '03',
+    icon: <FaStar />,
+    title: 'Event & Rental',
+    desc: 'Sound system, lighting, dan produksi live music untuk gigs hingga private gathering.',
+  },
 ]
 
-/**
- * Halaman Beranda Utama (Home Page)
- * 
- * @description
- * Halaman depan publik dari Soundville Music Studio. Menampilkan hero section dengan visualizer equalizer,
- * informasi fitur studio, galeri foto studio, detail layanan event, peta lokasi Google Maps,
- * tautan ke media sosial, serta tombol pendaftaran/login.
- * 
- * @component
- * @returns {React.ReactElement} Home Page element
- */
+const marqueeItems = [
+  'RECORDING STUDIO', 'BAND REHEARSAL', 'PODCAST & VOCAL', 'LIVE EVENTS',
+  'SOUND SYSTEM RENTAL', 'MALANG, ID', 'OPEN DAILY',
+]
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-dark-900">
+    <div className="min-h-screen bg-dark-900 text-zinc-100">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage: 'url(/studio-hero.jpg)',
-            backgroundAttachment: 'fixed'
-          }}
-        />
-        
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900/30 via-dark-900 to-dark-900" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-400/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-pulse" />
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent-600/5 rounded-full blur-3xl -translate-y-1/4 -translate-x-1/4 animate-pulse" style={{animationDelay: '0.5s'}} />
-        
-        <div className="relative max-w-7xl mx-auto px-6 py-28 text-center">
-          {/* Logo Display */}
-          <img 
-            src="/logo.png" 
-            alt="Soundville Logo" 
-            className="h-40 mx-auto mb-12 object-contain animate-float drop-shadow-2xl" 
-          />
-          
-          {/* Soundwave Animation */}
-          <div className="flex justify-center mb-8">
-            <SoundwaveEqualizer active={true} />
+      {/* HERO — Editorial Gen-Z Agency × MacBook Minimalist */}
+      <section className="relative overflow-hidden bg-grid-subtle border-b border-white/[0.06]">
+        {/* Soft ambient light (safe for iOS/Android Safari, no fixed bg) */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-dark-900/20 via-dark-900/70 to-dark-900" />
+        <div className="pointer-events-none absolute top-[-120px] left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-primary-400/[0.09] blur-[120px] rounded-full" />
+
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+          {/* Status badge */}
+          <div className="inline-flex items-center gap-2.5 glass-pill mb-8">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-400" />
+            </span>
+            <span>Malang, ID · Studio & Creative Space</span>
           </div>
-          
-          <div className="inline-flex items-center gap-2 bg-primary-400/10 border border-primary-400/30 rounded-full px-4 py-2 mb-8 animate-pulse backdrop-blur-md">
-            <span className="w-2 h-2 bg-primary-400 rounded-full animate-pulse-glow" />
-            <span className="text-primary-300 text-sm font-medium">Studio Musik Profesional</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Wujudkan Musik <span className="bg-gradient-to-r from-primary-400 to-accent-600 bg-clip-text text-transparent animate-pulse-glow">Terbaikmu</span><br/>
-            <span className="text-primary-400">Bersama Soundville</span>
+
+          {/* Headline */}
+          <h1 className="font-display font-bold tracking-[-0.04em] leading-[0.98] text-[clamp(2.6rem,7.2vw,5.75rem)] text-white mb-7">
+            Sound built for<br />
+            <span className="text-primary-400">next-gen</span> creators.
           </h1>
-          
-          <p className="text-gray-300 text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-in-left" style={{animationDelay: '0.3s'}}>
-            Studio rekaman dan latihan berstandar profesional. Booking mudah, jadwal fleksibel,
-            dan layanan event lengkap untuk kebutuhan musikmu.
+
+          <p className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed font-normal">
+            Studio rekaman, ruang latihan, dan produksi event musik dengan standar akustik profesional.
+            Book slotmu dalam hitungan detik.
           </p>
-          
-          <div className="flex flex-wrap gap-4 justify-center animate-slide-in-right" style={{animationDelay: '0.6s'}}>
-            <Link to="/studios" className="btn-primary text-base px-8 py-3 flex items-center gap-2 group">
-              Lihat Studio 
-              <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+
+          {/* CTA pills */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
+            <Link to="/studios" className="btn-primary w-full sm:w-auto px-8 py-3.5 text-sm">
+              Explore Studio
+              <FaArrowRight className="text-xs" />
             </Link>
-            <Link to="/register" className="btn-secondary text-base px-8 py-3 hover:translate-y-[-2px]">
+            <Link to="/register" className="btn-secondary w-full sm:w-auto px-8 py-3.5 text-sm">
               Daftar Gratis
             </Link>
           </div>
-          
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-12 mt-20 pt-10 border-t border-primary-400/20">
-            {[['3+','Studio Tersedia'],['500+','Booking Selesai'],['100+','Customer Puas']].map(([num,label], idx) => (
-              <ScrollAnimation key={label} animation="scale-in">
-                <div className="text-center group cursor-pointer">
-                  <p className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-400 to-accent-600 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
-                    {num}
-                  </p>
-                  <p className="text-gray-400 text-sm mt-1 group-hover:text-primary-300 transition-colors">{label}</p>
-                </div>
-              </ScrollAnimation>
+
+          {/* Equalizer */}
+          <div className="flex justify-center mb-12 opacity-80">
+            <SoundwaveEqualizer active={true} />
+          </div>
+
+          {/* Minimal stats strip */}
+          <div className="grid grid-cols-3 max-w-2xl mx-auto pt-8 border-t border-white/[0.08] gap-4">
+            {[
+              ['3+', 'Studio Rooms'],
+              ['500+', 'Sessions Booked'],
+              ['24/7', 'Online Access'],
+            ].map(([num, label]) => (
+              <div key={label} className="text-center">
+                <p className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white">
+                  {num}
+                </p>
+                <p className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-zinc-500 mt-1">
+                  {label}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Mengapa Soundville?</h2>
-          <p className="text-gray-300 text-lg">Pengalaman studio terbaik dengan teknologi terkini dan layanan premium</p>
+      {/* MARQUEE TICKER */}
+      <div className="overflow-hidden border-b border-white/[0.06] bg-dark-800/50 py-3.5">
+        <div className="animate-marquee flex items-center gap-10 pr-10">
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="flex items-center gap-10 font-mono text-xs tracking-[0.2em] text-zinc-400 whitespace-nowrap">
+              {item}
+              <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
+            </span>
+          ))}
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+      </div>
+
+      {/* BENTO FEATURES */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 py-20 sm:py-28">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary-400 mb-3">Why Soundville</p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              Simple booking.<br className="hidden sm:block" /> Serious sound.
+            </h2>
+          </div>
+          <p className="text-zinc-400 text-sm sm:text-base max-w-sm">
+            Dirancang biar musisi, podcaster, dan event organizer bisa fokus berkarya tanpa ribet urusan teknis.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
           {features.map((f, idx) => (
-            <ScrollAnimation key={f.title} animation="scale-in" style={{animationDelay: `${idx * 0.2}s`}}>
-              <div className="card group hover:scale-105 cursor-pointer">
-                <div className="w-16 h-16 bg-gradient-to-br from-primary-400/20 to-accent-600/20 rounded-xl flex items-center justify-center mx-auto mb-6 group-hover:from-primary-400/40 group-hover:to-accent-600/40 transition-all">
-                  <span className="text-3xl group-hover:scale-110 transition-transform">{f.icon}</span>
+            <ScrollAnimation key={f.title} animation="scale-in" style={{ animationDelay: `${idx * 0.08}s` }}>
+              <div className="card h-full flex flex-col justify-between p-7 hover:bg-dark-800 hover:-translate-y-1 transition-all duration-300 group">
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <span className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary-400 text-lg group-hover:bg-primary-400 group-hover:text-dark-900 transition-colors duration-300">
+                      {f.icon}
+                    </span>
+                    <span className="font-mono text-xs text-zinc-600">{f.num}</span>
+                  </div>
+                  <h3 className="font-display font-semibold text-xl text-white mb-2.5">
+                    {f.title}
+                  </h3>
+                  <p className="text-zinc-400 text-sm leading-relaxed">
+                    {f.desc}
+                  </p>
                 </div>
-                <h3 className="font-semibold text-white text-lg mb-2 group-hover:text-primary-300 transition-colors">{f.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
               </div>
             </ScrollAnimation>
           ))}
         </div>
       </section>
 
-      {/* Gallery Section */}
-      <section id="studio" className="max-w-7xl mx-auto px-6 py-20 border-t border-primary-400/20">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Galeri Studio</h2>
-          <p className="text-gray-300 text-lg">Lihat penampakan interior dan fasilitas studio kami</p>
-          <p className="text-gray-400 text-sm mt-2">Untuk melihat paket harga dan booking, silakan login terlebih dahulu</p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {/* Gallery Item 1 */}
-          <ScrollAnimation animation="scale-in">
-            <div className="group relative overflow-hidden rounded-lg cursor-pointer h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-600/40 to-accent-600/40 z-10 group-hover:opacity-0 transition-opacity duration-300" />
-              <img 
-                src="/drum-set.jpg" 
-                alt="Studio Drum Set" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center">
-                <div className="text-center">
-                  <FaImage className="text-4xl text-primary-400 mx-auto mb-3" />
-                  <p className="text-white font-semibold">Set Drum</p>
-                </div>
-              </div>
-            </div>
-          </ScrollAnimation>
-
-          {/* Gallery Item 2 */}
-          <ScrollAnimation animation="scale-in" style={{animationDelay: '0.1s'}}>
-            <div className="group relative overflow-hidden rounded-lg cursor-pointer h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-600/40 to-accent-600/40 z-10 group-hover:opacity-0 transition-opacity duration-300" />
-              <img 
-                src="/guitar-set.jpg" 
-                alt="Studio Guitar Set" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center">
-                <div className="text-center">
-                  <FaImage className="text-4xl text-primary-400 mx-auto mb-3" />
-                  <p className="text-white font-semibold">Set Gitar</p>
-                </div>
-              </div>
-            </div>
-          </ScrollAnimation>
-
-          {/* Gallery Item 3 */}
-          <ScrollAnimation animation="scale-in" style={{animationDelay: '0.2s'}}>
-            <div className="group relative overflow-hidden rounded-lg cursor-pointer h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-600/40 to-accent-600/40 z-10 group-hover:opacity-0 transition-opacity duration-300" />
-              <img 
-                src="/amps.jpg" 
-                alt="Studio Amplifier & Sound System" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center">
-                <div className="text-center">
-                  <FaImage className="text-4xl text-primary-400 mx-auto mb-3" />
-                  <p className="text-white font-semibold">Amplifier & Sound System</p>
-                </div>
-              </div>
-            </div>
-          </ScrollAnimation>
-        </div>
-      </section>
-      <section className="max-w-7xl mx-auto px-6 pb-20">
-        <ScrollAnimation animation="scale-in">
-          <div className="card bg-gradient-to-r from-primary-900/50 via-dark-800 to-accent-900/30 border border-primary-400/30 text-center py-16 relative overflow-hidden group hover:border-primary-400/60">
-            {/* Animated background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary-400/10 to-accent-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            
-            <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Siap Booking Studio?</h2>
-              <p className="text-gray-300 mb-10 text-lg">Daftar sekarang dan nikmati kemudahan booking studio musik berkualitas tinggi.</p>
-              <Link to="/register" className="btn-primary text-base px-12 py-4 inline-flex items-center gap-2 group">
-                Mulai Sekarang 
-                <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+      {/* EDITORIAL GALLERY */}
+      <section id="studio" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 sm:py-24 border-t border-white/[0.06]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary-400 mb-3">Inside the Room</p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              Galeri Studio
+            </h2>
           </div>
-        </ScrollAnimation>
+          <Link to="/studios" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-primary-400 transition-colors">
+            Lihat semua ruangan & harga
+            <FaArrowRight className="text-xs" />
+          </Link>
+        </div>
+
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+          {[
+            { img: '/drum-set.jpg', label: '01 · DRUMS', title: 'Set Drum Akustik' },
+            { img: '/guitar-set.jpg', label: '02 · STRINGS', title: 'Set Gitar & Rig' },
+            { img: '/amps.jpg', label: '03 · AUDIO', title: 'Amplifier & PA' },
+          ].map((item, idx) => (
+            <ScrollAnimation key={item.title} animation="scale-in" style={{ animationDelay: `${idx * 0.08}s` }}>
+              <div className="group relative overflow-hidden rounded-3xl aspect-[4/5] bg-dark-800 border border-white/[0.07]">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/15 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-primary-400 mb-1">
+                    {item.label}
+                  </p>
+                  <p className="font-display font-semibold text-lg text-white">
+                    {item.title}
+                  </p>
+                </div>
+              </div>
+            </ScrollAnimation>
+          ))}
+        </div>
       </section>
 
-      {/* Event Section */}
-      <section id="event" className="max-w-7xl mx-auto px-6 py-20 border-t border-primary-400/20">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+      {/* EVENT SECTION */}
+      <section id="event" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 sm:py-24 border-t border-white/[0.06]">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <ScrollAnimation animation="slide-in-left">
-            <div className="space-y-6">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Layanan Event</h2>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  Selain studio booking, kami juga menyediakan layanan event musik untuk acara skala kecil hingga menengah. Mulai dari gigs intim, live akustik, open mic night, hingga private gathering dengan kualitas profesional dan harga yang terjangkau.
-                </p>
-              </div>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary-400 mb-3">Live Production</p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+                Layanan Event &<br />Sound Rental.
+              </h2>
+              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-lg">
+                Dari gigs intim, live akustik, open mic night, sampai private gathering. Tim teknis dan perlengkapan kami siap support acaramu dari soundcheck sampai selesai.
+              </p>
 
-              {/* Event Services */}
-              <div className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-3 mb-9">
                 {[
-                  { title: 'Gigs & Performances', desc: 'Pertunjukan musik live dengan sound system profesional untuk venue kecil maupun medium' },
-                  { title: 'Live Akustik', desc: 'Event akustik intim dengan setup peralatan yang sesuai untuk menciptakan suasana hangat' },
-                  { title: 'Open Mic Night', desc: 'Penyelenggaraan open mic night dengan host dan MC berpengalaman' },
-                  { title: 'Private Gathering', desc: 'Event private Anda dengan paket musik live yang dapat disesuaikan' }
-                ].map((service, idx) => (
-                  <div key={service.title} className="flex items-start gap-3 group cursor-pointer">
-                    <div className="w-8 h-8 rounded-full bg-primary-400/20 flex items-center justify-center text-primary-400 group-hover:bg-primary-400/40 flex-shrink-0">
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-white font-semibold group-hover:text-primary-300 transition-colors">{service.title}</p>
-                      <p className="text-gray-400 text-sm">{service.desc}</p>
-                    </div>
+                  'Gigs & Performances',
+                  'Live Akustik',
+                  'Open Mic Night',
+                  'Private Gathering',
+                ].map((service) => (
+                  <div key={service} className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                    <span className="w-6 h-6 rounded-full bg-primary-400/15 text-primary-400 flex items-center justify-center shrink-0 text-[10px]">
+                      <FaCheck />
+                    </span>
+                    <span className="text-sm font-medium text-zinc-200">{service}</span>
                   </div>
                 ))}
               </div>
 
-              <Link to="/event-request" className="btn-primary text-base px-8 py-3 inline-flex items-center gap-2 group hover:scale-105">
-                Request Event Sekarang
-                <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+              <Link to="/event-request" className="btn-primary px-8 py-3.5">
+                Request Event
+                <FaArrowRight className="text-xs" />
               </Link>
             </div>
           </ScrollAnimation>
 
-          {/* Visual */}
           <ScrollAnimation animation="slide-in-right">
-            <div className="relative">
-              <div className="card bg-gradient-to-br from-primary-900/50 to-accent-900/30 border border-primary-400/30 p-12 text-center group hover:border-primary-400/60 relative overflow-hidden">
-                {/* Background Image */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center opacity-30"
-                  style={{
-                    backgroundImage: 'url(/studio-hero.jpg)'
-                  }}
-                />
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-900/70 via-dark-800/70 to-accent-900/70" />
-                {/* Content */}
-                <div className="relative z-10">
-                <h3 className="text-2xl font-bold text-white mb-3">Event Musik Skala Kecil</h3>
-                <p className="text-gray-300 mb-6 text-sm">
-                  Kami spesialis dalam menyelenggarakan event musik skala kecil hingga menengah dengan detail dan kualitas profesional. Perfect untuk gigs, gathering, atau acara komunitas musik Anda.
+            <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-dark-800 aspect-[4/3] flex items-end p-7 sm:p-9">
+              <img
+                src="/studio-hero.jpg"
+                alt="Soundville Live Event"
+                className="absolute inset-0 w-full h-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent" />
+              <div className="relative z-10 max-w-md">
+                <span className="glass-pill mb-4">All-in-one Crew</span>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                  Skala kecil hingga menengah.
+                </h3>
+                <p className="text-zinc-300 text-sm leading-relaxed">
+                  Sound system, lighting, MC berpengalaman, dan paket harga transparan yang bisa disesuaikan dengan kebutuhan venue.
                 </p>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-center gap-2 text-gray-300">
-                    <span className="w-1.5 h-1.5 bg-primary-400 rounded-full"></span>
-                    Sound System & Lighting Profesional
-                  </div>
-                  <div className="flex items-center justify-center gap-2 text-gray-300">
-                    <span className="w-1.5 h-1.5 bg-primary-400 rounded-full"></span>
-                    Tim MC & Host Berpengalaman
-                  </div>
-                  <div className="flex items-center justify-center gap-2 text-gray-300">
-                    <span className="w-1.5 h-1.5 bg-primary-400 rounded-full"></span>
-                    Paket Harga Terjangkau & Fleksibel
-                  </div>
-                </div>
-                </div>
               </div>
             </div>
           </ScrollAnimation>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="max-w-7xl mx-auto px-6 py-20 border-t border-primary-400/20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Hubungi Kami</h2>
-          <p className="text-gray-300 text-lg">Temukan lokasi kami dan ikuti media sosial untuk update terbaru</p>
+      {/* CTA BANNER */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 pb-20 sm:pb-24">
+        <div className="relative overflow-hidden rounded-3xl bg-primary-400 text-dark-900 p-10 sm:p-16 text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-dark-900/70 mb-3">Ready to Jam?</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            Lock your next session.
+          </h2>
+          <p className="text-dark-900/75 text-sm sm:text-base max-w-md mx-auto mb-8">
+            Buat akun gratis dan langsung cek ketersediaan studio real-time hari ini.
+          </p>
+          <Link
+            to="/register"
+            className="inline-flex items-center justify-center gap-2 bg-dark-900 hover:bg-dark-800 text-white font-semibold text-sm px-9 py-3.5 min-h-[46px] rounded-full transition-all active:scale-[0.98]"
+          >
+            Mulai Sekarang
+            <FaArrowRight className="text-xs" />
+          </Link>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          {/* Contact Info */}
-          <ScrollAnimation animation="slide-in-left">
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-2xl font-bold text-white mb-3">Soundville Music Studio</h3>
-                <p className="text-gray-400 leading-relaxed mb-6">
-                  Kami berlokasi di Malang, Jawa Timur dengan akses mudah dari berbagai area. Studio kami dilengkapi dengan peralatan profesional dan suasana yang mendukung kreativitas musik Anda.
-                </p>
+      {/* CONTACT & SOCIALS */}
+      <section id="contact" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 border-t border-white/[0.06]">
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch mb-12">
+          <div className="card p-7 sm:p-9 flex flex-col justify-between gap-8">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary-400 mb-3">Find Us</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6">
+                Kunjungi Studio
+              </h2>
+
+              <div className="space-y-5">
+                <div className="flex items-start gap-4">
+                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary-400 shrink-0">
+                    <FaMapMarkerAlt />
+                  </span>
+                  <div>
+                    <p className="font-medium text-white text-sm">Alamat</p>
+                    <p className="text-zinc-400 text-sm mt-0.5 leading-relaxed">
+                      Jl. Bougenvile No.21A, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary-400 shrink-0">
+                    <FaPhoneAlt className="text-sm" />
+                  </span>
+                  <div>
+                    <p className="font-medium text-white text-sm">Telepon / WhatsApp</p>
+                    <a href="tel:+62851658308971" className="text-zinc-400 hover:text-primary-400 text-sm mt-0.5 inline-block transition-colors">
+                      0851-6583-0897
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary-400 shrink-0">
+                    <FaClock className="text-sm" />
+                  </span>
+                  <div>
+                    <p className="font-medium text-white text-sm">Jam Operasional</p>
+                    <p className="text-zinc-400 text-sm mt-0.5">Buka setiap hari hingga 23:00 WIB</p>
+                  </div>
+                </div>
               </div>
-
-              <div className="card bg-primary-400/10 border border-primary-400/30 p-6 space-y-4">
-                <div className="flex items-start gap-3">
-                  <FaMapMarkerAlt className="text-primary-400 text-xl mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-semibold text-white">Alamat</p>
-                    <p className="text-gray-400 text-sm">Jl. Bougenvile No.21A, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-primary-400 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.75-.25 1.02l-2.2 2.2z"/>
-                  </svg>
-                  <div>
-                    <p className="font-semibold text-white">Telepon</p>
-                    <p className="text-gray-400 text-sm"><a href="tel:+62851658308971" className="hover:text-primary-300">0851-6583-0897</a></p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-primary-400 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
-                  </svg>
-                  <div>
-                    <p className="font-semibold text-white">Jam Operasional</p>
-                    <p className="text-gray-400 text-sm">Buka – Tutup pukul 23:00</p>
-                  </div>
-                </div>
-              </div>
-
-              <a href="https://www.google.com/maps/place/SoundVille+Studio/@-7.9553895,112.6242538,17z" target="_blank" rel="noopener noreferrer" className="btn-primary w-full text-center py-3 inline-flex items-center justify-center gap-2 group hover:scale-105">
-                <FaMapMarkerAlt />
-                Lihat di Google Maps
-                <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </a>
             </div>
-          </ScrollAnimation>
 
-          {/* Map */}
-          <ScrollAnimation animation="slide-in-right">
+            <a
+              href="https://www.google.com/maps/place/SoundVille+Studio/@-7.9553895,112.6242538,17z"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary w-full"
+            >
+              <FaMapMarkerAlt className="text-xs" />
+              Buka di Google Maps
+            </a>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-white/[0.07] min-h-[300px]">
             <GoogleMap
               lat={-7.9553895}
               lng={112.6242538}
               zoom={17}
               title="Soundville Music Studio"
             />
-          </ScrollAnimation>
+          </div>
         </div>
 
-        {/* Social Media */}
-        <div className="border-t border-primary-400/20 pt-16">
-          <div className="text-center mb-12">
-            <h3 className="text-2xl font-bold text-white mb-3">Ikuti Soundville</h3>
-            <p className="text-gray-300">Dapatkan update terbaru, tips musik, dan penawaran eksklusif</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-            {/* Instagram */}
-            <a
-              href="https://www.instagram.com/soundvillemusic/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card group hover:scale-105 cursor-pointer text-center p-8 transition-all"
-            >
-              <div className="w-20 h-20 mx-auto mb-4 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white group-hover:shadow-lg group-hover:shadow-pink-500/50 transition-all">
-                <FaInstagram className="text-4xl" />
-              </div>
-              <h4 className="font-semibold text-white mb-2 text-lg">Instagram</h4>
-              <p className="text-gray-400 text-sm mb-4">@soundvillemusic</p>
-              <span className="inline-block bg-pink-500/20 text-pink-300 px-4 py-2 rounded-full text-sm group-hover:bg-pink-500/30 transition-colors">
-                Follow Kami
+        {/* Socials */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <a
+            href="https://www.instagram.com/soundvillemusic/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card p-6 flex items-center justify-between group hover:border-white/20"
+          >
+            <div className="flex items-center gap-4">
+              <span className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-xl text-white group-hover:bg-primary-400 group-hover:text-dark-900 transition-colors">
+                <FaInstagram />
               </span>
-            </a>
-
-            {/* TikTok */}
-            <a
-              href="https://www.tiktok.com/@soundville.studio4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card group hover:scale-105 cursor-pointer text-center p-8 transition-all"
-            >
-              <div className="w-20 h-20 mx-auto mb-4 rounded-xl bg-gradient-to-br from-black to-gray-800 flex items-center justify-center text-white group-hover:shadow-lg group-hover:shadow-white/50 transition-all">
-                <FaTiktok className="text-4xl" />
+              <div>
+                <p className="font-display font-semibold text-white">Instagram</p>
+                <p className="font-mono text-xs text-zinc-500">@soundvillemusic</p>
               </div>
-              <h4 className="font-semibold text-white mb-2 text-lg">TikTok</h4>
-              <p className="text-gray-400 text-sm mb-4">@soundville.studio4</p>
-              <span className="inline-block bg-gray-700/20 text-gray-300 px-4 py-2 rounded-full text-sm group-hover:bg-gray-700/30 transition-colors">
-                Follow Kami
+            </div>
+            <FaArrowRight className="text-zinc-500 group-hover:text-primary-400 group-hover:translate-x-1 transition-all text-sm" />
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@soundville.studio4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card p-6 flex items-center justify-between group hover:border-white/20"
+          >
+            <div className="flex items-center gap-4">
+              <span className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-xl text-white group-hover:bg-primary-400 group-hover:text-dark-900 transition-colors">
+                <FaTiktok />
               </span>
-            </a>
-          </div>
+              <div>
+                <p className="font-display font-semibold text-white">TikTok</p>
+                <p className="font-mono text-xs text-zinc-500">@soundville.studio4</p>
+              </div>
+            </div>
+            <FaArrowRight className="text-zinc-500 group-hover:text-primary-400 group-hover:translate-x-1 transition-all text-sm" />
+          </a>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-dark-700 py-8 text-center text-gray-500 text-sm">
-        <p>© 2024 Soundville Music Studio. All rights reserved.</p>
+      <footer className="border-t border-white/[0.06] py-8 safe-bottom">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
+            <span className="font-display font-semibold text-zinc-300 tracking-tight">SOUNDVILLE</span>
+            <span>· Music Studio & Creative Space</span>
+          </div>
+          <p className="font-mono text-[11px]">© 2026 Soundville Music Studio</p>
+        </div>
       </footer>
     </div>
   )

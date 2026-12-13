@@ -28,35 +28,43 @@ export default function StudioList() {
   }, [search, studios])
 
   return (
-    <div className="min-h-screen bg-dark-900">
+    <div className="min-h-screen bg-dark-900 text-zinc-100">
       <Navbar />
-      <div className="max-w-7xl mx-auto px-6 py-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 py-12 sm:py-16 safe-bottom">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Daftar Studio</h1>
-          <p className="text-gray-400">Pilih studio yang sesuai dengan kebutuhanmu</p>
-        </div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/[0.06]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary-400 mb-2">Studio Rooms</p>
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              Pilih Ruangan
+            </h1>
+            <p className="text-zinc-400 text-sm sm:text-base mt-2">
+              Temukan studio yang cocok untuk latihan, rekaman, atau produksi konten.
+            </p>
+          </div>
 
-        {/* Search */}
-        <div className="relative mb-8 max-w-md">
-          <FaSearch className="absolute left-3 top-3.5 text-gray-500" />
-          <input
-            type="text"
-            placeholder="Cari studio..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="input-field pl-9"
-          />
+          {/* Search */}
+          <div className="relative w-full md:w-80">
+            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-xs" />
+            <input
+              type="text"
+              placeholder="Cari studio atau fasilitas..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="input-field pl-10 rounded-full"
+            />
+          </div>
         </div>
 
         {loading ? (
           <LoadingSpinner text="Memuat studio..." />
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-gray-400 text-lg">Studio tidak ditemukan.</p>
+          <div className="card text-center py-20">
+            <p className="font-display text-lg text-white mb-1">Studio tidak ditemukan</p>
+            <p className="text-zinc-500 text-sm">Coba ubah kata kunci pencarianmu.</p>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map(studio => <StudioCard key={studio.id_studio} studio={studio} />)}
           </div>
         )}

@@ -1,24 +1,34 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { FaBars, FaTimes, FaUser, FaSignOutAlt, FaChevronDown } from 'react-icons/fa'
-import { useState } from 'react'
+import { FaBars, FaTimes, FaUser, FaSignOutAlt, FaChevronDown, FaArrowRight } from 'react-icons/fa'
+import { useState, useEffect, useRef } from 'react'
 
 /**
- * Component Navbar Navigasi Utama
- * 
- * @description
- * Header bar navigasi utama yang responsif. Menampilkan link publik untuk guest,
- * menu khusus booking & riwayat untuk customer yang login, link dashboard untuk admin,
- * serta action login/logout.
- * 
- * @component
- * @returns {React.ReactElement} Navbar element
+ * Navbar Navigasi Utama — Minimalist Glassmorphism (MacBook / iOS / Android ready)
  */
 export default function Navbar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [bookingDropdown, setBookingDropdown] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const dropdownRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setBookingDropdown(false)
+      }
+    }
+    document.addEventListener('mousedown', onClickOutside)
+    return () => document.removeEventListener('mousedown', onClickOutside)
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -28,178 +38,199 @@ export default function Navbar() {
   const handleBookingSelect = (path) => {
     navigate(path)
     setBookingDropdown(false)
+    setOpen(false)
   }
 
   return (
-    <nav className="bg-dark-800/80 border-b border-primary-400/20 sticky top-0 z-50 backdrop-blur-md">
+    <nav
+      className={`sticky top-0 z-50 safe-top transition-all duration-300 ${
+        scrolled
+          ? 'bg-dark-900/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)]'
+          : 'bg-dark-900/40 backdrop-blur-md border-b border-white/[0.04]'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group hover:opacity-80 transition-opacity">
-            <img src="/logo.png" alt="Soundville Logo" className="h-12 object-contain animate-float" />
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <img src="/logo.png" alt="Soundville" className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 font-display font-bold text-sm tracking-tight text-white">
+              SOUNDVILLE
+              <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
+            </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-1">
             {!user && (
-              <>
-                <a href="/#studio" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+              <div className="flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full p-1 mr-4">
+                <a href="/#studio" className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all">
                   Studio
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                 </a>
-                <a href="/#event" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+                <a href="/#event" className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all">
                   Event
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                 </a>
-                <a href="/#contact" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+                <a href="/#contact" className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all">
                   Kontak
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                 </a>
-              </>
+              </div>
             )}
-            
+
             {user ? (
-              <>
+              <div className="flex items-center gap-2">
                 {['admin', 'operator'].includes(user.role) ? (
-                  <Link to="/admin" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+                  <Link
+                    to="/admin"
+                    className="px-4 py-2 rounded-full text-xs font-medium text-zinc-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all"
+                  >
                     {user.role === 'operator' ? 'Panel Operator' : 'Dashboard Admin'}
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                   </Link>
                 ) : (
-                  <>
+                  <div className="flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full p-1">
                     {/* Booking Dropdown */}
-                    <div className="relative">
+                    <div className="relative" ref={dropdownRef}>
                       <button
                         onClick={() => setBookingDropdown(!bookingDropdown)}
-                        className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group flex items-center gap-1"
+                        className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all flex items-center gap-1.5"
                       >
                         Booking
-                        <FaChevronDown className={`text-xs transition-transform ${bookingDropdown ? 'rotate-180' : ''}`} />
-                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
+                        <FaChevronDown className={`text-[10px] transition-transform duration-200 ${bookingDropdown ? 'rotate-180' : ''}`} />
                       </button>
-                      
+
                       {bookingDropdown && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-dark-800 border border-primary-400/30 rounded-lg shadow-lg overflow-hidden z-50">
+                        <div className="absolute top-full left-0 mt-2.5 w-52 bg-dark-800/95 backdrop-blur-xl border border-white/[0.1] rounded-2xl shadow-2xl p-1.5 z-50">
                           <button
                             onClick={() => handleBookingSelect('/studios')}
-                            className="w-full text-left px-4 py-3 text-gray-300 hover:bg-primary-400/20 hover:text-primary-300 transition-colors text-sm border-b border-dark-700"
+                            className="w-full text-left px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-primary-400 hover:text-dark-900 transition-colors text-xs font-medium flex items-center justify-between"
                           >
-                            📚 Booking Studio
+                            Booking Studio
+                            <FaArrowRight className="text-[10px] opacity-60" />
                           </button>
                           <button
                             onClick={() => handleBookingSelect('/event-request')}
-                            className="w-full text-left px-4 py-3 text-gray-300 hover:bg-primary-400/20 hover:text-primary-300 transition-colors text-sm"
+                            className="w-full text-left px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-primary-400 hover:text-dark-900 transition-colors text-xs font-medium flex items-center justify-between"
                           >
-                            🎤 Request Event
+                            Request Event
+                            <FaArrowRight className="text-[10px] opacity-60" />
                           </button>
                         </div>
                       )}
                     </div>
-                    
-                    <Link to="/dashboard" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+
+                    <Link to="/dashboard" className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all">
                       Dashboard
-                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                     </Link>
-                    <Link to="/bookings" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium relative group">
+                    <Link to="/bookings" className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all">
                       Riwayat
-                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-600 group-hover:w-full transition-all" />
                     </Link>
-                  </>
-                )}
-                <div className="flex items-center gap-3 ml-2 pl-6 border-l border-primary-400/20">
-                  <div className="flex items-center gap-2 bg-primary-400/10 px-3 py-1.5 rounded-lg border border-primary-400/20 hover:border-primary-400/50 transition-all">
-                    <FaUser className="text-primary-300 text-xs" />
-                    <span className="text-sm text-gray-300">{user.nama}</span>
                   </div>
-                  <button onClick={handleLogout} className="flex items-center gap-2 text-gray-400 hover:text-accent-500 transition-colors text-sm hover:scale-105">
-                    <FaSignOutAlt />
-                    Logout
+                )}
+
+                <div className="flex items-center gap-2 ml-3 pl-3 border-l border-white/[0.08]">
+                  <div className="flex items-center gap-2 bg-white/[0.04] px-3 py-1.5 rounded-full border border-white/[0.08]">
+                    <span className="w-5 h-5 rounded-full bg-primary-400 text-dark-900 flex items-center justify-center text-[10px] font-bold">
+                      {user.nama?.charAt(0).toUpperCase() || <FaUser />}
+                    </span>
+                    <span className="text-xs font-medium text-zinc-200 max-w-[120px] truncate">{user.nama}</span>
+                  </div>
+                  <button
+                    onClick={handleLogout}
+                    aria-label="Logout"
+                    className="p-2 rounded-full text-zinc-400 hover:text-accent-400 hover:bg-accent-500/10 transition-all"
+                  >
+                    <FaSignOutAlt className="text-sm" />
                   </button>
                 </div>
-              </>
+              </div>
             ) : (
-              <div className="flex items-center gap-3 pl-6 border-l border-primary-400/20">
-                <Link to="/login" className="text-gray-300 hover:text-primary-300 transition-colors text-sm font-medium">Masuk</Link>
-                <Link to="/register" className="btn-primary text-sm py-1.5 hover:scale-105">Daftar</Link>
+              <div className="flex items-center gap-2">
+                <Link to="/login" className="px-4 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                  Masuk
+                </Link>
+                <Link to="/register" className="btn-primary text-xs py-2 px-5 min-h-[36px]">
+                  Daftar
+                </Link>
               </div>
             )}
           </div>
 
-          {/* Mobile toggle */}
-          <button className="md:hidden text-gray-400 hover:text-white" onClick={() => setOpen(!open)}>
-            {open ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
+          {/* Mobile toggle (44px touch target) */}
+          <button
+            className="md:hidden w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-200 active:scale-95 transition-transform"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle Menu"
+          >
+            {open ? <FaTimes className="text-base" /> : <FaBars className="text-base" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {open && (
-          <div className="md:hidden border-t border-dark-700 py-4 space-y-3">
+          <div className="md:hidden border-t border-white/[0.07] py-4 space-y-2 safe-bottom">
             {!user && (
-              <>
-                <a href="/#studio" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Studio</a>
-                <a href="/#event" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Event</a>
-                <a href="/#contact" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Kontak</a>
-              </>
+              <div className="space-y-1">
+                <a href="/#studio" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>Studio</a>
+                <a href="/#event" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>Event</a>
+                <a href="/#contact" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>Kontak</a>
+              </div>
             )}
-            
+
             {user ? (
-              <>
+              <div className="space-y-1">
                 {['admin', 'operator'].includes(user.role) ? (
-                  <Link to="/admin" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>
+                  <Link to="/admin" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>
                     {user.role === 'operator' ? 'Panel Operator' : 'Dashboard Admin'}
                   </Link>
                 ) : (
                   <>
-                    {/* Mobile Booking Menu */}
-                    <div className="space-y-2">
-                      <button
-                        onClick={() => setBookingDropdown(!bookingDropdown)}
-                        className="block w-full text-left text-gray-300 hover:text-white text-sm py-1 flex items-center justify-between"
-                      >
-                        Booking
-                        <FaChevronDown className={`text-xs transition-transform ${bookingDropdown ? 'rotate-180' : ''}`} />
-                      </button>
-                      {bookingDropdown && (
-                        <div className="bg-dark-700/50 rounded pl-4 space-y-2">
-                          <button
-                            onClick={() => {
-                              handleBookingSelect('/studios')
-                              setOpen(false)
-                            }}
-                            className="block w-full text-left text-gray-300 hover:text-primary-300 px-3 py-2 text-sm"
-                          >
-                            📚 Booking Studio
-                          </button>
-                          <button
-                            onClick={() => {
-                              handleBookingSelect('/event-request')
-                              setOpen(false)
-                            }}
-                            className="block w-full text-left text-gray-300 hover:text-primary-300 px-3 py-2 text-sm"
-                          >
-                            🎤 Request Event
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <Link to="/dashboard" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Dashboard</Link>
-                    <Link to="/bookings" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Riwayat</Link>
+                    <button
+                      onClick={() => setBookingDropdown(!bookingDropdown)}
+                      className="w-full flex items-center justify-between min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium"
+                    >
+                      Booking
+                      <FaChevronDown className={`text-xs transition-transform ${bookingDropdown ? 'rotate-180' : ''}`} />
+                    </button>
+                    {bookingDropdown && (
+                      <div className="pl-3 space-y-1">
+                        <button
+                          onClick={() => handleBookingSelect('/studios')}
+                          className="w-full text-left flex items-center min-h-[44px] px-3 rounded-xl text-zinc-300 bg-white/[0.03] text-sm"
+                        >
+                          Booking Studio
+                        </button>
+                        <button
+                          onClick={() => handleBookingSelect('/event-request')}
+                          className="w-full text-left flex items-center min-h-[44px] px-3 rounded-xl text-zinc-300 bg-white/[0.03] text-sm"
+                        >
+                          Request Event
+                        </button>
+                      </div>
+                    )}
+                    <Link to="/dashboard" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>Dashboard</Link>
+                    <Link to="/bookings" className="flex items-center min-h-[44px] px-3 rounded-xl text-zinc-200 hover:bg-white/[0.05] text-sm font-medium" onClick={() => setOpen(false)}>Riwayat</Link>
                   </>
                 )}
-                <div className="pt-2 border-t border-dark-700">
-                  <div className="text-sm text-gray-400 mb-2">👤 {user.nama}</div>
-                  <button onClick={() => {
-                    handleLogout()
-                    setOpen(false)
-                  }} className="block text-red-400 text-sm hover:text-red-300">Logout</button>
+
+                <div className="pt-3 mt-2 border-t border-white/[0.07] flex items-center justify-between px-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-8 h-8 rounded-full bg-primary-400 text-dark-900 flex items-center justify-center text-xs font-bold">
+                      {user.nama?.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="text-sm font-medium text-zinc-200">{user.nama}</span>
+                  </div>
+                  <button
+                    onClick={() => { handleLogout(); setOpen(false) }}
+                    className="px-3.5 py-2 rounded-full text-xs font-medium text-accent-400 bg-accent-500/10"
+                  >
+                    Logout
+                  </button>
                 </div>
-              </>
+              </div>
             ) : (
-              <>
-                <Link to="/login" className="block text-gray-300 hover:text-white text-sm" onClick={() => setOpen(false)}>Masuk</Link>
-                <Link to="/register" className="block text-primary-400 text-sm" onClick={() => setOpen(false)}>Daftar</Link>
-              </>
+              <div className="pt-3 mt-2 border-t border-white/[0.07] grid grid-cols-2 gap-2">
+                <Link to="/login" className="btn-secondary text-sm py-2.5" onClick={() => setOpen(false)}>Masuk</Link>
+                <Link to="/register" className="btn-primary text-sm py-2.5" onClick={() => setOpen(false)}>Daftar</Link>
+              </div>
             )}
           </div>
         )}

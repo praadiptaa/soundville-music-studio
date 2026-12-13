@@ -1,21 +1,9 @@
-/**
- * Component Spinner Indikator Loading
- * 
- * @description
- * Indikator loading melingkar (spin) yang responsif dengan parameter ukuran dan teks opsional.
- * 
- * @component
- * @param {Object} props - Component props
- * @param {string} [props.size='md'] - Ukuran spinner ('sm', 'md', 'lg')
- * @param {string} [props.text=''] - Teks status di bawah spinner
- * @returns {React.ReactElement} LoadingSpinner element
- */
 export default function LoadingSpinner({ size = 'md', text = '' }) {
-  const sizes = { sm: 'h-6 w-6', md: 'h-10 w-10', lg: 'h-16 w-16' }
+  const sizes = { sm: 'h-5 w-5', md: 'h-9 w-9', lg: 'h-14 w-14' }
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-10">
-      <div className={`animate-spin rounded-full border-t-2 border-primary-400 border-r-2 border-transparent ${sizes[size]}`} />
-      {text && <p className="text-gray-400 text-sm">{text}</p>}
+    <div className="flex flex-col items-center justify-center gap-3 py-12">
+      <div className={`animate-spin rounded-full border-2 border-white/10 border-t-primary-400 ${sizes[size]}`} />
+      {text && <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{text}</p>}
     </div>
   )
 }

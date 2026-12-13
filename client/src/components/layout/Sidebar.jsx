@@ -38,32 +38,33 @@ export default function Sidebar({ isOpen, onClose }) {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-black/70 backdrop-blur-md z-40 lg:hidden transition-opacity"
         />
       )}
 
       {/* Sidebar Drawer */}
       <aside
-        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-64 bg-dark-800 border-r border-dark-700 flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-64 bg-dark-800/95 backdrop-blur-xl border-r border-white/[0.07] flex flex-col safe-top safe-bottom transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Logo Header */}
-        <div className="px-6 py-5 border-b border-dark-700 flex items-center justify-between">
+        <div className="px-5 py-5 border-b border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Soundville" className="h-9 object-contain" />
+            <img src="/logo.png" alt="Soundville" className="h-8 object-contain" />
             <div>
-              <p className="text-xs text-primary-400 font-semibold uppercase tracking-wider">
-                {user?.role === 'operator' ? 'Operator Panel' : 'Admin Panel'}
+              <p className="font-display font-bold text-sm tracking-tight text-white">SOUNDVILLE</p>
+              <p className="font-mono text-[10px] text-primary-400 uppercase tracking-widest">
+                {user?.role === 'operator' ? 'Operator' : 'Admin'}
               </p>
             </div>
           </div>
-          {/* Close button on mobile */}
           <button
             onClick={onClose}
-            className="lg:hidden text-gray-400 hover:text-white p-1 rounded-lg hover:bg-dark-700"
+            aria-label="Tutup Menu"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-full bg-white/[0.05] text-zinc-400 hover:text-white"
           >
-            <FaTimes className="text-lg" />
+            <FaTimes className="text-sm" />
           </button>
         </div>
 
@@ -76,33 +77,33 @@ export default function Sidebar({ isOpen, onClose }) {
               end={item.end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                `flex items-center gap-3 px-3.5 py-2.5 min-h-[42px] rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary-400/20 text-primary-300 border border-primary-400/30 font-semibold shadow-sm'
-                    : 'text-gray-400 hover:text-white hover:bg-dark-700'
+                    ? 'bg-primary-400 text-dark-900 font-semibold shadow-[0_4px_20px_rgba(200,255,0,0.2)]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                 }`
               }
             >
-              <span className="text-base">{item.icon}</span>
+              <span className="text-sm">{item.icon}</span>
               {item.label}
             </NavLink>
           ))}
         </nav>
 
         {/* User Info & Logout */}
-        <div className="px-4 py-4 border-t border-dark-700 bg-dark-800/90">
+        <div className="p-3 m-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center text-xs font-bold text-dark-900 shadow-sm">
+            <div className="w-9 h-9 bg-primary-400 rounded-full flex items-center justify-center text-xs font-bold text-dark-900 shrink-0">
               {user?.nama?.charAt(0).toUpperCase()}
             </div>
             <div className="overflow-hidden">
-              <p className="text-sm font-medium text-white truncate">{user?.nama}</p>
-              <p className="text-xs text-gray-500 capitalize truncate">{user?.role || 'staff'} • {user?.email}</p>
+              <p className="text-sm font-semibold text-white truncate">{user?.nama}</p>
+              <p className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider truncate">{user?.role || 'staff'}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-400 hover:text-accent-500 hover:bg-accent-500/10 rounded-lg transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 min-h-[38px] text-xs font-medium text-zinc-300 hover:text-accent-400 bg-white/[0.03] hover:bg-accent-500/10 border border-white/[0.06] rounded-xl transition-all"
           >
             <FaSignOutAlt />
             Logout
