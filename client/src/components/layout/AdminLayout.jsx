@@ -206,15 +206,26 @@ export default function AdminLayout({ children, title }) {
     const hariTanggal = formatDayAndDate(booking.tanggal)
     const jam = `${String(booking.jam_mulai || '').substring(0, 5)} - ${String(booking.jam_selesai || '').substring(0, 5)}`
     const opText = operator?.nama ? ` (Piket: *${operator.nama}*)` : ''
-    const jenisBayar = formatPaymentLabel(booking.tipe_pembayaran)
+    const total = Number(booking.total_harga || 0)
+    const tipe = booking.tipe_pembayaran
+    const isDp = tipe === 'dp'
+    const isLunas = tipe === 'lunas' || tipe === 'full_payment'
+    const dpAmount = 20000
+    const sisaKurang = Math.max(total - dpAmount, 0)
+
+    const statusBayarLine = isDp
+      ? `• Status Bayar: *DP (Rp ${dpAmount.toLocaleString('id-ID')})*\n• Total Biaya: Rp ${total.toLocaleString('id-ID')}\n• Sisa Kurang: *Rp ${sisaKurang.toLocaleString('id-ID')}*`
+      : isLunas
+      ? `• Status Bayar: *LUNAS*\n• Total Biaya: Rp ${total.toLocaleString('id-ID')} (Sudah Lunas)`
+      : `• Status Bayar: *Belum Upload Bukti*\n• Total Biaya: Rp ${total.toLocaleString('id-ID')}`
+
     const msg =
       `*INFO BOOKING MASUK - SOUNDVILLE*${opText}\n\n` +
       `• Studio: *${booking.nama_studio}*\n` +
       `• Hari/Tanggal: *${hariTanggal}*\n` +
       `• Jam: ${jam}\n` +
       `• Customer: ${booking.nama_customer} (${booking.no_hp_customer || '-'})\n` +
-      `• Pembayaran: *${jenisBayar}*\n` +
-      `• Total: Rp ${Number(booking.total_harga || 0).toLocaleString('id-ID')}\n\n` +
+      `${statusBayarLine}\n\n` +
       `Mohon dicek & dikonfirmasi di panel admin ya!`
     // Tanpa nomor tujuan agar langsung muncul pilihan Grup Kantor di WhatsApp
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer')
