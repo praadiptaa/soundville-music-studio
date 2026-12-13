@@ -343,7 +343,7 @@ export default function Home() {
                   </span>
                   <div>
                     <p className="font-bold text-white text-sm">Jam Operasional</p>
-                    <p className="text-zinc-400 text-sm mt-0.5">Buka setiap hari hingga 23:00 WIB</p>
+                    <p className="text-zinc-400 text-sm mt-0.5">Buka setiap hari pukul 10:00 – 22:00 WIB</p>
                   </div>
                 </div>
               </div>
