@@ -96,7 +96,8 @@ export default function AdminLayout({ children, title }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
-  const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], operators: [] })
+  const [notifTab, setNotifTab] = useState('pending') // 'pending' | 'history'
+  const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], history: [], operators: [] })
   const prevCountRef = useRef(null)
   const notifRef = useRef(null)
 
@@ -160,6 +161,19 @@ export default function AdminLayout({ children, title }) {
     document.addEventListener('mousedown', onClickOutside)
     return () => document.removeEventListener('mousedown', onClickOutside)
   }, [])
+
+  const formatNotifDate = (iso) => {
+    if (!iso) return '-'
+    const d = new Date(iso)
+    if (Number.isNaN(d.getTime())) return String(iso)
+    return d.toLocaleString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+  }
 
   const formatWaPhone = (raw) => {
     if (!raw) return ''
@@ -258,48 +272,80 @@ export default function AdminLayout({ children, title }) {
 
               {notifOpen && (
                 <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-[#16161B] border-2 border-white/20 rounded-2xl shadow-[6px_6px_0_#000] z-50 overflow-hidden">
-                  <div className="px-4 py-3 border-b-2 border-white/10 flex items-center justify-between bg-[#1E1E24]">
-                    <span className="font-display font-bold text-sm text-white">
-                      Booking Masuk ({notifData.pendingCount})
-                    </span>
-                    <button
-                      onClick={() => { setNotifOpen(false); navigate('/admin/bookings?filter=pending') }}
-                      className="font-mono text-[10px] uppercase tracking-wider text-primary-400 hover:underline"
-                    >
-                      Lihat Semua
-                    </button>
+                  <div className="px-4 py-3 border-b-2 border-white/10 bg-[#1E1E24] space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-display font-bold text-sm text-white">
+                        Notifikasi Booking
+                      </span>
+                      <button
+                        onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
+                        className="font-mono text-[10px] uppercase tracking-wider text-primary-400 hover:underline"
+                      >
+                        Lihat Semua
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 bg-[#101015] p-1 rounded-xl border border-white/10">
+                      <button
+                        onClick={() => setNotifTab('pending')}
+                        className={`py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
+                          notifTab === 'pending' ? 'bg-primary-400 text-black' : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        Masuk ({notifData.pendingCount})
+                      </button>
+                      <button
+                        onClick={() => setNotifTab('history')}
+                        className={`py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
+                          notifTab === 'history' ? 'bg-primary-400 text-black' : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        Riwayat ({notifData.history?.length || 0})
+                      </button>
+                    </div>
                   </div>
 
                   <div className="max-h-80 overflow-y-auto divide-y divide-white/10">
-                    {notifData.recentPending.length === 0 ? (
+                    {(notifTab === 'pending' ? notifData.recentPending : (notifData.history || [])).length === 0 ? (
                       <div className="p-6 text-center text-xs text-zinc-400">
-                        Belum ada booking pending saat ini.
+                        {notifTab === 'pending' ? 'Belum ada booking pending saat ini.' : 'Belum ada riwayat notifikasi.'}
                       </div>
                     ) : (
-                      notifData.recentPending.map((b) => {
+                      (notifTab === 'pending' ? notifData.recentPending : (notifData.history || [])).map((b) => {
                         const defaultOp = notifData.operators?.[0]
+                        const statusMap = {
+                          pending: { cls: 'badge-pending', label: 'Pending' },
+                          confirmed: { cls: 'badge-confirmed', label: 'Confirmed' },
+                          rejected: { cls: 'badge-rejected', label: 'Ditolak' },
+                          cancelled: { cls: 'badge-cancelled', label: 'Batal' },
+                        }
+                        const st = statusMap[b.status_booking] || statusMap.pending
                         return (
-                          <div key={b.id_booking} className="p-3.5 hover:bg-white/[0.03] space-y-2">
+                          <div key={`${notifTab}-${b.id_booking}`} className="p-3.5 hover:bg-white/[0.03] space-y-2">
                             <div className="flex items-start justify-between gap-2">
                               <div>
                                 <p className="font-semibold text-xs text-white">{b.nama_studio}</p>
                                 <p className="text-[11px] text-zinc-400">
                                   {b.nama_customer} · {String(b.tanggal).split('T')[0]} ({String(b.jam_mulai).substring(0, 5)}–{String(b.jam_selesai).substring(0, 5)})
                                 </p>
+                                <p className="font-mono text-[10px] text-zinc-500 mt-0.5">
+                                  Masuk: {formatNotifDate(b.created_at)}
+                                </p>
                               </div>
-                              <span className="badge-pending shrink-0">Pending</span>
+                              <span className={`${st.cls} shrink-0`}>{st.label}</span>
                             </div>
 
                             <div className="flex items-center gap-2">
+                              {b.status_booking === 'pending' && (
+                                <button
+                                  onClick={() => sendOperatorReminder(b, defaultOp)}
+                                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
+                                >
+                                  <FaWhatsapp className="text-xs" />
+                                  Reminder Operator
+                                </button>
+                              )}
                               <button
-                                onClick={() => sendOperatorReminder(b, defaultOp)}
-                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
-                              >
-                                <FaWhatsapp className="text-xs" />
-                                Reminder Operator
-                              </button>
-                              <button
-                                onClick={() => { setNotifOpen(false); navigate('/admin/bookings?filter=pending') }}
+                                onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
                                 className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] text-zinc-200 text-[11px] font-medium hover:bg-white/[0.12]"
                               >
                                 Detail

@@ -555,6 +555,16 @@ const getBookingNotifications = async (req, res) => {
       SELECT COUNT(*) AS total FROM bookings WHERE status_booking = 'pending'
     `);
 
+    const [historyRows] = await db.query(`
+      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
+             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer
+      FROM bookings b
+      JOIN studios s ON b.id_studio = s.id_studio
+      JOIN users u   ON b.id_user   = u.id_user
+      ORDER BY b.created_at DESC
+      LIMIT 25
+    `);
+
     const [operators] = await db.query(`
       SELECT id_user, nama, no_hp, email
       FROM users
@@ -567,6 +577,7 @@ const getBookingNotifications = async (req, res) => {
       data: {
         pendingCount: parseInt(countRows[0]?.total || 0, 10),
         recentPending: pendingRows,
+        history: historyRows,
         operators,
       },
     });
