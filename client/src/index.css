@@ -227,7 +227,7 @@
 }
 
 .admin-shell table {
-  @apply w-full border-collapse text-left;
+  @apply w-full border-collapse text-left text-sm;
 }
 
 .admin-shell thead {
@@ -239,7 +239,7 @@
 }
 
 .admin-shell tbody tr {
-  @apply border-b border-white/10 last:border-b-0 transition-colors duration-150;
+  @apply border-b border-white/10 last:border-b-0 transition-colors duration-150 align-top;
 }
 
 .admin-shell tbody tr:hover {
@@ -247,7 +247,11 @@
 }
 
 .admin-shell tbody td {
-  @apply px-4 py-3.5 text-sm text-zinc-100 align-middle;
+  @apply px-4 py-3.5 text-sm text-zinc-100 align-top;
+}
+
+.admin-shell tbody td button {
+  @apply whitespace-nowrap;
 }
 
 .admin-shell input[type="text"],

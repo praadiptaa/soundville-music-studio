@@ -273,7 +273,7 @@ function EventDetailModal({ eventId, onClose, onAction, isProcessing }) {
                   <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-3">
                     Layanan ({detail.orders.length})
                   </h3>
-                  <div className="bg-white/[0.03] rounded-xl overflow-hidden">
+                  <div className="bg-white/[0.03] border border-white/10 rounded-xl overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-white/[0.1]">
@@ -305,7 +305,7 @@ function EventDetailModal({ eventId, onClose, onAction, isProcessing }) {
                   <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-3">
                     Alat/Equipment ({detail.rentals.length})
                   </h3>
-                  <div className="bg-white/[0.03] rounded-xl overflow-hidden">
+                  <div className="bg-white/[0.03] border border-white/10 rounded-xl overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-white/[0.1]">

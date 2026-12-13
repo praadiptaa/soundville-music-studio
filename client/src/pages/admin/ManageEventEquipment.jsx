@@ -127,8 +127,8 @@ export default function ManageEventEquipment() {
         <LoadingSpinner />
       ) : (
         <>
-          <div className="overflow-x-auto">
-            <table className="w-full">
+          <div className="card overflow-x-auto p-0">
+            <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/[0.07]">
                   <th className="text-left px-4 py-3 font-semibold text-zinc-300">Nama Alat</th>
