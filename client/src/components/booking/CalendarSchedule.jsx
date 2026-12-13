@@ -90,6 +90,7 @@ export default function CalendarSchedule({ studioId, onDateSelect, selectedDate 
 
       cells.push(
         <button
+          type="button"
           key={day}
           disabled={isPast}
           onClick={() => !isPast && onDateSelect && onDateSelect(dateStr)}
@@ -116,14 +117,14 @@ export default function CalendarSchedule({ studioId, onDateSelect, selectedDate 
     <div className="card">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <button onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
+        <button type="button" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
           className="p-2 hover:bg-dark-700 rounded-lg text-gray-400 hover:text-white transition-colors">
           <FaChevronLeft />
         </button>
         <h3 className="font-semibold text-white">
           {format(currentMonth, 'MMMM yyyy', { locale: id })}
         </h3>
-        <button onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
+        <button type="button" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
           className="p-2 hover:bg-dark-700 rounded-lg text-gray-400 hover:text-white transition-colors">
           <FaChevronRight />
         </button>
