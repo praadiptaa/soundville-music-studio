@@ -96,8 +96,8 @@ export default function AdminLayout({ children, title }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
-  const [notifTab, setNotifTab] = useState('pending') // 'pending' | 'history'
-  const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], history: [], operators: [] })
+  const [notifTab, setNotifTab] = useState('pending') // 'pending' | 'history' | 'shift'
+  const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], history: [], operators: [], upcomingShifts: [] })
   const prevCountRef = useRef(null)
   const notifRef = useRef(null)
 
@@ -201,6 +201,22 @@ export default function AdminLayout({ children, title }) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
+  const sendShiftReminder = (shift) => {
+    const targetPhone = formatWaPhone(shift?.no_hp || '')
+    const jam = `${String(shift.jam_mulai || '').substring(0, 5)} - ${String(shift.jam_selesai || '').substring(0, 5)}`
+    const msg =
+      `*REMINDER SHIFT OPERATOR - SOUNDVILLE*\n\n` +
+      `Halo *${shift.nama_operator}*, mengingatkan jadwal piket/shift Anda:\n` +
+      `• Tanggal: ${shift.tanggal}\n` +
+      `• Jam Piket: ${jam}\n` +
+      (shift.catatan ? `• Catatan: ${shift.catatan}\n` : '') +
+      `\nMohon bersiap dan konfirmasi kehadiran ya. Terima kasih!`
+    const url = targetPhone
+      ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -284,7 +300,7 @@ export default function AdminLayout({ children, title }) {
                         Lihat Semua
                       </button>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5 bg-[#101015] p-1 rounded-xl border border-white/10">
+                    <div className="grid grid-cols-3 gap-1 bg-[#101015] p-1 rounded-xl border border-white/10">
                       <button
                         onClick={() => setNotifTab('pending')}
                         className={`py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
@@ -292,6 +308,14 @@ export default function AdminLayout({ children, title }) {
                         }`}
                       >
                         Masuk ({notifData.pendingCount})
+                      </button>
+                      <button
+                        onClick={() => setNotifTab('shift')}
+                        className={`py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
+                          notifTab === 'shift' ? 'bg-primary-400 text-black' : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        Shift ({notifData.upcomingShifts?.length || 0})
                       </button>
                       <button
                         onClick={() => setNotifTab('history')}
@@ -305,7 +329,51 @@ export default function AdminLayout({ children, title }) {
                   </div>
 
                   <div className="max-h-80 overflow-y-auto divide-y divide-white/10">
-                    {(notifTab === 'pending' ? notifData.recentPending : (notifData.history || [])).length === 0 ? (
+                    {notifTab === 'shift' ? (
+                      (notifData.upcomingShifts || []).length === 0 ? (
+                        <div className="p-6 text-center text-xs text-zinc-400 space-y-2">
+                          <p>Belum ada jadwal operator shift hari ini / mendatang.</p>
+                          <button
+                            onClick={() => { setNotifOpen(false); navigate('/admin/shifts') }}
+                            className="text-primary-400 font-semibold hover:underline"
+                          >
+                            + Tambah Operator Piket
+                          </button>
+                        </div>
+                      ) : (
+                        (notifData.upcomingShifts || []).map((s) => (
+                          <div key={`shift-${s.id_shift}`} className="p-3.5 hover:bg-white/[0.03] space-y-2">
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <p className="font-semibold text-xs text-white">{s.nama_operator}</p>
+                                <p className="text-[11px] text-zinc-400">
+                                  {s.tanggal} · {String(s.jam_mulai).substring(0, 5)}–{String(s.jam_selesai).substring(0, 5)}
+                                </p>
+                                {s.catatan && (
+                                  <p className="text-[10px] text-zinc-500 mt-0.5">{s.catatan}</p>
+                                )}
+                              </div>
+                              <span className="badge-verified shrink-0">{s.status_shift}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={() => sendShiftReminder(s)}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
+                              >
+                                <FaWhatsapp className="text-xs" />
+                                Reminder Shift (WA)
+                              </button>
+                              <button
+                                onClick={() => { setNotifOpen(false); navigate('/admin/shifts') }}
+                                className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] text-zinc-200 text-[11px] font-medium hover:bg-white/[0.12]"
+                              >
+                                Kelola
+                              </button>
+                            </div>
+                          </div>
+                        ))
+                      )
+                    ) : (notifTab === 'pending' ? notifData.recentPending : (notifData.history || [])).length === 0 ? (
                       <div className="p-6 text-center text-xs text-zinc-400">
                         {notifTab === 'pending' ? 'Belum ada booking pending saat ini.' : 'Belum ada riwayat notifikasi.'}
                       </div>

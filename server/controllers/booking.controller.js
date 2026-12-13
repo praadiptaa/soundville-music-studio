@@ -572,6 +572,17 @@ const getBookingNotifications = async (req, res) => {
       ORDER BY CASE WHEN role = 'operator' THEN 0 ELSE 1 END, id_user ASC
     `);
 
+    const [upcomingShifts] = await db.query(`
+      SELECT s.id_shift, TO_CHAR(s.tanggal, 'YYYY-MM-DD') AS tanggal, s.jam_mulai, s.jam_selesai,
+             s.status_shift, s.catatan, u.id_user, u.nama AS nama_operator, u.no_hp
+      FROM operator_shifts s
+      JOIN users u ON s.id_user = u.id_user
+      WHERE s.tanggal >= CURRENT_DATE
+        AND s.status_shift NOT IN ('absent', 'cancelled')
+      ORDER BY s.tanggal ASC, s.jam_mulai ASC
+      LIMIT 15
+    `);
+
     res.json({
       success: true,
       data: {
@@ -579,6 +590,7 @@ const getBookingNotifications = async (req, res) => {
         recentPending: pendingRows,
         history: historyRows,
         operators,
+        upcomingShifts,
       },
     });
   } catch (err) {
