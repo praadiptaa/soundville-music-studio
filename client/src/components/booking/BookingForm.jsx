@@ -145,14 +145,9 @@ export default function BookingForm({ studio, selectedDate, onSuccess }) {
         <p className="text-sm text-gray-400">Tanggal: <span className="text-primary-400 font-medium">{selectedDate}</span></p>
       </div>
 
-      {/* Data Pemesan (Guest Mode — Tanpa Wajib Login) */}
+      {/* Data Pemesan */}
       {!user && (
         <div className="p-4 rounded-xl bg-primary-400/10 border-2 border-primary-400/40 space-y-3">
-          <div className="flex items-center justify-between">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary-400">
-              Booking Cepat (Tanpa Login)
-            </p>
-          </div>
           <div>
             <label className="block text-xs font-medium text-zinc-300 mb-1">Nama Lengkap *</label>
             <div className="relative">
