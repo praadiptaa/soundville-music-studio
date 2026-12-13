@@ -414,40 +414,53 @@ export default function ManageBookings() {
                                   Cancel / Reschedule
                                 </button>
                               )}
-                              {String(b.catatan || '').includes('[RESCHEDULED]') && (
-                                <>
-                                  <button
-                                    onClick={async () => {
-                                      try {
-                                        await bookingService.rescheduleDecision(b.id_booking, 'approve')
-                                        toast.success('Reschedule disetujui!')
-                                        load(false)
-                                      } catch (err) {
-                                        toast.error(err.response?.data?.message || 'Gagal menyetujui reschedule')
-                                      }
-                                    }}
-                                    className="w-full max-w-[110px] justify-center px-2 py-1 bg-primary-400 hover:bg-primary-300 text-black rounded-lg text-[11px] font-bold transition-colors"
-                                  >
-                                    Setujui Reschedule
-                                  </button>
-                                  <button
-                                    onClick={async () => {
-                                      const note = window.prompt('Masukkan note alasan penolakan reschedule:')
-                                      if (!note || !note.trim()) return
-                                      try {
-                                        await bookingService.rescheduleDecision(b.id_booking, 'reject', note.trim())
-                                        toast.success('Reschedule ditolak dengan note.')
-                                        load(false)
-                                      } catch (err) {
-                                        toast.error(err.response?.data?.message || 'Gagal menolak reschedule')
-                                      }
-                                    }}
-                                    className="w-full max-w-[110px] justify-center px-2 py-1 bg-zinc-700 hover:bg-zinc-600 text-white rounded-lg text-[11px] font-medium transition-colors"
-                                  >
-                                    Tolak Reschedule
-                                  </button>
-                                </>
-                              )}
+                              {String(b.catatan || '').includes('[RESCHEDULED]') && (() => {
+                                const m = String(b.catatan || '').match(/\[RESCHEDULE_REQ:(\{[^\}]*\})\]/)
+                                let reqInfo = null
+                                if (m) {
+                                  try { reqInfo = JSON.parse(m[1]) } catch {}
+                                }
+                                return (
+                                  <div className="w-full max-w-[160px] space-y-1">
+                                    {reqInfo && (
+                                      <div className="px-2 py-1 rounded-lg bg-primary-400/15 border border-primary-400/40 text-[10px] text-primary-300 font-mono leading-tight">
+                                        Minta ke: <strong className="text-white">{reqInfo.tanggal}</strong><br />
+                                        {reqInfo.jam_mulai}–{reqInfo.jam_selesai}
+                                      </div>
+                                    )}
+                                    <button
+                                      onClick={async () => {
+                                        try {
+                                          await bookingService.rescheduleDecision(b.id_booking, 'approve')
+                                          toast.success('Reschedule disetujui!')
+                                          load(false)
+                                        } catch (err) {
+                                          toast.error(err.response?.data?.message || 'Gagal menyetujui reschedule')
+                                        }
+                                      }}
+                                      className="w-full justify-center px-2 py-1 bg-primary-400 hover:bg-primary-300 text-black rounded-lg text-[11px] font-bold transition-colors"
+                                    >
+                                      Setujui Reschedule
+                                    </button>
+                                    <button
+                                      onClick={async () => {
+                                        const note = window.prompt('Masukkan note alasan penolakan reschedule:')
+                                        if (!note || !note.trim()) return
+                                        try {
+                                          await bookingService.rescheduleDecision(b.id_booking, 'reject', note.trim())
+                                          toast.success('Reschedule ditolak dengan note.')
+                                          load(false)
+                                        } catch (err) {
+                                          toast.error(err.response?.data?.message || 'Gagal menolak reschedule')
+                                        }
+                                      }}
+                                      className="w-full justify-center px-2 py-1 bg-zinc-700 hover:bg-zinc-600 text-white rounded-lg text-[11px] font-medium transition-colors"
+                                    >
+                                      Tolak Reschedule
+                                    </button>
+                                  </div>
+                                )
+                              })()}
                             </div>
                           </td>
                         </tr>
