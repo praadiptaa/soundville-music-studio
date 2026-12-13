@@ -26,14 +26,17 @@ export default function useAutoRefresh(callback, intervalMs = 15000, enabled = t
 
     const timer = setInterval(tick, intervalMs)
     const onFocus = () => tick()
+    const onSync = () => savedCallback.current?.()
 
     window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', onFocus)
+    window.addEventListener('sv:data-updated', onSync)
 
     return () => {
       clearInterval(timer)
       window.removeEventListener('focus', onFocus)
       document.removeEventListener('visibilitychange', onFocus)
+      window.removeEventListener('sv:data-updated', onSync)
     }
   }, [intervalMs, enabled])
 }

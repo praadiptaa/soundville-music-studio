@@ -173,6 +173,8 @@ export default function AdminLayout({ children, title }) {
           })
           if (newItems.length > 0) {
             const hasResched = newItems.some(b => String(b.catatan || '').includes('[RESCHEDULED]'))
+            // Sinkronkan tabel admin secara bersamaan saat notifikasi baru masuk
+            window.dispatchEvent(new CustomEvent('sv:data-updated'))
             playChime()
             toast.success(
               hasResched
