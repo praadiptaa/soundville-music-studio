@@ -17,8 +17,11 @@ export default function ManageShifts() {
 
   // Modal State
   const [showAddModal, setShowAddModal] = useState(false)
+  const [operatorMode, setOperatorMode] = useState('new') // 'new' (tanpa akun) | 'existing'
   const [formData, setFormData] = useState({
     id_user: '',
+    nama_operator: '',
+    no_hp: '',
     tanggal: '',
     jam_mulai: '08:00',
     jam_selesai: '16:00',
@@ -48,19 +51,45 @@ export default function ManageShifts() {
 
   const handleCreateShift = async (e) => {
     e.preventDefault()
-    if (!formData.id_user || !formData.tanggal || !formData.jam_mulai || !formData.jam_selesai) {
-      toast.error('Semua field wajib diisi')
+    if (operatorMode === 'existing' && !formData.id_user) {
+      toast.error('Pilih operator terlebih dahulu')
+      return
+    }
+    if (operatorMode === 'new' && (!formData.nama_operator.trim() || !formData.no_hp.trim())) {
+      toast.error('Nama operator dan No. WhatsApp wajib diisi')
+      return
+    }
+    if (!formData.tanggal || !formData.jam_mulai || !formData.jam_selesai) {
+      toast.error('Tanggal dan jam shift wajib diisi')
       return
     }
 
     setSubmitting(true)
     try {
-      const res = await operatorShiftService.create(formData)
+      const payload = operatorMode === 'new'
+        ? {
+            nama_operator: formData.nama_operator.trim(),
+            no_hp: formData.no_hp.trim(),
+            tanggal: formData.tanggal,
+            jam_mulai: formData.jam_mulai,
+            jam_selesai: formData.jam_selesai,
+            catatan: formData.catatan,
+          }
+        : {
+            id_user: formData.id_user,
+            tanggal: formData.tanggal,
+            jam_mulai: formData.jam_mulai,
+            jam_selesai: formData.jam_selesai,
+            catatan: formData.catatan,
+          }
+      const res = await operatorShiftService.create(payload)
       if (res.data?.success) {
-        toast.success('Jadwal shift berhasil ditambahkan!')
+        toast.success('Operator piket berhasil ditambahkan!')
         setShowAddModal(false)
         setFormData({
           id_user: '',
+          nama_operator: '',
+          no_hp: '',
           tanggal: '',
           jam_mulai: '08:00',
           jam_selesai: '16:00',
@@ -278,12 +307,20 @@ export default function ManageShifts() {
             <h3 className="text-white font-bold text-lg mb-4">Tambah Shift Operator Baru</h3>
             <form onSubmit={handleCreateShift} className="space-y-4">
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">Pilih Operator *</label>
-                {operators.length === 0 ? (
-                  <p className="text-sm text-yellow-400 bg-yellow-500/10 p-3 rounded-lg border border-yellow-500/20">
-                    Belum ada pengguna dengan role Operator. Ubah role user menjadi Operator terlebih dahulu di menu <strong>Pengguna</strong>.
-                  </p>
-                ) : (
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-sm text-zinc-400">Operator Piket *</label>
+                  {operators.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setOperatorMode(operatorMode === 'new' ? 'existing' : 'new')}
+                      className="font-mono text-[11px] text-primary-400 hover:underline"
+                    >
+                      {operatorMode === 'new' ? 'Pilih dari daftar' : '+ Input nama baru'}
+                    </button>
+                  )}
+                </div>
+
+                {operatorMode === 'existing' && operators.length > 0 ? (
                   <select
                     value={formData.id_user}
                     onChange={e => setFormData({ ...formData, id_user: e.target.value })}
@@ -297,6 +334,25 @@ export default function ManageShifts() {
                       </option>
                     ))}
                   </select>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Nama Operator (mis: Budi)"
+                      value={formData.nama_operator}
+                      onChange={e => setFormData({ ...formData, nama_operator: e.target.value })}
+                      className="input-field"
+                      required
+                    />
+                    <input
+                      type="tel"
+                      placeholder="No. WhatsApp (08xxx)"
+                      value={formData.no_hp}
+                      onChange={e => setFormData({ ...formData, no_hp: e.target.value })}
+                      className="input-field"
+                      required
+                    />
+                  </div>
                 )}
               </div>
 
@@ -355,10 +411,10 @@ export default function ManageShifts() {
                 </button>
                 <button
                   type="submit"
-                  disabled={submitting || operators.length === 0}
+                  disabled={submitting}
                   className="btn-primary"
                 >
-                  {submitting ? 'Menyimpan...' : 'Simpan Shift'}
+                  {submitting ? 'Menyimpan...' : 'Simpan Piket'}
                 </button>
               </div>
             </form>

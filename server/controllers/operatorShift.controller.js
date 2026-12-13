@@ -1,5 +1,6 @@
 const OperatorShiftModel = require('../models/operatorShift.model');
 const UserModel = require('../models/user.model');
+const db = require('../config/database');
 
 /**
  * Controller Manajemen Shift & Absensi Operator
@@ -35,10 +36,39 @@ const getAllShifts = async (req, res) => {
  */
 const createShift = async (req, res) => {
   try {
-    const { id_user, tanggal, jam_mulai, jam_selesai, catatan } = req.body;
+    let { id_user, nama_operator, no_hp, tanggal, jam_mulai, jam_selesai, catatan } = req.body;
 
-    if (!id_user || !tanggal || !jam_mulai || !jam_selesai) {
-      return res.status(400).json({ success: false, message: 'Operator, tanggal, jam mulai, dan jam selesai wajib diisi.' });
+    if (!tanggal || !jam_mulai || !jam_selesai) {
+      return res.status(400).json({ success: false, message: 'Tanggal, jam mulai, dan jam selesai wajib diisi.' });
+    }
+
+    // Jika admin menambahkan operator piket langsung tanpa membuat akun login
+    if (!id_user) {
+      if (!nama_operator || !no_hp) {
+        return res.status(400).json({
+          success: false,
+          message: 'Pilih operator atau isi Nama Operator & No. WhatsApp.',
+        });
+      }
+      const cleanPhone = String(no_hp).replace(/[^0-9+]/g, '');
+      if (cleanPhone.length < 9) {
+        return res.status(400).json({ success: false, message: 'Nomor WhatsApp operator tidak valid.' });
+      }
+
+      const [existing] = await db.query('SELECT id_user FROM users WHERE no_hp = ? LIMIT 1', [cleanPhone]);
+      if (existing && existing.length > 0) {
+        id_user = existing[0].id_user;
+      } else {
+        const autoEmail = `piket_${cleanPhone.replace(/\D/g, '')}_${Date.now()}@piket.soundville.local`;
+        const randomPass = Math.random().toString(36).slice(-10) + 'Op!';
+        id_user = await UserModel.create({
+          nama: nama_operator.trim(),
+          email: autoEmail,
+          password: randomPass,
+          no_hp: cleanPhone,
+          role: 'operator',
+        });
+      }
     }
 
     const id_shift = await OperatorShiftModel.create({
@@ -47,7 +77,7 @@ const createShift = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Jadwal shift operator berhasil ditambahkan.',
+      message: 'Jadwal operator piket berhasil ditambahkan.',
       data: { id_shift }
     });
   } catch (err) {
