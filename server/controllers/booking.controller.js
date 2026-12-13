@@ -547,14 +547,19 @@ const getBookingNotifications = async (req, res) => {
       FROM bookings b
       JOIN studios s ON b.id_studio = s.id_studio
       JOIN users u   ON b.id_user   = u.id_user
-      LEFT JOIN payments p ON p.id_booking = b.id_booking
+      INNER JOIN payments p ON p.id_booking = b.id_booking
       WHERE b.status_booking = 'pending'
+        AND p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
       ORDER BY b.created_at DESC
       LIMIT 10
     `);
 
     const [countRows] = await db.query(`
-      SELECT COUNT(*) AS total FROM bookings WHERE status_booking = 'pending'
+      SELECT COUNT(*) AS total
+      FROM bookings b
+      INNER JOIN payments p ON p.id_booking = b.id_booking
+      WHERE b.status_booking = 'pending'
+        AND p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
     `);
 
     const [historyRows] = await db.query(`
@@ -564,7 +569,8 @@ const getBookingNotifications = async (req, res) => {
       FROM bookings b
       JOIN studios s ON b.id_studio = s.id_studio
       JOIN users u   ON b.id_user   = u.id_user
-      LEFT JOIN payments p ON p.id_booking = b.id_booking
+      INNER JOIN payments p ON p.id_booking = b.id_booking
+      WHERE p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
       ORDER BY b.created_at DESC
       LIMIT 25
     `);

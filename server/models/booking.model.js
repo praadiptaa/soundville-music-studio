@@ -24,10 +24,11 @@ class BookingModel {
     let query = `
       SELECT COUNT(*) AS total
       FROM bookings b
-      LEFT JOIN payments p ON b.id_booking = p.id_booking
+      INNER JOIN payments p ON b.id_booking = p.id_booking
       WHERE b.tanggal::date = ?::date
         AND b.status_booking NOT IN ('rejected', 'cancelled')
-        AND (p.status_payment IS NULL OR p.status_payment != 'rejected')
+        AND p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
+        AND p.status_payment != 'rejected'
         AND (
           (b.jam_mulai < ? AND b.jam_selesai > ?)
         )
@@ -57,10 +58,11 @@ class BookingModel {
        FROM bookings b
        JOIN users u ON b.id_user = u.id_user
        JOIN studios s ON b.id_studio = s.id_studio
-       LEFT JOIN payments p ON b.id_booking = p.id_booking
+       INNER JOIN payments p ON b.id_booking = p.id_booking
        WHERE b.tanggal::date = ?::date
          AND b.status_booking NOT IN ('rejected','cancelled')
-         AND (p.status_payment IS NULL OR p.status_payment != 'rejected')
+         AND p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
+         AND p.status_payment != 'rejected'
        ORDER BY b.jam_mulai ASC`,
       [tanggal]
     );
@@ -83,7 +85,8 @@ class BookingModel {
        WHERE EXTRACT(YEAR FROM b.tanggal) = ?
          AND EXTRACT(MONTH FROM b.tanggal) = ?
          AND b.status_booking NOT IN ('rejected','cancelled')
-         AND (p.status_payment IS NULL OR p.status_payment != 'rejected')
+         AND p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
+         AND p.status_payment != 'rejected'
        ORDER BY b.tanggal, b.jam_mulai ASC`,
       [year, month]
     );
@@ -102,7 +105,8 @@ class BookingModel {
        FROM bookings b
        JOIN users u   ON b.id_user   = u.id_user
        JOIN studios s ON b.id_studio = s.id_studio
-       LEFT JOIN payments p ON b.id_booking = p.id_booking
+       INNER JOIN payments p ON b.id_booking = p.id_booking
+       WHERE p.bukti_transfer IS NOT NULL AND p.bukti_transfer <> ''
        ORDER BY b.created_at DESC`
     );
     // Replace tanggal dengan tanggal_str untuk menghindari timezone issue
