@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import { useAuth } from '../../context/AuthContext'
+import { bookingService } from '../../services'
+import toast from 'react-hot-toast'
 import {
   FaBars, FaSearch, FaTachometerAlt, FaCalendarCheck,
-  FaMoneyBillWave, FaStar, FaBuilding, FaTools, FaClock, FaUsers, FaChartBar
+  FaMoneyBillWave, FaStar, FaBuilding, FaTools, FaClock, FaUsers, FaChartBar,
+  FaBell, FaWhatsapp
 } from 'react-icons/fa'
 
 const COMMAND_ITEMS = [
@@ -89,8 +92,100 @@ function GlobalCommandPalette({ isOpen, onClose, role }) {
  */
 export default function AdminLayout({ children, title }) {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
+  const [notifOpen, setNotifOpen] = useState(false)
+  const [notifData, setNotifData] = useState({ pendingCount: 0, recentPending: [], operators: [] })
+  const prevCountRef = useRef(null)
+  const notifRef = useRef(null)
+
+  const playChime = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)()
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(660, ctx.currentTime)
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1)
+      gain.gain.setValueAtTime(0.08, ctx.currentTime)
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start()
+      osc.stop(ctx.currentTime + 0.35)
+    } catch {
+      // Ignore audio autoplay restrictions
+    }
+  }
+
+  useEffect(() => {
+    let active = true
+    const fetchNotifs = async () => {
+      try {
+        const { data } = await bookingService.getNotifications()
+        if (!active || !data?.data) return
+        const nextCount = data.data.pendingCount || 0
+        if (prevCountRef.current !== null && nextCount > prevCountRef.current) {
+          playChime()
+          toast.success(`Ada ${nextCount - prevCountRef.current} booking baru masuk!`, { duration: 5000 })
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('Soundville — Booking Baru Masuk!', {
+              body: `${nextCount} booking menunggu konfirmasi.`,
+              icon: '/logo.png',
+            })
+          }
+        }
+        prevCountRef.current = nextCount
+        setNotifData(data.data)
+      } catch {
+        // Silent fail on background poll
+      }
+    }
+
+    fetchNotifs()
+    const timer = setInterval(fetchNotifs, 20000)
+    return () => {
+      active = false
+      clearInterval(timer)
+    }
+  }, [])
+
+  useEffect(() => {
+    const onClickOutside = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setNotifOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onClickOutside)
+    return () => document.removeEventListener('mousedown', onClickOutside)
+  }, [])
+
+  const formatWaPhone = (raw) => {
+    if (!raw) return ''
+    let p = String(raw).replace(/\D/g, '')
+    if (p.startsWith('0')) p = '62' + p.slice(1)
+    return p
+  }
+
+  const sendOperatorReminder = (booking, operator) => {
+    const targetPhone = formatWaPhone(operator?.no_hp || '')
+    const tgl = booking.tanggal ? String(booking.tanggal).split('T')[0] : '-'
+    const jam = `${String(booking.jam_mulai || '').substring(0, 5)} - ${String(booking.jam_selesai || '').substring(0, 5)}`
+    const msg =
+      `*REMINDER BOOKING BARU - SOUNDVILLE*\n\n` +
+      `Halo ${operator?.nama || 'Operator'}, ada booking masuk yang perlu dicek:\n` +
+      `• Studio: *${booking.nama_studio}*\n` +
+      `• Tanggal: ${tgl}\n` +
+      `• Jam: ${jam}\n` +
+      `• Customer: ${booking.nama_customer} (${booking.no_hp_customer || '-'})\n` +
+      `• Total: Rp ${Number(booking.total_harga || 0).toLocaleString('id-ID')}\n\n` +
+      `Silakan cek panel admin/operator untuk konfirmasi ya!`
+    const url = targetPhone
+      ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -140,17 +235,96 @@ export default function AdminLayout({ children, title }) {
             </div>
           </div>
 
-          {/* Global Command Palette Trigger (MacBook Cmd+K feel) */}
-          <button
-            onClick={() => setCmdOpen(true)}
-            className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-xl bg-[#1E1E24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-300 text-xs font-semibold transition-all shrink-0 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-          >
-            <FaSearch className="text-[11px]" />
-            <span className="hidden sm:inline">Cari fitur...</span>
-            <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/[0.06] font-mono text-[10px] text-zinc-400">
-              ⌘K
-            </kbd>
-          </button>
+          {/* Right Actions: Notification Bell + Global Command Palette */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="relative" ref={notifRef}>
+              <button
+                onClick={() => {
+                  setNotifOpen(!notifOpen)
+                  if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission().catch(() => {})
+                  }
+                }}
+                aria-label="Notifikasi Booking Masuk"
+                className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-[#1E1E24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-200 transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              >
+                <FaBell className="text-sm" />
+                {notifData.pendingCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C9332B] text-white border border-black font-mono text-[10px] font-bold flex items-center justify-center animate-bounce">
+                    {notifData.pendingCount}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-[#16161B] border-2 border-white/20 rounded-2xl shadow-[6px_6px_0_#000] z-50 overflow-hidden">
+                  <div className="px-4 py-3 border-b-2 border-white/10 flex items-center justify-between bg-[#1E1E24]">
+                    <span className="font-display font-bold text-sm text-white">
+                      Booking Masuk ({notifData.pendingCount})
+                    </span>
+                    <button
+                      onClick={() => { setNotifOpen(false); navigate('/admin/bookings?filter=pending') }}
+                      className="font-mono text-[10px] uppercase tracking-wider text-primary-400 hover:underline"
+                    >
+                      Lihat Semua
+                    </button>
+                  </div>
+
+                  <div className="max-h-80 overflow-y-auto divide-y divide-white/10">
+                    {notifData.recentPending.length === 0 ? (
+                      <div className="p-6 text-center text-xs text-zinc-400">
+                        Belum ada booking pending saat ini.
+                      </div>
+                    ) : (
+                      notifData.recentPending.map((b) => {
+                        const defaultOp = notifData.operators?.[0]
+                        return (
+                          <div key={b.id_booking} className="p-3.5 hover:bg-white/[0.03] space-y-2">
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <p className="font-semibold text-xs text-white">{b.nama_studio}</p>
+                                <p className="text-[11px] text-zinc-400">
+                                  {b.nama_customer} · {String(b.tanggal).split('T')[0]} ({String(b.jam_mulai).substring(0, 5)}–{String(b.jam_selesai).substring(0, 5)})
+                                </p>
+                              </div>
+                              <span className="badge-pending shrink-0">Pending</span>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={() => sendOperatorReminder(b, defaultOp)}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-400 text-black font-bold text-[11px] border border-black shadow-[2px_2px_0_#000] hover:bg-emerald-300 transition-colors"
+                              >
+                                <FaWhatsapp className="text-xs" />
+                                Reminder Operator
+                              </button>
+                              <button
+                                onClick={() => { setNotifOpen(false); navigate('/admin/bookings?filter=pending') }}
+                                className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] text-zinc-200 text-[11px] font-medium hover:bg-white/[0.12]"
+                              >
+                                Detail
+                              </button>
+                            </div>
+                          </div>
+                        )
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={() => setCmdOpen(true)}
+              className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-xl bg-[#1E1E24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-300 text-xs font-semibold transition-all shrink-0 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            >
+              <FaSearch className="text-[11px]" />
+              <span className="hidden sm:inline">Cari fitur...</span>
+              <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/[0.06] font-mono text-[10px] text-zinc-400">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
         </header>
 
         {/* Main Content Canvas */}

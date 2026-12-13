@@ -76,13 +76,13 @@ function App() {
       <Route path="/register"          element={<Register />} />
       <Route path="/contact"           element={<Contact />} />
       
-      {/* Studio pages */}
+      {/* Studio & Guest Booking pages (Tanpa wajib login) */}
       <Route path="/studios"           element={<StudioList />} />
+      <Route path="/booking/:id"       element={<BookingPage />} />
+      <Route path="/payment/:id"       element={<PaymentPage />} />
 
       {/* Customer */}
       <Route path="/dashboard"         element={<PrivateRoute><CustomerDashboard /></PrivateRoute>} />
-      <Route path="/booking/:id"       element={<PrivateRoute><BookingPage /></PrivateRoute>} />
-      <Route path="/payment/:id"       element={<PrivateRoute><PaymentPage /></PrivateRoute>} />
       <Route path="/bookings"          element={<PrivateRoute><BookingHistory /></PrivateRoute>} />
       <Route path="/event-request"     element={<PrivateRoute><EventRequest /></PrivateRoute>} />
       <Route path="/events"            element={<PrivateRoute><EventStatus /></PrivateRoute>} />

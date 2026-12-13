@@ -87,6 +87,8 @@ export const bookingService = {
    * @returns {Promise<Object>} Data booking yang dibuat
    */
   create:          (data)                            => api.post('/bookings', data),
+  createGuest:     (data)                            => api.post('/bookings/guest', data),
+  getNotifications:()                                => api.get('/bookings/notifications'),
 
   /**
    * Ambil seluruh booking (Admin)

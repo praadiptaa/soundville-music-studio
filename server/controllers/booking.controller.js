@@ -1,5 +1,8 @@
 const BookingModel = require('../models/booking.model');
 const StudioModel  = require('../models/studio.model');
+const UserModel    = require('../models/user.model');
+const db           = require('../config/database');
+const jwt          = require('jsonwebtoken');
 
 /**
  * Buat booking studio baru
@@ -416,8 +419,167 @@ const updatePaymentStatus = async (req, res) => {
   }
 };
 
+/**
+ * Buat booking studio sebagai Guest (tanpa harus daftar/login terlebih dahulu)
+ * @route POST /api/bookings/guest
+ * @access Public
+ */
+const createGuestBooking = async (req, res) => {
+  try {
+    const { id_studio, tanggal, jam_mulai, jam_selesai, catatan, nama, no_hp, email } = req.body;
+
+    if (!nama || !no_hp || !id_studio || !tanggal || !jam_mulai || !jam_selesai) {
+      return res.status(400).json({
+        success: false,
+        message: 'Nama, No. WhatsApp, studio, tanggal, dan jam wajib diisi.',
+      });
+    }
+
+    const cleanPhone = String(no_hp).replace(/[^0-9+]/g, '');
+    if (cleanPhone.length < 9) {
+      return res.status(400).json({ success: false, message: 'Nomor WhatsApp/HP tidak valid.' });
+    }
+
+    const normalizedDate = tanggal && tanggal.includes ? tanggal.split('T')[0] : tanggal;
+    if (jam_mulai >= jam_selesai) {
+      return res.status(400).json({ success: false, message: 'Jam mulai harus lebih awal dari jam selesai.' });
+    }
+
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (normalizedDate < today) {
+      return res.status(400).json({ success: false, message: 'Tanggal booking tidak boleh di masa lalu.' });
+    }
+
+    const studio = await StudioModel.findById(id_studio);
+    if (!studio) {
+      return res.status(404).json({ success: false, message: 'Studio tidak ditemukan.' });
+    }
+    if (studio.status !== 'aktif') {
+      return res.status(400).json({ success: false, message: 'Studio tidak tersedia saat ini.' });
+    }
+
+    const isAvailable = await BookingModel.isScheduleAvailable(id_studio, normalizedDate, jam_mulai, jam_selesai);
+    if (!isAvailable) {
+      return res.status(409).json({
+        success: false,
+        message: 'Jadwal yang dipilih sudah dipesan. Silakan pilih jam yang lain.',
+      });
+    }
+
+    // Cari atau buat akun guest customer secara otomatis
+    let guestUser = null;
+    if (email) {
+      guestUser = await UserModel.findByEmail(email.trim().toLowerCase());
+    }
+    if (!guestUser) {
+      const [byPhone] = await db.query('SELECT * FROM users WHERE no_hp = ? LIMIT 1', [cleanPhone]);
+      if (byPhone && byPhone.length > 0) {
+        guestUser = byPhone[0];
+      }
+    }
+
+    let id_user;
+    if (guestUser) {
+      id_user = guestUser.id_user;
+    } else {
+      const guestEmail = email
+        ? email.trim().toLowerCase()
+        : `guest_${cleanPhone.replace(/\D/g, '')}_${Date.now()}@guest.soundville.local`;
+      const randomPass = Math.random().toString(36).slice(-10) + 'Sv!';
+      id_user = await UserModel.create({
+        nama: nama.trim(),
+        email: guestEmail,
+        password: randomPass,
+        no_hp: cleanPhone,
+        role: 'customer',
+      });
+      guestUser = await UserModel.findById(id_user);
+    }
+
+    const jamMulaiNum   = parseFloat(jam_mulai.split(':')[0])   + parseFloat(jam_mulai.split(':')[1])   / 60;
+    const jamSelesaiNum = parseFloat(jam_selesai.split(':')[0]) + parseFloat(jam_selesai.split(':')[1]) / 60;
+    const durasiJam     = jamSelesaiNum - jamMulaiNum;
+    const total_harga   = durasiJam * parseFloat(studio.harga_per_jam);
+
+    const id_booking = await BookingModel.create({
+      id_user, id_studio, tanggal: normalizedDate, jam_mulai, jam_selesai, total_harga, catatan,
+    });
+    const booking = await BookingModel.findById(id_booking);
+
+    // Terbitkan token sesi sementara agar guest bisa langsung upload bukti transfer tanpa login
+    const token = jwt.sign(
+      { id_user, role: guestUser?.role || 'customer', nama: guestUser?.nama || nama.trim() },
+      process.env.JWT_SECRET || 'soundville_jwt_secret_key_2024',
+      { expiresIn: '24h' }
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Booking berhasil dibuat! Silakan lanjutkan pembayaran.',
+      data: booking,
+      token,
+      user: {
+        id_user,
+        nama: guestUser?.nama || nama.trim(),
+        email: guestUser?.email,
+        no_hp: cleanPhone,
+        role: 'customer',
+      },
+    });
+  } catch (err) {
+    console.error('[ERROR] createGuestBooking:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+/**
+ * Ambil notifikasi booking masuk & daftar operator untuk reminder WhatsApp
+ * @route GET /api/bookings/notifications
+ * @access Admin & Operator
+ */
+const getBookingNotifications = async (req, res) => {
+  try {
+    const [pendingRows] = await db.query(`
+      SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
+             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer
+      FROM bookings b
+      JOIN studios s ON b.id_studio = s.id_studio
+      JOIN users u   ON b.id_user   = u.id_user
+      WHERE b.status_booking = 'pending'
+      ORDER BY b.created_at DESC
+      LIMIT 10
+    `);
+
+    const [countRows] = await db.query(`
+      SELECT COUNT(*) AS total FROM bookings WHERE status_booking = 'pending'
+    `);
+
+    const [operators] = await db.query(`
+      SELECT id_user, nama, no_hp, email
+      FROM users
+      WHERE role IN ('operator', 'admin')
+      ORDER BY CASE WHEN role = 'operator' THEN 0 ELSE 1 END, id_user ASC
+    `);
+
+    res.json({
+      success: true,
+      data: {
+        pendingCount: parseInt(countRows[0]?.total || 0, 10),
+        recentPending: pendingRows,
+        operators,
+      },
+    });
+  } catch (err) {
+    console.error('[ERROR] getBookingNotifications:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = {
   createBooking,
+  createGuestBooking,
+  getBookingNotifications,
   getAllBookings,
   getMyBookings,
   getBookingsByUser,

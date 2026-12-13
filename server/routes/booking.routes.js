@@ -6,7 +6,7 @@
  */
 const router = require('express').Router(); // Express router
 const { // Import booking controller functions
-  createBooking, getAllBookings, getMyBookings,
+  createBooking, createGuestBooking, getBookingNotifications, getAllBookings, getMyBookings,
   getBookingsByUser, getBookingById, updateBookingStatus, cancelBooking,
   getSchedule, getScheduleByMonth, updatePaymentStatus,
 } = require('../controllers/booking.controller');
@@ -33,6 +33,20 @@ router.get('/schedule',       getSchedule);
  * @returns {200} List jadwal booking dalam bulan tersebut
  */
 router.get('/schedule/month', getScheduleByMonth);
+
+/**
+ * @route POST /api/bookings/guest
+ * @description Guest membuat booking studio tanpa harus login/daftar akun
+ * @access Public
+ */
+router.post('/guest', createGuestBooking);
+
+/**
+ * @route GET /api/bookings/notifications
+ * @description Ambil daftar booking pending terbaru & kontak operator untuk reminder
+ * @access Admin & Operator
+ */
+router.get('/notifications', verifyToken, isAdmin, getBookingNotifications);
 
 // --- CUSTOMER ROUTES (Memerlukan login) ---
 /**

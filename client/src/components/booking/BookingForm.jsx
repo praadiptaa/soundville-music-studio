@@ -3,7 +3,8 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { bookingService } from '../../services'
-import { FaClock, FaRupeeSign, FaInfoCircle } from 'react-icons/fa'
+import { useAuth } from '../../context/AuthContext'
+import { FaClock, FaRupeeSign, FaInfoCircle, FaUser, FaPhone, FaEnvelope } from 'react-icons/fa'
 import toast from 'react-hot-toast'
 
 const schema = yup.object({
@@ -40,10 +41,14 @@ const TIME_SLOTS = [
  * @returns {React.ReactElement} BookingForm element
  */
 export default function BookingForm({ studio, selectedDate, onSuccess }) {
+  const { user, login } = useAuth()
   const [bookedSlots, setBookedSlots]   = useState([])
   const [totalHarga,  setTotalHarga]    = useState(0)
   const [loading,     setLoading]       = useState(false)
   const [checkLoading, setCheckLoading] = useState(false)
+  const [guestNama,   setGuestNama]     = useState('')
+  const [guestPhone,  setGuestPhone]    = useState('')
+  const [guestEmail,  setGuestEmail]    = useState('')
 
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: yupResolver(schema),
@@ -83,15 +88,38 @@ export default function BookingForm({ studio, selectedDate, onSuccess }) {
   }
 
   const onSubmit = async (values) => {
+    if (!user && (!guestNama.trim() || !guestPhone.trim())) {
+      toast.error('Nama dan No. WhatsApp wajib diisi untuk booking tanpa login.')
+      return
+    }
     setLoading(true)
     try {
-      const { data } = await bookingService.create({
-        id_studio:   studio.id_studio,
-        tanggal:     selectedDate,
-        jam_mulai:   values.jam_mulai,
-        jam_selesai: values.jam_selesai,
-        catatan:     values.catatan,
-      })
+      let data
+      if (user) {
+        const res = await bookingService.create({
+          id_studio:   studio.id_studio,
+          tanggal:     selectedDate,
+          jam_mulai:   values.jam_mulai,
+          jam_selesai: values.jam_selesai,
+          catatan:     values.catatan,
+        })
+        data = res.data
+      } else {
+        const res = await bookingService.createGuest({
+          id_studio:   studio.id_studio,
+          tanggal:     selectedDate,
+          jam_mulai:   values.jam_mulai,
+          jam_selesai: values.jam_selesai,
+          catatan:     values.catatan,
+          nama:        guestNama.trim(),
+          no_hp:       guestPhone.trim(),
+          email:       guestEmail.trim() || undefined,
+        })
+        data = res.data
+        if (data.token && data.user) {
+          login(data.user, data.token)
+        }
+      }
       toast.success('Booking berhasil! Silakan upload bukti pembayaran.')
       onSuccess?.(data.data)
     } catch (err) {
@@ -116,6 +144,58 @@ export default function BookingForm({ studio, selectedDate, onSuccess }) {
         <h3 className="font-semibold text-white text-lg mb-1">Form Booking</h3>
         <p className="text-sm text-gray-400">Tanggal: <span className="text-primary-400 font-medium">{selectedDate}</span></p>
       </div>
+
+      {/* Data Pemesan (Guest Mode — Tanpa Wajib Login) */}
+      {!user && (
+        <div className="p-4 rounded-xl bg-primary-400/10 border-2 border-primary-400/40 space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary-400">
+              Booking Cepat (Tanpa Login)
+            </p>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-zinc-300 mb-1">Nama Lengkap *</label>
+            <div className="relative">
+              <FaUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs" />
+              <input
+                type="text"
+                required
+                placeholder="Nama kamu / nama band"
+                value={guestNama}
+                onChange={e => setGuestNama(e.target.value)}
+                className="input-field pl-9"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-zinc-300 mb-1">No. WhatsApp / HP *</label>
+            <div className="relative">
+              <FaPhone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs" />
+              <input
+                type="tel"
+                required
+                placeholder="08xxxxxxxxxx"
+                value={guestPhone}
+                onChange={e => setGuestPhone(e.target.value)}
+                className="input-field pl-9"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-zinc-300 mb-1">Email (Opsional)</label>
+            <div className="relative">
+              <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs" />
+              <input
+                type="email"
+                placeholder="email@example.com"
+                value={guestEmail}
+                onChange={e => setGuestEmail(e.target.value)}
+                className="input-field pl-9"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Jam Mulai */}
       <div>
