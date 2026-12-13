@@ -84,14 +84,11 @@ export default function Home() {
             Book slotmu dalam hitungan detik!
           </p>
 
-          {/* Tactile Comic CTA buttons */}
+          {/* Tactile Comic CTA button */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
             <Link to="/studios" className="btn-primary w-full sm:w-auto px-9 py-3.5 text-base group">
               Explore Studio
               <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link to="/register" className="btn-secondary w-full sm:w-auto px-9 py-3.5 text-base">
-              Daftar Gratis
             </Link>
           </div>
 
@@ -298,10 +295,10 @@ export default function Home() {
             Buat akun gratis dan langsung cek ketersediaan studio real-time hari ini.
           </p>
           <Link
-            to="/register"
+            to="/studios"
             className="inline-flex items-center justify-center gap-2 bg-black hover:bg-[#1E1E24] text-primary-400 font-bold text-base px-9 py-3.5 min-h-[48px] rounded-xl border-2 border-black shadow-[4px_4px_0_#C9332B] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9332B] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all"
           >
-            Mulai Sekarang
+            Booking Sekarang
             <FaArrowRight className="text-xs" />
           </Link>
         </div>

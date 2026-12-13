@@ -142,16 +142,7 @@ export default function Navbar() {
                   </button>
                 </div>
               </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/login" className="px-4 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition-colors">
-                  Masuk
-                </Link>
-                <Link to="/register" className="btn-primary text-xs py-2 px-5 min-h-[36px]">
-                  Daftar
-                </Link>
-              </div>
-            )}
+            ) : null}
           </div>
 
           {/* Mobile toggle (44px touch target) */}
@@ -226,12 +217,7 @@ export default function Navbar() {
                   </button>
                 </div>
               </div>
-            ) : (
-              <div className="pt-3 mt-2 border-t border-white/[0.07] grid grid-cols-2 gap-2">
-                <Link to="/login" className="btn-secondary text-sm py-2.5" onClick={() => setOpen(false)}>Masuk</Link>
-                <Link to="/register" className="btn-primary text-sm py-2.5" onClick={() => setOpen(false)}>Daftar</Link>
-              </div>
-            )}
+            ) : null}
           </div>
         )}
       </div>
