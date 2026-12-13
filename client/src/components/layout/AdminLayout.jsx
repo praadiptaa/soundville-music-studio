@@ -119,7 +119,7 @@ export default function AdminLayout({ children, title }) {
 
       <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
         {/* Sticky Translucent Command Header */}
-        <header className="sticky top-0 z-30 h-16 bg-[#101016]/95 backdrop-blur-md border-b-2 border-white/15 shadow-[0_3px_0_#000] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 safe-top">
+        <header className="sticky top-0 z-30 h-16 bg-[#0E0E11]/95 backdrop-blur-md border-b-2 border-white/15 shadow-[0_3px_0_#000] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 safe-top">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -143,7 +143,7 @@ export default function AdminLayout({ children, title }) {
           {/* Global Command Palette Trigger (MacBook Cmd+K feel) */}
           <button
             onClick={() => setCmdOpen(true)}
-            className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-xl bg-[#1a1a24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-300 text-xs font-semibold transition-all shrink-0 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-xl bg-[#1E1E24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-300 text-xs font-semibold transition-all shrink-0 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             <FaSearch className="text-[11px]" />
             <span className="hidden sm:inline">Cari fitur...</span>

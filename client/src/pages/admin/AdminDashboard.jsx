@@ -18,8 +18,8 @@ function MetricCard({ icon, label, value, tag, onClick, accent = false }) {
       onClick={onClick}
       className={`text-left rounded-2xl p-5 border-2 transition-all duration-150 group flex flex-col justify-between min-h-[132px] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${
         accent
-          ? 'bg-primary-400 bg-halftone-dark border-black text-black shadow-[5px_5px_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#FF3B6B]'
-          : 'bg-[#16161f] border-white/20 text-white shadow-[4px_4px_0_#000] hover:border-primary-400 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C8FF00]'
+          ? 'bg-primary-400 bg-halftone-dark border-black text-black shadow-[5px_5px_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#C9332B]'
+          : 'bg-[#16161B] border-white/20 text-white shadow-[4px_4px_0_#000] hover:border-primary-400 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#F7CF28]'
       }`}
     >
       <div className="flex items-center justify-between w-full">
@@ -249,8 +249,8 @@ export default function AdminDashboard() {
                       i === 0
                         ? 'bg-primary-400 text-black'
                         : i === 1
-                        ? 'bg-[#00E5FF] text-black'
-                        : 'bg-[#FFD600] text-black'
+                        ? 'bg-[#FFF8E7] text-black'
+                        : 'bg-[#F7CF28] text-black'
                     }`}
                   >
                     {String(i + 1).padStart(2, '0')}

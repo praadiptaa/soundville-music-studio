@@ -15,23 +15,23 @@ const features = [
     title: 'Booking Instan',
     desc: 'Pilih ruangan, tanggal, dan jam langsung dari browser tanpa chat bolak-balik.',
     badgeBg: 'bg-primary-400 text-black',
-    shadow: 'hover:shadow-[7px_7px_0_#C8FF00]',
+    shadow: 'hover:shadow-[7px_7px_0_#F7CF28]',
   },
   {
     num: '02',
     icon: <FaBolt />,
     title: 'Jadwal Real-Time',
     desc: 'Deteksi anti-bentrok otomatis. Slot yang kamu lihat selalu sinkron dengan studio.',
-    badgeBg: 'bg-[#00E5FF] text-black',
-    shadow: 'hover:shadow-[7px_7px_0_#00E5FF]',
+    badgeBg: 'bg-[#FFF8E7] text-black',
+    shadow: 'hover:shadow-[7px_7px_0_#FFF8E7]',
   },
   {
     num: '03',
     icon: <FaStar />,
     title: 'Event & Rental',
     desc: 'Sound system, lighting, dan produksi live music untuk gigs hingga private gathering.',
-    badgeBg: 'bg-[#FF3B6B] text-white',
-    shadow: 'hover:shadow-[7px_7px_0_#FF3B6B]',
+    badgeBg: 'bg-[#C9332B] text-white',
+    shadow: 'hover:shadow-[7px_7px_0_#C9332B]',
   },
 ]
 
@@ -47,15 +47,15 @@ export default function Home() {
 
       {/* HERO — Neo-Brutalist Comic Studio */}
       <section className="relative overflow-hidden bg-grid-subtle border-b-2 border-white/15">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#101016]/40 to-[#101016]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#0E0E11]/40 to-[#0E0E11]" />
 
         <div className="relative max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-20 sm:pt-24 sm:pb-28 text-center">
           {/* Floating Comic Stickers (Desktop/Tablet) */}
-          <span className="hidden md:inline-flex comic-sticker bg-[#FFD600] text-black text-lg absolute top-14 left-6 -rotate-6 animate-wobble">
+          <span className="hidden md:inline-flex comic-sticker bg-[#F7CF28] text-black text-lg absolute top-14 left-6 -rotate-6 animate-wobble">
             OPEN DAILY!
           </span>
           <span
-            className="hidden md:inline-flex comic-sticker bg-[#FF3B6B] text-white text-lg absolute top-24 right-6 rotate-6 animate-wobble"
+            className="hidden md:inline-flex comic-sticker bg-[#C9332B] text-white text-lg absolute top-24 right-6 rotate-6 animate-wobble"
             style={{ animationDelay: '0.6s' }}
           >
             NO BENTROK!
@@ -103,13 +103,13 @@ export default function Home() {
           {/* Comic Stats Cards */}
           <div className="grid grid-cols-3 max-w-2xl mx-auto gap-3 sm:gap-5">
             {[
-              ['3+', 'Studio Rooms', 'bg-[#FFD600] text-black'],
-              ['500+', 'Sessions', 'bg-[#00E5FF] text-black'],
-              ['24/7', 'Online', 'bg-[#FF3B6B] text-white'],
+              ['3+', 'Studio Rooms', 'bg-[#F7CF28] text-black'],
+              ['500+', 'Sessions', 'bg-[#FFF8E7] text-black'],
+              ['24/7', 'Online', 'bg-[#C9332B] text-white'],
             ].map(([num, label, tone]) => (
               <div
                 key={label}
-                className="bg-[#16161f] border-2 border-white/20 rounded-2xl p-3.5 sm:p-5 shadow-[4px_4px_0_#000] hover:-translate-y-1 hover:shadow-[6px_6px_0_#C8FF00] transition-all duration-150"
+                className="bg-[#16161B] border-2 border-white/20 rounded-2xl p-3.5 sm:p-5 shadow-[4px_4px_0_#000] hover:-translate-y-1 hover:shadow-[6px_6px_0_#F7CF28] transition-all duration-150"
               >
                 <span className={`inline-block font-comic text-xl sm:text-3xl tracking-wider px-2.5 py-0.5 rounded-lg border-2 border-black shadow-[2px_2px_0_#000] ${tone}`}>
                   {num}
@@ -129,7 +129,7 @@ export default function Home() {
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span key={i} className="flex items-center gap-10 font-comic text-xl tracking-[0.08em] whitespace-nowrap">
               {item}
-              <span className="inline-block w-2.5 h-2.5 rotate-45 bg-[#FF3B6B] border border-black" />
+              <span className="inline-block w-2.5 h-2.5 rotate-45 bg-[#C9332B] border border-black" />
             </span>
           ))}
         </div>
@@ -139,7 +139,7 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-5 sm:px-6 py-20 sm:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="comic-sticker bg-[#00E5FF] text-black text-base -rotate-2 mb-3">
+            <span className="comic-sticker bg-[#FFF8E7] text-black text-base -rotate-2 mb-3">
               WHY SOUNDVILLE?
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-comic-shadow leading-tight">
@@ -154,7 +154,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-5">
           {features.map((f, idx) => (
             <ScrollAnimation key={f.title} animation="scale-in" style={{ animationDelay: `${idx * 0.08}s` }}>
-              <div className={`bg-[#16161f] rounded-2xl border-2 border-white/20 p-7 h-full shadow-[5px_5px_0_#000] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 ${f.shadow} group`}>
+              <div className={`bg-[#16161B] rounded-2xl border-2 border-white/20 p-7 h-full shadow-[5px_5px_0_#000] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 ${f.shadow} group`}>
                 <div className="flex items-center justify-between mb-7">
                   <span className={`w-12 h-12 rounded-xl border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-lg transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105 ${f.badgeBg}`}>
                     {f.icon}
@@ -179,7 +179,7 @@ export default function Home() {
       <section id="studio" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 border-t-2 border-white/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="comic-sticker bg-[#FFD600] text-black text-base rotate-1 mb-3">
+            <span className="comic-sticker bg-[#F7CF28] text-black text-base rotate-1 mb-3">
               INSIDE THE ROOM
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-comic-shadow">
@@ -195,11 +195,11 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
           {[
             { img: '/drum-set.jpg', label: '01 · DRUMS', title: 'Set Drum Akustik', tag: 'bg-primary-400 text-black' },
-            { img: '/guitar-set.jpg', label: '02 · STRINGS', title: 'Set Gitar & Rig', tag: 'bg-[#00E5FF] text-black' },
-            { img: '/amps.jpg', label: '03 · AUDIO', title: 'Amplifier & PA', tag: 'bg-[#FF3B6B] text-white' },
+            { img: '/guitar-set.jpg', label: '02 · STRINGS', title: 'Set Gitar & Rig', tag: 'bg-[#FFF8E7] text-black' },
+            { img: '/amps.jpg', label: '03 · AUDIO', title: 'Amplifier & PA', tag: 'bg-[#C9332B] text-white' },
           ].map((item, idx) => (
             <ScrollAnimation key={item.title} animation="scale-in" style={{ animationDelay: `${idx * 0.08}s` }}>
-              <div className="group relative overflow-hidden rounded-2xl aspect-[4/5] bg-[#16161f] border-2 border-white/25 shadow-[6px_6px_0_#000] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#C8FF00]">
+              <div className="group relative overflow-hidden rounded-2xl aspect-[4/5] bg-[#16161B] border-2 border-white/25 shadow-[6px_6px_0_#000] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_#F7CF28]">
                 <img
                   src={item.img}
                   alt={item.title}
@@ -225,7 +225,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <ScrollAnimation animation="slide-in-left">
             <div>
-              <span className="comic-sticker bg-[#FF3B6B] text-white text-base -rotate-2 mb-3">
+              <span className="comic-sticker bg-[#C9332B] text-white text-base -rotate-2 mb-3">
                 LIVE PRODUCTION
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-comic-shadow mb-5 leading-tight">
@@ -244,7 +244,7 @@ export default function Home() {
                 ].map((service) => (
                   <div
                     key={service}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-[#16161f] border-2 border-white/15 shadow-[3px_3px_0_#000] hover:border-primary-400 hover:-translate-y-0.5 transition-all"
+                    className="flex items-center gap-3 p-3.5 rounded-xl bg-[#16161B] border-2 border-white/15 shadow-[3px_3px_0_#000] hover:border-primary-400 hover:-translate-y-0.5 transition-all"
                   >
                     <span className="w-6 h-6 rounded-lg bg-primary-400 text-black border-2 border-black flex items-center justify-center shrink-0 text-[10px]">
                       <FaCheck />
@@ -262,7 +262,7 @@ export default function Home() {
           </ScrollAnimation>
 
           <ScrollAnimation animation="slide-in-right">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-white/25 bg-[#16161f] shadow-[7px_7px_0_#00E5FF] aspect-[4/3] flex items-end p-7 sm:p-9">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-white/25 bg-[#16161B] shadow-[7px_7px_0_#FFF8E7] aspect-[4/3] flex items-end p-7 sm:p-9">
               <img
                 src="/studio-hero.jpg"
                 alt="Soundville Live Event"
@@ -288,7 +288,7 @@ export default function Home() {
       {/* POP ART CTA BANNER */}
       <section className="max-w-6xl mx-auto px-5 sm:px-6 pb-20">
         <div className="relative overflow-hidden rounded-3xl bg-primary-400 bg-halftone-dark text-black border-2 border-black shadow-[8px_8px_0_#000] p-10 sm:p-16 text-center">
-          <span className="comic-sticker bg-[#FFD600] text-black text-base -rotate-3 mb-4">
+          <span className="comic-sticker bg-[#F7CF28] text-black text-base -rotate-3 mb-4">
             LET&apos;S JAM!
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
@@ -299,7 +299,7 @@ export default function Home() {
           </p>
           <Link
             to="/register"
-            className="inline-flex items-center justify-center gap-2 bg-black hover:bg-[#1a1a24] text-primary-400 font-bold text-base px-9 py-3.5 min-h-[48px] rounded-xl border-2 border-black shadow-[4px_4px_0_#FF3B6B] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#FF3B6B] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all"
+            className="inline-flex items-center justify-center gap-2 bg-black hover:bg-[#1E1E24] text-primary-400 font-bold text-base px-9 py-3.5 min-h-[48px] rounded-xl border-2 border-black shadow-[4px_4px_0_#C9332B] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9332B] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all"
           >
             Mulai Sekarang
             <FaArrowRight className="text-xs" />
@@ -312,7 +312,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-8 items-stretch mb-10">
           <div className="card p-7 sm:p-9 flex flex-col justify-between gap-8">
             <div>
-              <span className="comic-sticker bg-[#00E5FF] text-black text-sm -rotate-2 mb-3">FIND US</span>
+              <span className="comic-sticker bg-[#FFF8E7] text-black text-sm -rotate-2 mb-3">FIND US</span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-comic-shadow mb-6">
                 Kunjungi Studio
               </h2>
@@ -330,7 +330,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <span className="w-10 h-10 rounded-xl bg-[#FFD600] text-black border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#F7CF28] text-black border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center shrink-0">
                     <FaPhoneAlt className="text-sm" />
                   </span>
                   <div>
@@ -341,7 +341,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <span className="w-10 h-10 rounded-xl bg-[#FF3B6B] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#C9332B] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center shrink-0">
                     <FaClock className="text-sm" />
                   </span>
                   <div>
@@ -382,7 +382,7 @@ export default function Home() {
             className="card p-6 flex items-center justify-between group"
           >
             <div className="flex items-center gap-4">
-              <span className="w-12 h-12 rounded-xl bg-[#FF3B6B] border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-xl text-white group-hover:rotate-6 transition-transform">
+              <span className="w-12 h-12 rounded-xl bg-[#C9332B] border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-xl text-white group-hover:rotate-6 transition-transform">
                 <FaInstagram />
               </span>
               <div>
@@ -400,7 +400,7 @@ export default function Home() {
             className="card p-6 flex items-center justify-between group"
           >
             <div className="flex items-center gap-4">
-              <span className="w-12 h-12 rounded-xl bg-[#00E5FF] border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-xl text-black group-hover:-rotate-6 transition-transform">
+              <span className="w-12 h-12 rounded-xl bg-[#FFF8E7] border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-xl text-black group-hover:-rotate-6 transition-transform">
                 <FaTiktok />
               </span>
               <div>
@@ -414,7 +414,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t-2 border-white/15 bg-[#0c0c12] py-8 safe-bottom">
+      <footer className="border-t-2 border-white/15 bg-[#0A0A0C] py-8 safe-bottom">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary-400 border border-black" />

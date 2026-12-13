@@ -34,7 +34,7 @@ export default function StudioCard({ studio }) {
           className={`absolute top-3 left-3 comic-sticker text-sm -rotate-3 ${
             isActive
               ? 'bg-primary-400 text-black'
-              : 'bg-[#FF3B6B] text-white'
+              : 'bg-[#C9332B] text-white'
           }`}
         >
           {isActive ? 'AVAILABLE!' : 'FULL!'}

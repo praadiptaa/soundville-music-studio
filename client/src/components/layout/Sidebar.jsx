@@ -59,7 +59,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Sidebar Rail */}
       <aside
-        className={`fixed lg:sticky lg:top-0 lg:h-screen top-0 bottom-0 left-0 z-50 w-[260px] shrink-0 bg-[#14141e] border-r-2 border-white/15 flex flex-col safe-top safe-bottom transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+        className={`fixed lg:sticky lg:top-0 lg:h-screen top-0 bottom-0 left-0 z-50 w-[260px] shrink-0 bg-[#141419] border-r-2 border-white/15 flex flex-col safe-top safe-bottom transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

@@ -7,18 +7,18 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    background-color: #101016;
+    background-color: #0E0E11;
     color-scheme: dark;
   }
 
   body {
-    @apply bg-[#101016] text-zinc-100 font-sans;
+    @apply bg-[#0E0E11] text-[#FFF8E7] font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     background-image:
-      radial-gradient(rgba(200, 255, 0, 0.08) 1.15px, transparent 1.15px),
-      radial-gradient(rgba(255, 59, 107, 0.04) 1px, transparent 1px);
+      radial-gradient(rgba(247, 207, 40, 0.08) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(201, 51, 43, 0.055) 1px, transparent 1px);
     background-size: 24px 24px, 48px 48px;
     background-position: 0 0, 12px 12px;
   }
@@ -37,56 +37,56 @@
     height: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #101016;
+    background: #0E0E11;
   }
   ::-webkit-scrollbar-thumb {
-    background: #C8FF00;
-    border: 2px solid #101016;
+    background: #F7CF28;
+    border: 2px solid #0E0E11;
     border-radius: 999px;
   }
 
   ::selection {
-    background-color: #C8FF00;
-    color: #09090d;
+    background-color: #F7CF28;
+    color: #0E0E11;
   }
 }
 
 @layer components {
   /* Tactile Comic Buttons — lift on hover, slam into shadow on press */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-primary-400 text-dark-900 font-bold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-black shadow-[4px_4px_0_#000] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] hover:bg-[#d8ff42] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 bg-primary-400 text-dark-900 font-bold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-black shadow-[4px_4px_0_#000] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] hover:bg-[#FFD93D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-[#1a1a24] text-white font-semibold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-white/80 shadow-[4px_4px_0_#000] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-[6px_6px_0_#C8FF00] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 bg-[#1E1E24] text-white font-semibold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-white/80 shadow-[4px_4px_0_#000] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-[6px_6px_0_#F7CF28] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 bg-[#FF3B6B] text-white font-bold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-black shadow-[4px_4px_0_#000] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 bg-[#C9332B] text-white font-bold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-black shadow-[4px_4px_0_#000] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
   .btn-success {
     @apply inline-flex items-center justify-center gap-2 bg-emerald-400 text-dark-900 font-bold text-sm py-2.5 px-6 rounded-xl min-h-[44px] border-2 border-black shadow-[4px_4px_0_#000] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
   .input-field {
-    @apply w-full bg-[#16161f] border-2 border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-4 py-3 min-h-[44px] text-sm shadow-[3px_3px_0_#000] focus:outline-none focus:border-primary-400 focus:shadow-[4px_4px_0_#C8FF00] transition-all duration-150;
+    @apply w-full bg-[#16161B] border-2 border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-4 py-3 min-h-[44px] text-sm shadow-[3px_3px_0_#000] focus:outline-none focus:border-primary-400 focus:shadow-[4px_4px_0_#F7CF28] transition-all duration-150;
   }
   .card {
-    @apply bg-[#16161f] rounded-2xl border-2 border-white/15 p-6 shadow-[5px_5px_0_#000] transition-all duration-200 hover:border-primary-400/70 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#C8FF00];
+    @apply bg-[#16161B] rounded-2xl border-2 border-white/15 p-6 shadow-[5px_5px_0_#000] transition-all duration-200 hover:border-primary-400/70 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#F7CF28];
   }
 
   /* Comic Badges (bold ink borders + hard micro shadow) */
   .badge-pending {
-    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FFD600] text-black border-2 border-black shadow-[2px_2px_0_#000];
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#F7CF28] text-black border-2 border-black shadow-[2px_2px_0_#000];
   }
   .badge-confirmed {
     @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-primary-400 text-black border-2 border-black shadow-[2px_2px_0_#000];
   }
   .badge-rejected {
-    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FF3B6B] text-white border-2 border-black shadow-[2px_2px_0_#000];
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#C9332B] text-white border-2 border-black shadow-[2px_2px_0_#000];
   }
   .badge-cancelled {
     @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-zinc-700 text-zinc-200 border-2 border-black shadow-[2px_2px_0_#000];
   }
   .badge-verified {
-    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#00E5FF] text-black border-2 border-black shadow-[2px_2px_0_#000];
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FFF8E7] text-black border-2 border-black shadow-[2px_2px_0_#000];
   }
 
   /* Comic Sticker / Pop Label */
@@ -98,7 +98,7 @@
   }
 
   .glass-pill {
-    @apply inline-flex items-center gap-2 bg-[#1a1a24] border-2 border-primary-400 rounded-full px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-primary-400 shadow-[3px_3px_0_#000];
+    @apply inline-flex items-center gap-2 bg-[#1E1E24] border-2 border-primary-400 rounded-full px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-primary-400 shadow-[3px_3px_0_#000];
   }
   .safe-top {
     padding-top: env(safe-area-inset-top);
@@ -111,7 +111,7 @@
 /* Ben-Day comic halftone overlay for hero & CTA banners */
 .bg-grid-subtle {
   background-image:
-    radial-gradient(rgba(200, 255, 0, 0.14) 1.5px, transparent 1.5px);
+    radial-gradient(rgba(247, 207, 40, 0.14) 1.5px, transparent 1.5px);
   background-size: 20px 20px;
 }
 
@@ -126,8 +126,8 @@
   text-shadow: 4px 4px 0 #000000;
 }
 
-.text-comic-lime {
-  text-shadow: 3px 3px 0 #C8FF00;
+.text-comic-yellow {
+  text-shadow: 3px 3px 0 #F7CF28;
 }
 
 /* Soundwave Equalizer — chunky comic bars with ink outlines */
@@ -140,16 +140,16 @@
 
 .soundwave-bar {
   width: 8px;
-  background: #C8FF00;
+  background: #F7CF28;
   border: 2px solid #000;
   border-radius: 4px;
   box-shadow: 2px 2px 0 #000;
 }
 
-.soundwave-bar:nth-child(2) { background: #00E5FF; animation: soundwave 0.75s ease-in-out 0.12s infinite; }
-.soundwave-bar:nth-child(4) { background: #FF3B6B; animation: soundwave 0.75s ease-in-out 0.32s infinite; }
+.soundwave-bar:nth-child(2) { background: #FFF8E7; animation: soundwave 0.75s ease-in-out 0.12s infinite; }
+.soundwave-bar:nth-child(4) { background: #C9332B; animation: soundwave 0.75s ease-in-out 0.32s infinite; }
 .soundwave-bar:nth-child(1) { animation: soundwave 0.75s ease-in-out infinite; }
-.soundwave-bar:nth-child(3) { background: #FFD600; animation: soundwave 0.75s ease-in-out 0.22s infinite; }
+.soundwave-bar:nth-child(3) { background: #F7CF28; animation: soundwave 0.75s ease-in-out 0.22s infinite; }
 .soundwave-bar:nth-child(5) { animation: soundwave 0.75s ease-in-out 0.42s infinite; }
 
 /* Subtle Comic Float & Wobble Micro-Animations */
@@ -209,8 +209,8 @@
   width: 44px;
   height: 44px;
   border: 4px solid rgba(255, 255, 255, 0.12);
-  border-top: 4px solid #C8FF00;
-  border-right: 4px solid #FF3B6B;
+  border-top: 4px solid #F7CF28;
+  border-right: 4px solid #C9332B;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -223,7 +223,7 @@
    ADMIN CONSOLE COMIC DESIGN SYSTEM (.admin-shell)
    ============================================================ */
 .admin-shell .card {
-  @apply bg-[#16161f] border-2 border-white/15 rounded-2xl shadow-[4px_4px_0_#000] hover:border-primary-400/70 hover:shadow-[6px_6px_0_#C8FF00] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150;
+  @apply bg-[#16161B] border-2 border-white/15 rounded-2xl shadow-[4px_4px_0_#000] hover:border-primary-400/70 hover:shadow-[6px_6px_0_#F7CF28] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150;
 }
 
 .admin-shell table {
@@ -231,7 +231,7 @@
 }
 
 .admin-shell thead {
-  @apply bg-[#1e1e2b] border-b-2 border-white/15;
+  @apply bg-[#202028] border-b-2 border-white/15;
 }
 
 .admin-shell thead th {
@@ -259,11 +259,11 @@
 .admin-shell input[type="tel"],
 .admin-shell select,
 .admin-shell textarea {
-  @apply rounded-xl border-2 border-zinc-700 bg-[#14141d] text-white placeholder-zinc-500 focus:border-primary-400 focus:shadow-[3px_3px_0_#C8FF00] focus:outline-none;
+  @apply rounded-xl border-2 border-zinc-700 bg-[#14141d] text-white placeholder-zinc-500 focus:border-primary-400 focus:shadow-[3px_3px_0_#F7CF28] focus:outline-none;
 }
 
 .admin-shell select option {
-  background-color: #16161f;
+  background-color: #16161B;
   color: #ffffff;
 }
 
