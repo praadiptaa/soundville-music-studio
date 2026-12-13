@@ -609,10 +609,82 @@ const getBookingNotifications = async (req, res) => {
   }
 };
 
+/**
+ * Reschedule jadwal booking (Customer pemilik atau Admin)
+ * @route PUT /api/bookings/:id/reschedule
+ */
+const rescheduleBooking = async (req, res) => {
+  try {
+    const id_booking = req.params.id;
+    const { tanggal, jam_mulai, jam_selesai, catatan } = req.body;
+
+    if (!tanggal || !jam_mulai || !jam_selesai) {
+      return res.status(400).json({ success: false, message: 'Tanggal, jam mulai, dan jam selesai wajib diisi.' });
+    }
+    if (jam_mulai >= jam_selesai) {
+      return res.status(400).json({ success: false, message: 'Jam mulai harus lebih awal dari jam selesai.' });
+    }
+
+    const normalizedDate = tanggal && tanggal.includes ? tanggal.split('T')[0] : tanggal;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (normalizedDate < today) {
+      return res.status(400).json({ success: false, message: 'Tanggal reschedule tidak boleh di masa lalu.' });
+    }
+
+    const booking = await BookingModel.findById(id_booking);
+    if (!booking) {
+      return res.status(404).json({ success: false, message: 'Booking tidak ditemukan.' });
+    }
+
+    const isStaff = ['admin', 'operator'].includes(req.user.role);
+    if (!isStaff && booking.id_user !== req.user.id_user) {
+      return res.status(403).json({ success: false, message: 'Akses ditolak.' });
+    }
+    if (['rejected', 'cancelled'].includes(booking.status_booking)) {
+      return res.status(400).json({ success: false, message: 'Booking yang sudah dibatalkan/ditolak tidak bisa di-reschedule.' });
+    }
+
+    const isAvailable = await BookingModel.isScheduleAvailable(
+      booking.id_studio, normalizedDate, jam_mulai, jam_selesai, id_booking
+    );
+    if (!isAvailable) {
+      return res.status(409).json({
+        success: false,
+        message: 'Jadwal baru yang dipilih sudah terpesan. Silakan pilih jam lain.',
+      });
+    }
+
+    const studio = await StudioModel.findById(booking.id_studio);
+    const jamMulaiNum   = parseFloat(jam_mulai.split(':')[0])   + parseFloat(jam_mulai.split(':')[1])   / 60;
+    const jamSelesaiNum = parseFloat(jam_selesai.split(':')[0]) + parseFloat(jam_selesai.split(':')[1]) / 60;
+    const durasiJam     = jamSelesaiNum - jamMulaiNum;
+    const total_harga   = durasiJam * parseFloat(studio?.harga_per_jam || 0);
+
+    await db.query(
+      `UPDATE bookings
+       SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, total_harga = ?, catatan = COALESCE(?, catatan)
+       WHERE id_booking = ?`,
+      [normalizedDate, jam_mulai, jam_selesai, total_harga, catatan || null, id_booking]
+    );
+
+    const updated = await BookingModel.findById(id_booking);
+    res.json({
+      success: true,
+      message: 'Jadwal booking berhasil di-reschedule!',
+      data: updated,
+    });
+  } catch (err) {
+    console.error('[ERROR] rescheduleBooking:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = {
   createBooking,
   createGuestBooking,
   getBookingNotifications,
+  rescheduleBooking,
   getAllBookings,
   getMyBookings,
   getBookingsByUser,

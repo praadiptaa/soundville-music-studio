@@ -10,13 +10,40 @@ import { FaCalendarAlt, FaClock, FaBuilding, FaArrowRight, FaInfoCircle, FaTimes
 const formatRupiah = (n) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n)
 
-// Modal untuk cancel booking dengan catatan
-function CancelModal({ booking, onConfirm, onCancel, isLoading }) {
+// Modal untuk reschedule atau cancel booking dengan catatan
+function CancelModal({ booking, onConfirm, onRescheduleDone, onCancel, isLoading }) {
+  const [mode, setMode] = useState('reschedule') // 'reschedule' | 'cancel'
   const [catatan, setCatatan] = useState('')
+  const [tanggal, setTanggal] = useState(booking?.tanggal ? String(booking.tanggal).split('T')[0] : '')
+  const [jamMulai, setJamMulai] = useState(booking?.jam_mulai?.substring(0, 5) || '10:00')
+  const [jamSelesai, setJamSelesai] = useState(booking?.jam_selesai?.substring(0, 5) || '12:00')
+  const [rescheduling, setRescheduling] = useState(false)
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (mode === 'reschedule') {
+      if (!tanggal || !jamMulai || !jamSelesai) {
+        toast.error('Tanggal dan jam baru wajib diisi')
+        return
+      }
+      setRescheduling(true)
+      try {
+        await bookingService.reschedule(booking.id_booking, {
+          tanggal,
+          jam_mulai: jamMulai,
+          jam_selesai: jamSelesai,
+        })
+        toast.success('Jadwal berhasil di-reschedule!')
+        onRescheduleDone?.()
+      } catch (err) {
+        toast.error(err.response?.data?.message || 'Gagal reschedule jadwal')
+      } finally {
+        setRescheduling(false)
+      }
+      return
+    }
+
     if (!catatan.trim()) {
-      toast.error('Catatan pembatalan harus diisi')
+      toast.error('Catatan pembatalan harus diisi jika tidak ingin reschedule')
       return
     }
     onConfirm(booking.id_booking, catatan)
@@ -24,38 +51,103 @@ function CancelModal({ booking, onConfirm, onCancel, isLoading }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-dark-800 rounded-xl max-w-md w-full p-6">
-        <h2 className="text-xl font-bold text-white mb-4">Batalkan Booking</h2>
-        <p className="text-gray-400 mb-4">
-          <strong>{booking.nama_studio}</strong>
-        </p>
-        
-        <label className="block mb-2 text-sm font-medium text-gray-300">
-          Alasan Pembatalan *
-        </label>
-        <textarea
-          value={catatan}
-          onChange={e => setCatatan(e.target.value)}
-          placeholder="Jelaskan alasan Anda membatalkan booking..."
-          className="w-full bg-dark-700 border border-dark-600 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary-400 mb-4 resize-none"
-          rows="4"
-        />
-        
-        <div className="flex gap-2">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div className="card max-w-md w-full p-6 space-y-4">
+        <div>
+          <h2 className="font-display text-xl font-bold text-white">Reschedule / Batalkan Booking</h2>
+          <p className="text-zinc-400 text-sm mt-1">
+            <strong>{booking.nama_studio}</strong>
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-1.5 bg-[#101015] p-1 rounded-xl border border-white/10">
+          <button
+            type="button"
+            onClick={() => setMode('reschedule')}
+            className={`py-2 rounded-lg text-xs font-bold transition-colors ${
+              mode === 'reschedule' ? 'bg-primary-400 text-black' : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            Reschedule Jadwal
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('cancel')}
+            className={`py-2 rounded-lg text-xs font-bold transition-colors ${
+              mode === 'cancel' ? 'bg-[#C9332B] text-white' : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            Cancel Booking
+          </button>
+        </div>
+
+        {mode === 'reschedule' ? (
+          <div className="space-y-3">
+            <div>
+              <label className="block mb-1 text-xs font-medium text-zinc-300">Tanggal Baru *</label>
+              <input
+                type="date"
+                value={tanggal}
+                onChange={e => setTanggal(e.target.value)}
+                className="input-field"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block mb-1 text-xs font-medium text-zinc-300">Jam Mulai *</label>
+                <input
+                  type="time"
+                  value={jamMulai}
+                  onChange={e => setJamMulai(e.target.value)}
+                  className="input-field"
+                />
+              </div>
+              <div>
+                <label className="block mb-1 text-xs font-medium text-zinc-300">Jam Selesai *</label>
+                <input
+                  type="time"
+                  value={jamSelesai}
+                  onChange={e => setJamSelesai(e.target.value)}
+                  className="input-field"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <label className="block mb-2 text-xs font-medium text-zinc-300">
+              Alasan Pembatalan (Jika tidak ingin reschedule) *
+            </label>
+            <textarea
+              value={catatan}
+              onChange={e => setCatatan(e.target.value)}
+              placeholder="Jelaskan alasan Anda membatalkan booking..."
+              className="input-field resize-none"
+              rows="4"
+            />
+          </div>
+        )}
+
+        <div className="flex gap-2 pt-2">
           <button
             onClick={onCancel}
-            disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-dark-700 text-white rounded-lg font-medium hover:bg-dark-600 transition-colors disabled:opacity-50"
+            disabled={isLoading || rescheduling}
+            className="btn-secondary flex-1"
           >
-            Batal
+            Tutup
           </button>
           <button
             onClick={handleSubmit}
-            disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors disabled:opacity-50"
+            disabled={isLoading || rescheduling}
+            className={`flex-1 ${mode === 'reschedule' ? 'btn-primary' : 'btn-danger'}`}
           >
-            {isLoading ? 'Membatalkan...' : 'Batalkan Booking'}
+            {rescheduling
+              ? 'Menyimpan...'
+              : isLoading
+              ? 'Membatalkan...'
+              : mode === 'reschedule'
+              ? 'Simpan Reschedule'
+              : 'Batalkan Booking'}
           </button>
         </div>
       </div>
@@ -233,6 +325,7 @@ export default function BookingHistory() {
           <CancelModal
             booking={cancelModal.booking}
             onConfirm={handleCancelConfirm}
+            onRescheduleDone={() => { setCancelModal({ show: false, booking: null }); load() }}
             onCancel={() => setCancelModal({ show: false, booking: null })}
             isLoading={isProcessing}
           />

@@ -6,7 +6,7 @@
  */
 const router = require('express').Router(); // Express router
 const { // Import booking controller functions
-  createBooking, createGuestBooking, getBookingNotifications, getAllBookings, getMyBookings,
+  createBooking, createGuestBooking, getBookingNotifications, rescheduleBooking, getAllBookings, getMyBookings,
   getBookingsByUser, getBookingById, updateBookingStatus, cancelBooking,
   getSchedule, getScheduleByMonth, updatePaymentStatus,
 } = require('../controllers/booking.controller');
@@ -81,6 +81,7 @@ router.get('/my',   verifyToken, getMyBookings);
  * @returns {200} Booking berhasil dibatalkan
  */
 router.put('/:id/cancel', verifyToken, cancelBooking);
+router.put('/:id/reschedule', verifyToken, rescheduleBooking);
 
 // --- ADMIN ROUTES (Admin only) ---
 /**

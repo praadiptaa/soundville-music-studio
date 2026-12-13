@@ -23,6 +23,36 @@ function MarkLunasModal({ booking, onConfirm, onCancel, isLoading }) {
     onConfirm(booking.id_booking, metode)
   }
 
+  const handleAdminActionSubmit = async (e) => {
+    e.preventDefault()
+    if (!actionModal.booking) return
+    setIsProcessing(true)
+    try {
+      if (actionModal.mode === 'cancel') {
+        if (!actionModal.catatan_cancel.trim()) {
+          toast.error('Alasan cancel wajib diisi untuk customer')
+          setIsProcessing(false)
+          return
+        }
+        await bookingService.updateStatus(actionModal.booking.id_booking, 'cancelled', actionModal.catatan_cancel.trim())
+        toast.success('Booking berhasil dibatalkan!')
+      } else {
+        await bookingService.reschedule(actionModal.booking.id_booking, {
+          tanggal: actionModal.tanggal,
+          jam_mulai: actionModal.jam_mulai,
+          jam_selesai: actionModal.jam_selesai,
+        })
+        toast.success('Jadwal booking berhasil di-reschedule!')
+      }
+      setActionModal({ show: false, booking: null, mode: 'cancel', catatan_cancel: '', tanggal: '', jam_mulai: '10:00', jam_selesai: '12:00' })
+      load(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal memproses aksi booking')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-dark-800 rounded-xl max-w-md w-full p-6">
@@ -80,6 +110,15 @@ export default function ManageBookings() {
   const [filter,   setFilter]   = useState(searchParams.get('filter') || 'all')
   const [search,   setSearch]   = useState('')
   const [lunasModal, setLunasModal] = useState({ show: false, booking: null })
+  const [actionModal, setActionModal] = useState({
+    show: false,
+    booking: null,
+    mode: 'cancel', // 'cancel' | 'reschedule'
+    catatan_cancel: '',
+    tanggal: '',
+    jam_mulai: '10:00',
+    jam_selesai: '12:00',
+  })
   const [isProcessing, setIsProcessing] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10
@@ -128,6 +167,36 @@ export default function ManageBookings() {
   }
 
 
+
+  const handleAdminActionSubmit = async (e) => {
+    e.preventDefault()
+    if (!actionModal.booking) return
+    setIsProcessing(true)
+    try {
+      if (actionModal.mode === 'cancel') {
+        if (!actionModal.catatan_cancel.trim()) {
+          toast.error('Alasan cancel wajib diisi untuk customer')
+          setIsProcessing(false)
+          return
+        }
+        await bookingService.updateStatus(actionModal.booking.id_booking, 'cancelled', actionModal.catatan_cancel.trim())
+        toast.success('Booking berhasil dibatalkan!')
+      } else {
+        await bookingService.reschedule(actionModal.booking.id_booking, {
+          tanggal: actionModal.tanggal,
+          jam_mulai: actionModal.jam_mulai,
+          jam_selesai: actionModal.jam_selesai,
+        })
+        toast.success('Jadwal booking berhasil di-reschedule!')
+      }
+      setActionModal({ show: false, booking: null, mode: 'cancel', catatan_cancel: '', tanggal: '', jam_mulai: '10:00', jam_selesai: '12:00' })
+      load(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal memproses aksi booking')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
 
   return (
     <AdminLayout title="Kelola Booking">
@@ -186,7 +255,37 @@ export default function ManageBookings() {
                       return b.total_harga;
                     })();
 
-                    return (
+                    const handleAdminActionSubmit = async (e) => {
+    e.preventDefault()
+    if (!actionModal.booking) return
+    setIsProcessing(true)
+    try {
+      if (actionModal.mode === 'cancel') {
+        if (!actionModal.catatan_cancel.trim()) {
+          toast.error('Alasan cancel wajib diisi untuk customer')
+          setIsProcessing(false)
+          return
+        }
+        await bookingService.updateStatus(actionModal.booking.id_booking, 'cancelled', actionModal.catatan_cancel.trim())
+        toast.success('Booking berhasil dibatalkan!')
+      } else {
+        await bookingService.reschedule(actionModal.booking.id_booking, {
+          tanggal: actionModal.tanggal,
+          jam_mulai: actionModal.jam_mulai,
+          jam_selesai: actionModal.jam_selesai,
+        })
+        toast.success('Jadwal booking berhasil di-reschedule!')
+      }
+      setActionModal({ show: false, booking: null, mode: 'cancel', catatan_cancel: '', tanggal: '', jam_mulai: '10:00', jam_selesai: '12:00' })
+      load(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal memproses aksi booking')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  return (
                       <React.Fragment key={b.id_booking}>
                         <tr className="border-b border-white/[0.07]/50 hover:bg-white/[0.025] transition-colors align-middle">
                           <td className="px-3 py-3.5 text-center text-zinc-500 font-mono text-xs">{startIdx + index + 1}</td>
@@ -232,7 +331,37 @@ export default function ManageBookings() {
                                 if (b.metode && b.metode.trim()) {
                                   return <span className="text-green-400 text-xs font-semibold">✓ Lunas</span>;
                                 }
-                                return (
+                                const handleAdminActionSubmit = async (e) => {
+    e.preventDefault()
+    if (!actionModal.booking) return
+    setIsProcessing(true)
+    try {
+      if (actionModal.mode === 'cancel') {
+        if (!actionModal.catatan_cancel.trim()) {
+          toast.error('Alasan cancel wajib diisi untuk customer')
+          setIsProcessing(false)
+          return
+        }
+        await bookingService.updateStatus(actionModal.booking.id_booking, 'cancelled', actionModal.catatan_cancel.trim())
+        toast.success('Booking berhasil dibatalkan!')
+      } else {
+        await bookingService.reschedule(actionModal.booking.id_booking, {
+          tanggal: actionModal.tanggal,
+          jam_mulai: actionModal.jam_mulai,
+          jam_selesai: actionModal.jam_selesai,
+        })
+        toast.success('Jadwal booking berhasil di-reschedule!')
+      }
+      setActionModal({ show: false, booking: null, mode: 'cancel', catatan_cancel: '', tanggal: '', jam_mulai: '10:00', jam_selesai: '12:00' })
+      load(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal memproses aksi booking')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  return (
                                   <button 
                                     onClick={() => setLunasModal({ show: true, booking: b })}
                                     className="w-full max-w-[110px] justify-center text-xs py-1 px-2.5 font-semibold text-white bg-green-600 hover:bg-green-500 rounded-lg shadow transition-colors flex items-center gap-1">
@@ -269,6 +398,22 @@ export default function ManageBookings() {
                               >
                                 <FaWhatsapp /> Ingatkan WA
                               </button>
+                              {['pending', 'confirmed'].includes(b.status_booking) && (
+                                <button
+                                  onClick={() => setActionModal({
+                                    show: true,
+                                    booking: b,
+                                    mode: 'cancel',
+                                    catatan_cancel: '',
+                                    tanggal: String(b.tanggal).split('T')[0],
+                                    jam_mulai: b.jam_mulai?.substring(0, 5) || '10:00',
+                                    jam_selesai: b.jam_selesai?.substring(0, 5) || '12:00',
+                                  })}
+                                  className="w-full max-w-[110px] justify-center px-2 py-1 bg-[#C9332B] hover:bg-[#DC433B] text-white rounded-lg text-[11px] font-medium transition-colors"
+                                >
+                                  Cancel / Reschedule
+                                </button>
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -301,7 +446,37 @@ export default function ManageBookings() {
           {/* Pagination */}
           {filtered.length > 0 && (() => {
             const totalPages = Math.ceil(filtered.length / itemsPerPage)
-            return (
+            const handleAdminActionSubmit = async (e) => {
+    e.preventDefault()
+    if (!actionModal.booking) return
+    setIsProcessing(true)
+    try {
+      if (actionModal.mode === 'cancel') {
+        if (!actionModal.catatan_cancel.trim()) {
+          toast.error('Alasan cancel wajib diisi untuk customer')
+          setIsProcessing(false)
+          return
+        }
+        await bookingService.updateStatus(actionModal.booking.id_booking, 'cancelled', actionModal.catatan_cancel.trim())
+        toast.success('Booking berhasil dibatalkan!')
+      } else {
+        await bookingService.reschedule(actionModal.booking.id_booking, {
+          tanggal: actionModal.tanggal,
+          jam_mulai: actionModal.jam_mulai,
+          jam_selesai: actionModal.jam_selesai,
+        })
+        toast.success('Jadwal booking berhasil di-reschedule!')
+      }
+      setActionModal({ show: false, booking: null, mode: 'cancel', catatan_cancel: '', tanggal: '', jam_mulai: '10:00', jam_selesai: '12:00' })
+      load(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Gagal memproses aksi booking')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  return (
               <div className="flex items-center justify-between mt-6 px-4">
                 <span className="text-sm text-zinc-400">
                   Menampilkan {Math.min((currentPage - 1) * itemsPerPage + 1, filtered.length)}-{Math.min(currentPage * itemsPerPage, filtered.length)} dari {filtered.length} data
@@ -351,6 +526,119 @@ export default function ManageBookings() {
           onCancel={() => setLunasModal({ show: false, booking: null })}
           isLoading={isProcessing}
         />
+      )}
+      {/* Modal Cancel / Reschedule Admin */}
+      {actionModal.show && actionModal.booking && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="card w-full max-w-md space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 className="font-display font-bold text-lg text-white">
+                Kelola Jadwal #{actionModal.booking.id_booking}
+              </h3>
+              <button
+                onClick={() => setActionModal({ ...actionModal, show: false })}
+                className="text-zinc-400 hover:text-white text-sm"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 bg-[#101015] p-1 rounded-xl border border-white/10">
+              <button
+                type="button"
+                onClick={() => setActionModal({ ...actionModal, mode: 'cancel' })}
+                className={`py-2 rounded-lg text-xs font-bold transition-colors ${
+                  actionModal.mode === 'cancel' ? 'bg-[#C9332B] text-white' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Cancel Booking
+              </button>
+              <button
+                type="button"
+                onClick={() => setActionModal({ ...actionModal, mode: 'reschedule' })}
+                className={`py-2 rounded-lg text-xs font-bold transition-colors ${
+                  actionModal.mode === 'reschedule' ? 'bg-primary-400 text-black' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Reschedule Jadwal
+              </button>
+            </div>
+
+            <form onSubmit={handleAdminActionSubmit} className="space-y-4">
+              {actionModal.mode === 'cancel' ? (
+                <div>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    Alasan Cancel untuk Customer *
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Contoh: Studio sedang maintenance, silakan reschedule atau refund..."
+                    value={actionModal.catatan_cancel}
+                    onChange={e => setActionModal({ ...actionModal, catatan_cancel: e.target.value })}
+                    className="input-field"
+                  />
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">Tanggal Baru *</label>
+                    <input
+                      type="date"
+                      required
+                      value={actionModal.tanggal}
+                      onChange={e => setActionModal({ ...actionModal, tanggal: e.target.value })}
+                      className="input-field"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">Jam Mulai *</label>
+                      <input
+                        type="time"
+                        required
+                        value={actionModal.jam_mulai}
+                        onChange={e => setActionModal({ ...actionModal, jam_mulai: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">Jam Selesai *</label>
+                      <input
+                        type="time"
+                        required
+                        value={actionModal.jam_selesai}
+                        onChange={e => setActionModal({ ...actionModal, jam_selesai: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActionModal({ ...actionModal, show: false })}
+                  className="btn-secondary"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={isProcessing}
+                  className={actionModal.mode === 'cancel' ? 'btn-danger' : 'btn-primary'}
+                >
+                  {isProcessing
+                    ? 'Memproses...'
+                    : actionModal.mode === 'cancel'
+                    ? 'Konfirmasi Cancel'
+                    : 'Simpan Reschedule'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </AdminLayout>
   )
