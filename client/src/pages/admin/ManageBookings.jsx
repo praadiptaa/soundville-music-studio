@@ -364,7 +364,7 @@ export default function ManageBookings() {
   return (
                                   <button 
                                     onClick={() => setLunasModal({ show: true, booking: b })}
-                                    className="w-full max-w-[110px] justify-center text-xs py-1 px-2.5 font-semibold text-white bg-green-600 hover:bg-green-500 rounded-lg shadow transition-colors flex items-center gap-1">
+                                    className="w-full max-w-[148px] justify-center text-xs py-1 px-2.5 font-semibold text-white bg-green-600 hover:bg-green-500 rounded-lg shadow transition-colors flex items-center gap-1">
                                     <FaMoneyBill /> Lunas
                                   </button>
                                 );
@@ -394,7 +394,7 @@ export default function ManageBookings() {
                                   }).catch(() => toast.error('Gagal mengambil info operator piket.'));
                                 }}
                                 title="Kirim pesan WA ke Operator yang piket saat booking ini"
-                                className="w-full max-w-[110px] justify-center px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[11px] font-medium flex items-center gap-1 shadow transition-colors"
+                                className="w-full max-w-[148px] justify-center px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[11px] font-medium flex items-center gap-1 shadow transition-colors"
                               >
                                 <FaWhatsapp /> Ingatkan WA
                               </button>
@@ -409,7 +409,7 @@ export default function ManageBookings() {
                                     jam_mulai: b.jam_mulai?.substring(0, 5) || '10:00',
                                     jam_selesai: b.jam_selesai?.substring(0, 5) || '12:00',
                                   })}
-                                  className="w-full max-w-[110px] justify-center px-2 py-1 bg-[#C9332B] hover:bg-[#DC433B] text-white rounded-lg text-[11px] font-medium transition-colors"
+                                  className="w-full max-w-[148px] justify-center px-2 py-1 bg-[#C9332B] hover:bg-[#DC433B] text-white rounded-lg text-[11px] font-medium transition-colors"
                                 >
                                   Cancel / Reschedule
                                 </button>
@@ -421,7 +421,7 @@ export default function ManageBookings() {
                                   try { reqInfo = JSON.parse(m[1]) } catch {}
                                 }
                                 return (
-                                  <div className="w-full max-w-[160px] space-y-1">
+                                  <div className="w-full max-w-[148px] space-y-1">
                                     {reqInfo && (
                                       <div className="px-2 py-1 rounded-lg bg-primary-400/15 border border-primary-400/40 text-[10px] text-primary-300 font-mono leading-tight">
                                         Minta ke: <strong className="text-white">{reqInfo.tanggal}</strong><br />
