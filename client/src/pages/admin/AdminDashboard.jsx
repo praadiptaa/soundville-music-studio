@@ -2,109 +2,73 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AdminLayout from '../../components/layout/AdminLayout'
 import LoadingSpinner from '../../components/ui/LoadingSpinner'
+import { useAuth } from '../../context/AuthContext'
 import { reportService } from '../../services'
-import { FaCalendarCheck, FaMoneyBillWave, FaUsers, FaStar, FaClock, FaCheckCircle, FaSearch } from 'react-icons/fa'
+import {
+  FaCalendarCheck, FaMoneyBillWave, FaUsers, FaStar,
+  FaClock, FaCheckCircle, FaArrowRight, FaPlus, FaChartBar
+} from 'react-icons/fa'
 
 const formatRupiah = (n) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0)
 
-const MENU_ITEMS = [
-  { label: 'Dashboard', path: '/admin', icon: '📊' },
-  { label: 'Manage Studios', path: '/admin/studios', icon: '🏢' },
-  { label: 'Manage Bookings', path: '/admin/bookings', icon: '📅' },
-  { label: 'Manage Payments', path: '/admin/payments', icon: '💳' },
-  { label: 'Manage Events', path: '/admin/events', icon: '⭐' },
-  { label: 'Manage Users', path: '/admin/users', icon: '👥' },
-  { label: 'Reports', path: '/admin/reports', icon: '📈' },
-]
-
-// Command Palette untuk quick access
-function CommandPalette({ isOpen, onClose }) {
-  const [search, setSearch] = useState('')
-  const navigate = useNavigate()
-
-  const filtered = MENU_ITEMS.filter(item =>
-    item.label.toLowerCase().includes(search.toLowerCase())
-  )
-
-  const handleSelect = (path) => {
-    navigate(path)
-    onClose()
-    setSearch('')
-  }
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault()
-        !isOpen && onClose?.()
-      }
-      if (e.key === 'Escape') {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
-
-  if (!isOpen) return null
-
+function MetricCard({ icon, label, value, tag, onClick, accent = false }) {
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center pt-20 p-4" onClick={onClose}>
-      <div className="bg-dark-800 rounded-xl w-full max-w-md shadow-xl" onClick={e => e.stopPropagation()}>
-        <div className="relative p-4 border-b border-dark-700">
-          <FaSearch className="absolute left-6 top-4 text-gray-500" />
-          <input
-            type="text"
-            placeholder="Cari fitur admin..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            autoFocus
-            className="w-full bg-dark-700 border border-dark-600 rounded-lg p-2 pl-9 text-white placeholder-gray-500 focus:outline-none focus:border-primary-400"
-          />
-        </div>
-        <div className="max-h-80 overflow-y-auto">
-          {filtered.length === 0 ? (
-            <div className="p-4 text-center text-gray-500">Tidak ada hasil.</div>
-          ) : (
-            filtered.map(item => (
-              <button
-                key={item.path}
-                onClick={() => handleSelect(item.path)}
-                className="w-full text-left px-4 py-3 hover:bg-dark-700 transition-colors flex items-center gap-3"
-              >
-                <span className="text-lg">{item.icon}</span>
-                <span className="text-white">{item.label}</span>
-              </button>
-            ))
+    <button
+      onClick={onClick}
+      className={`text-left rounded-2xl p-5 border transition-all duration-200 group flex flex-col justify-between min-h-[132px] ${
+        accent
+          ? 'bg-primary-400 border-primary-400 text-dark-900 hover:bg-primary-300'
+          : 'bg-dark-800/80 border-white/[0.07] text-white hover:border-white/[0.16] hover:-translate-y-0.5'
+      }`}
+    >
+      <div className="flex items-center justify-between w-full">
+        <span
+          className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${
+            accent
+              ? 'bg-dark-900/10 text-dark-900'
+              : 'bg-white/[0.04] border border-white/[0.07] text-zinc-300 group-hover:text-primary-400 transition-colors'
+          }`}
+        >
+          {icon}
+        </span>
+        <FaArrowRight
+          className={`text-[11px] transition-transform duration-200 group-hover:translate-x-0.5 ${
+            accent ? 'text-dark-900/60' : 'text-zinc-600 group-hover:text-zinc-300'
+          }`}
+        />
+      </div>
+
+      <div className="mt-5">
+        <p className={`font-display font-bold tracking-tight ${accent ? 'text-2xl sm:text-3xl text-dark-900' : 'text-2xl sm:text-3xl text-white'}`}>
+          {value}
+        </p>
+        <div className="flex items-center justify-between gap-2 mt-1">
+          <p className={`text-xs font-medium ${accent ? 'text-dark-900/75' : 'text-zinc-400'}`}>
+            {label}
+          </p>
+          {tag && (
+            <span
+              className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                accent
+                  ? 'bg-dark-900/10 text-dark-900'
+                  : 'bg-white/[0.05] text-zinc-400'
+              }`}
+            >
+              {tag}
+            </span>
           )}
         </div>
-        <div className="border-t border-dark-700 p-3 text-xs text-gray-500 text-center">
-          Tekan ESC untuk menutup
-        </div>
       </div>
-    </div>
+    </button>
   )
 }
 
-const StatCard = ({ icon, label, value, color = 'text-primary-300', bg = 'bg-primary-400/10', onClick }) => (
-  <button
-    onClick={onClick}
-    className="card flex items-center gap-4 hover:border-primary-400/50 transition-all cursor-pointer hover:shadow-lg hover:shadow-primary-400/20"
-  >
-    <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center text-xl ${color}`}>{icon}</div>
-    <div className="text-left">
-      <p className="text-2xl font-bold text-white">{value}</p>
-      <p className="text-gray-400 text-sm">{label}</p>
-    </div>
-  </button>
-)
-
 export default function AdminDashboard() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const [stats,   setStats]   = useState(null)
   const [loading, setLoading] = useState(true)
-  const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
     reportService.getDashboard()
@@ -113,145 +77,188 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false))
   }, [])
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault()
-        setSearchOpen(true)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
-
-  if (loading) return <AdminLayout title="Dashboard"><LoadingSpinner text="Memuat statistik..." /></AdminLayout>
+  if (loading) {
+    return (
+      <AdminLayout title="Dashboard">
+        <LoadingSpinner text="Memuat statistik..." />
+      </AdminLayout>
+    )
+  }
 
   const ov = stats?.overview || {}
+  const maxMonth = Math.max(...(stats?.bookingPerMonth?.map(x => x.total) || [1]), 1)
+
+  const quickActions = [
+    { label: 'Kelola Studio',   icon: <FaPlus className="text-[10px]" />,          path: '/admin/studios' },
+    { label: 'Cek Booking',     icon: <FaCalendarCheck className="text-[10px]" />, path: '/admin/bookings' },
+    { label: 'Verifikasi Bayar',icon: <FaMoneyBillWave className="text-[10px]" />, path: '/admin/payments' },
+    ...(user?.role === 'admin'
+      ? [{ label: 'Export Laporan', icon: <FaChartBar className="text-[10px]" />, path: '/admin/reports' }]
+      : []),
+  ]
 
   return (
     <AdminLayout title="Dashboard">
-      {/* Search Bar */}
-      <button
-        onClick={() => setSearchOpen(true)}
-        className="mb-6 w-full max-w-md px-4 py-2 bg-dark-700 border border-dark-600 rounded-lg text-gray-400 text-sm hover:border-primary-400/50 transition-colors flex items-center gap-2"
-      >
-        <FaSearch className="text-xs" />
-        Cari fitur (Ctrl+K)
-      </button>
+      {/* Greeting & Quick Action Strip */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-1.5">
+            {new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Halo, {user?.nama?.split(' ')[0] || 'Admin'}
+          </h2>
+          <p className="text-zinc-400 text-sm mt-1">
+            Ringkasan performa studio, transaksi, dan jadwal terkini.
+          </p>
+        </div>
 
-      {/* Command Palette */}
-      <CommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+        <div className="flex flex-wrap gap-2">
+          {quickActions.map(action => (
+            <button
+              key={action.path}
+              onClick={() => navigate(action.path)}
+              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[38px] rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-xs font-medium text-zinc-200 transition-all"
+            >
+              <span className="text-primary-400">{action.icon}</span>
+              {action.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      {/* Overview Stats */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatCard
+      {/* Primary Bento KPI Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+        <MetricCard
+          accent
+          icon={<FaMoneyBillWave />}
+          label="Total Pendapatan"
+          value={formatRupiah(ov.totalRevenue)}
+          tag="Revenue"
+          onClick={() => navigate('/admin/reports')}
+        />
+        <MetricCard
           icon={<FaCalendarCheck />}
           label="Total Booking"
           value={ov.totalBookings || 0}
+          tag="All time"
           onClick={() => navigate('/admin/bookings')}
         />
-        <StatCard
+        <MetricCard
           icon={<FaClock />}
           label="Menunggu Konfirmasi"
           value={ov.pendingBookings || 0}
-          color="text-yellow-400"
-          bg="bg-yellow-500/10"
+          tag={ov.pendingBookings > 0 ? 'Action' : 'Clear'}
           onClick={() => navigate('/admin/bookings?filter=pending')}
         />
-        <StatCard
+        <MetricCard
           icon={<FaMoneyBillWave />}
           label="Pembayaran Pending"
           value={ov.pendingPayments || 0}
-          color="text-orange-400"
-          bg="bg-orange-500/10"
+          tag={ov.pendingPayments > 0 ? 'Review' : 'Clear'}
           onClick={() => navigate('/admin/payments?filter=pending')}
-        />
-        <StatCard
-          icon={<FaUsers />}
-          label="Total Customer"
-          value={ov.totalCustomers || 0}
-          color="text-blue-400"
-          bg="bg-blue-500/10"
-          onClick={() => navigate('/admin/users')}
         />
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatCard
+      {/* Secondary KPI Strip */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-7">
+        <MetricCard
           icon={<FaCheckCircle />}
           label="Booking Confirmed"
           value={ov.confirmedBookings || 0}
-          color="text-green-400"
-          bg="bg-green-500/10"
           onClick={() => navigate('/admin/bookings?filter=confirmed')}
         />
-        <StatCard
+        <MetricCard
+          icon={<FaUsers />}
+          label="Total Customer"
+          value={ov.totalCustomers || 0}
+          onClick={() => navigate('/admin/users')}
+        />
+        <MetricCard
           icon={<FaStar />}
           label="Total Event"
           value={ov.totalEvents || 0}
-          color="text-purple-400"
-          bg="bg-purple-500/10"
           onClick={() => navigate('/admin/events')}
         />
-        <StatCard
+        <MetricCard
           icon={<FaStar />}
           label="Event Pending"
           value={ov.pendingEvents || 0}
-          color="text-yellow-400"
-          bg="bg-yellow-500/10"
           onClick={() => navigate('/admin/events?filter=pending')}
         />
-        <button
-          onClick={() => navigate('/admin/reports')}
-          className="card flex items-center gap-4 hover:border-primary-400/50 transition-all cursor-pointer hover:shadow-lg hover:shadow-primary-400/20"
-        >
-          <div className="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center text-xl text-green-400">
-            <FaMoneyBillWave />
-          </div>
-          <div className="text-left">
-            <p className="text-lg font-bold text-green-400">{formatRupiah(ov.totalRevenue)}</p>
-            <p className="text-gray-400 text-sm">Total Pendapatan</p>
-          </div>
-        </button>
       </div>
 
-      {/* Booking per bulan */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="card">
-          <h3 className="font-semibold text-white mb-4">Booking Per Bulan</h3>
-          {stats?.bookingPerMonth?.length === 0 ? (
-            <p className="text-gray-500 text-sm">Belum ada data.</p>
+      {/* Analytics Row */}
+      <div className="grid lg:grid-cols-5 gap-4">
+        {/* Booking per Bulan */}
+        <div className="card p-6 lg:col-span-3">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">Trend</p>
+              <h3 className="font-display font-semibold text-lg text-white">Booking Per Bulan</h3>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07] text-zinc-400">
+              Monthly
+            </span>
+          </div>
+
+          {!stats?.bookingPerMonth?.length ? (
+            <div className="py-12 text-center border border-dashed border-white/[0.08] rounded-xl">
+              <p className="text-zinc-500 text-sm">Belum ada data booking bulan ini.</p>
+            </div>
           ) : (
-            <div className="space-y-2">
-              {stats?.bookingPerMonth?.map(b => (
-                <div key={b.bulan} className="flex items-center gap-3">
-                  <span className="text-gray-400 text-sm w-20">{b.bulan}</span>
-                  <div className="flex-1 bg-dark-700 rounded-full h-2 overflow-hidden">
-                    <div className="h-2 bg-primary-400 rounded-full"
-                      style={{ width: `${Math.min((b.total / (Math.max(...(stats.bookingPerMonth.map(x=>x.total)||[1]))) * 100), 100)}%` }} />
+            <div className="space-y-4">
+              {stats.bookingPerMonth.map(b => (
+                <div key={b.bulan} className="flex items-center gap-4">
+                  <span className="font-mono text-xs text-zinc-400 w-20 shrink-0">{b.bulan}</span>
+                  <div className="flex-1 bg-white/[0.04] rounded-full h-2.5 overflow-hidden">
+                    <div
+                      className="h-full bg-primary-400 rounded-full transition-all duration-500"
+                      style={{ width: `${Math.max((b.total / maxMonth) * 100, 4)}%` }}
+                    />
                   </div>
-                  <span className="text-white text-sm font-medium w-8 text-right">{b.total}</span>
+                  <span className="font-mono text-xs font-medium text-white w-8 text-right">{b.total}</span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Studio terpopuler */}
-        <div className="card">
-          <h3 className="font-semibold text-white mb-4">Studio Terpopuler</h3>
-          {stats?.popularStudios?.length === 0 ? (
-            <p className="text-gray-500 text-sm">Belum ada data.</p>
+        {/* Studio Terpopuler */}
+        <div className="card p-6 lg:col-span-2">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">Leaderboard</p>
+              <h3 className="font-display font-semibold text-lg text-white">Studio Terpopuler</h3>
+            </div>
+          </div>
+
+          {!stats?.popularStudios?.length ? (
+            <div className="py-12 text-center border border-dashed border-white/[0.08] rounded-xl">
+              <p className="text-zinc-500 text-sm">Belum ada data studio terpopuler.</p>
+            </div>
           ) : (
-            <div className="space-y-3">
-              {stats?.popularStudios?.map((s, i) => (
-                <div key={s.nama_studio} className="flex items-center gap-3">
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold
-                    ${i === 0 ? 'bg-yellow-500/20 text-yellow-400' : 'bg-dark-700 text-gray-400'}`}>
-                    {i + 1}
+            <div className="space-y-2.5">
+              {stats.popularStudios.map((s, i) => (
+                <div
+                  key={s.nama_studio}
+                  className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.025] border border-white/[0.06]"
+                >
+                  <span
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
+                      i === 0
+                        ? 'bg-primary-400 text-dark-900'
+                        : 'bg-white/[0.05] text-zinc-400'
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="flex-1 text-gray-300 text-sm">{s.nama_studio}</span>
-                  <span className="text-primary-300 font-semibold text-sm">{s.total_booking} booking</span>
+                  <span className="flex-1 text-zinc-200 text-sm font-medium truncate">
+                    {s.nama_studio}
+                  </span>
+                  <span className="font-mono text-xs text-primary-400 shrink-0">
+                    {s.total_booking}
+                  </span>
                 </div>
               ))}
             </div>

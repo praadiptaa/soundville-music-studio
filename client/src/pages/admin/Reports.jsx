@@ -86,11 +86,11 @@ export default function Reports() {
       <div className="card mb-6">
         <div className="flex flex-wrap gap-4 items-end">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Dari Tanggal</label>
+            <label className="block text-sm text-zinc-400 mb-1">Dari Tanggal</label>
             <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Sampai Tanggal</label>
+            <label className="block text-sm text-zinc-400 mb-1">Sampai Tanggal</label>
             <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="input-field" />
           </div>
           <button onClick={handleFilter} className="btn-primary flex items-center gap-2 h-11">
@@ -124,17 +124,17 @@ export default function Reports() {
       <div className="grid sm:grid-cols-3 gap-4 mb-6">
         <div className="card text-center">
           <p className="text-2xl font-bold text-white">{transactions.length}</p>
-          <p className="text-gray-400 text-sm">Total Transaksi</p>
+          <p className="text-zinc-400 text-sm">Total Transaksi</p>
         </div>
         <div className="card text-center">
           <p className="text-2xl font-bold text-green-400">{formatRupiah(totalPendapatan)}</p>
-          <p className="text-gray-400 text-sm">Total Pendapatan</p>
+          <p className="text-zinc-400 text-sm">Total Pendapatan</p>
         </div>
         <div className="card text-center">
           <p className="text-2xl font-bold text-primary-400">
             {transactions.filter(t => t.status_payment === 'verified').length}
           </p>
-          <p className="text-gray-400 text-sm">Pembayaran Terverifikasi</p>
+          <p className="text-zinc-400 text-sm">Pembayaran Terverifikasi</p>
         </div>
       </div>
 
@@ -144,33 +144,33 @@ export default function Reports() {
           <div className="card overflow-x-auto p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-dark-700">
+                <tr className="border-b border-white/[0.07]">
                   {['#','Tipe','Customer','Referensi','Tanggal','Jam','Total','Metode','Status Order','Status Bayar'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-gray-400 font-medium whitespace-nowrap">{h}</th>
+                    <th key={h} className="text-left px-4 py-3 text-zinc-400 font-medium whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {transactions.length === 0 ? (
-                  <tr><td colSpan={10} className="px-4 py-8 text-center text-gray-500">Tidak ada data.</td></tr>
+                  <tr><td colSpan={10} className="px-4 py-8 text-center text-zinc-500">Tidak ada data.</td></tr>
                 ) : (() => {
                   const totalPages = Math.ceil(transactions.length / itemsPerPage)
                   const startIdx = (currentPage - 1) * itemsPerPage
                   const paginatedData = transactions.slice(startIdx, startIdx + itemsPerPage)
                   return paginatedData.map((t, index) => (
-                <tr key={`${t.reference_code || t.id_booking || 'trx'}-${startIdx + index}`} className="border-b border-dark-700/50 hover:bg-dark-700/30">
-                  <td className="px-4 py-3 text-gray-500">{startIdx + index + 1}</td>
-                  <td className="px-4 py-3 text-gray-300 capitalize">{t.transaction_type || 'booking'}</td>
+                <tr key={`${t.reference_code || t.id_booking || 'trx'}-${startIdx + index}`} className="border-b border-white/[0.07]/50 hover:bg-white/[0.025]">
+                  <td className="px-4 py-3 text-zinc-500">{startIdx + index + 1}</td>
+                  <td className="px-4 py-3 text-zinc-300 capitalize">{t.transaction_type || 'booking'}</td>
                   <td className="px-4 py-3 text-white">{t.customer}</td>
-                  <td className="px-4 py-3 text-gray-300">{t.reference_name || t.nama_studio || t.reference_code || '–'}</td>
-                  <td className="px-4 py-3 text-gray-300 whitespace-nowrap">{t.tanggal?.split('T')[0] || t.tanggal}</td>
-                  <td className="px-4 py-3 text-gray-300 whitespace-nowrap">
+                  <td className="px-4 py-3 text-zinc-300">{t.reference_name || t.nama_studio || t.reference_code || '–'}</td>
+                  <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">{t.tanggal?.split('T')[0] || t.tanggal}</td>
+                  <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
                     {t.jam_mulai && t.jam_selesai ? `${t.jam_mulai?.substring(0,5)}–${t.jam_selesai?.substring(0,5)}` : '–'}
                   </td>
                   <td className="px-4 py-3 text-primary-400 font-medium whitespace-nowrap">{formatRupiah(t.total_harga)}</td>
-                  <td className="px-4 py-3 text-gray-400 capitalize">{t.metode || '–'}</td>
+                  <td className="px-4 py-3 text-zinc-400 capitalize">{t.metode || '–'}</td>
                   <td className="px-4 py-3"><StatusBadge status={t.status_booking} /></td>
-                  <td className="px-4 py-3">{t.status_payment ? <StatusBadge status={t.status_payment} /> : <span className="text-gray-600">–</span>}</td>
+                  <td className="px-4 py-3">{t.status_payment ? <StatusBadge status={t.status_payment} /> : <span className="text-zinc-600">–</span>}</td>
                 </tr>
                   ))
                 })()}
@@ -183,14 +183,14 @@ export default function Reports() {
             const totalPages = Math.ceil(transactions.length / itemsPerPage)
             return (
               <div className="flex items-center justify-between mt-6 px-4">
-                <span className="text-sm text-gray-400">
+                <span className="text-sm text-zinc-400">
                   Menampilkan {Math.min((currentPage - 1) * itemsPerPage + 1, transactions.length)}-{Math.min(currentPage * itemsPerPage, transactions.length)} dari {transactions.length} data
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     ← Sebelumnya
                   </button>
@@ -202,7 +202,7 @@ export default function Reports() {
                         className={`w-10 h-10 rounded-lg font-medium transition-colors ${
                           currentPage === page
                             ? 'bg-primary-400 text-dark-900'
-                            : 'bg-dark-700 text-gray-400 hover:bg-dark-600'
+                            : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.1]'
                         }`}
                       >
                         {page}
@@ -212,7 +212,7 @@ export default function Reports() {
                   <button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     Selanjutnya →
                   </button>

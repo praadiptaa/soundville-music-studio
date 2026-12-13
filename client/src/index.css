@@ -187,3 +187,61 @@
     transform: none !important;
   }
 }
+
+/* ============================================================
+   ADMIN CONSOLE DESIGN SYSTEM (.admin-shell)
+   Unifies all Manage* feature pages to a MacBook / Linear feel
+   ============================================================ */
+.admin-shell .card {
+  @apply bg-dark-800/75 border border-white/[0.07] rounded-2xl shadow-none hover:border-white/[0.12];
+}
+
+.admin-shell table {
+  @apply w-full border-collapse text-left;
+}
+
+.admin-shell thead {
+  @apply bg-white/[0.02] border-b border-white/[0.07];
+}
+
+.admin-shell thead th {
+  @apply font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-500 px-4 py-3.5 whitespace-nowrap;
+}
+
+.admin-shell tbody tr {
+  @apply border-b border-white/[0.05] last:border-b-0 transition-colors duration-150;
+}
+
+.admin-shell tbody tr:hover {
+  @apply bg-white/[0.025];
+}
+
+.admin-shell tbody td {
+  @apply px-4 py-3.5 text-sm text-zinc-200 align-middle;
+}
+
+.admin-shell input[type="text"],
+.admin-shell input[type="email"],
+.admin-shell input[type="password"],
+.admin-shell input[type="number"],
+.admin-shell input[type="date"],
+.admin-shell input[type="time"],
+.admin-shell input[type="tel"],
+.admin-shell select,
+.admin-shell textarea {
+  @apply rounded-xl border-white/[0.1] bg-white/[0.03] text-zinc-100 placeholder-zinc-500 focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/20 focus:outline-none;
+}
+
+.admin-shell select option {
+  background-color: #0f0f13;
+  color: #f4f4f5;
+}
+
+.admin-shell label {
+  @apply text-zinc-300;
+}
+
+/* Smooth horizontal touch scroll for dense admin tables on iOS/Android */
+.admin-shell .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}

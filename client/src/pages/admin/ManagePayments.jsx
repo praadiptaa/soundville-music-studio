@@ -33,18 +33,18 @@ function RejectPaymentModal({ payment, onConfirm, onCancel, isLoading }) {
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-dark-800 rounded-xl max-w-md w-full p-6">
         <h2 className="text-xl font-bold text-white mb-4">Tolak Pembayaran</h2>
-        <p className="text-gray-400 mb-4">
+        <p className="text-zinc-400 mb-4">
           <strong>{payment.nama_customer}</strong> • <strong>{payment.reference_name || payment.nama_studio || payment.nama_event}</strong>
         </p>
         
-        <label className="block mb-2 text-sm font-medium text-gray-300">
+        <label className="block mb-2 text-sm font-medium text-zinc-300">
           Alasan Penolakan *
         </label>
         <textarea
           value={catatan}
           onChange={e => setCatatan(e.target.value)}
           placeholder="Jelaskan alasan penolakan pembayaran..."
-          className="w-full bg-dark-700 border border-dark-600 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary-400 mb-4 resize-none"
+          className="w-full bg-white/[0.04] border border-white/[0.1] rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary-400 mb-4 resize-none"
           rows="4"
         />
         
@@ -52,7 +52,7 @@ function RejectPaymentModal({ payment, onConfirm, onCancel, isLoading }) {
           <button
             onClick={onCancel}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-dark-700 text-white rounded-lg font-medium hover:bg-dark-600 transition-colors disabled:opacity-50"
+            className="flex-1 px-4 py-2 bg-white/[0.04] text-white rounded-lg font-medium hover:bg-white/[0.1] transition-colors disabled:opacity-50"
           >
             Batal
           </button>
@@ -91,7 +91,7 @@ function ImagePreviewModal({ src, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="text-gray-400 hover:text-white text-sm px-3 py-1 bg-dark-700 rounded-lg"
+              className="text-zinc-400 hover:text-white text-sm px-3 py-1 bg-white/[0.04] rounded-lg"
             >
               Tutup
             </button>
@@ -108,7 +108,7 @@ function ImagePreviewModal({ src, onClose }) {
             }}
           />
           <div
-            className="hidden items-center justify-center h-40 bg-dark-700 rounded-xl text-gray-400 text-sm"
+            className="hidden items-center justify-center h-40 bg-white/[0.04] rounded-xl text-zinc-400 text-sm"
           >
             Gagal memuat gambar. <button type="button" onClick={() => openImageInNewTab(src)} className="ml-1 text-primary-400 underline">Coba buka langsung</button>
           </div>
@@ -264,15 +264,15 @@ export default function ManagePayments() {
       <div className="card mb-6">
         <div className="flex flex-col lg:flex-row gap-4 items-end">
           <div className="flex-1 relative w-full">
-            <label className="block text-sm text-gray-400 mb-1">Cari</label>
+            <label className="block text-sm text-zinc-400 mb-1">Cari</label>
             <div className="relative">
-              <FaSearch className="absolute left-3 top-3.5 text-gray-500 text-sm" />
+              <FaSearch className="absolute left-3 top-3.5 text-zinc-500 text-sm" />
               <input type="text" placeholder="Cari customer, studio, atau event..."
                 value={search} onChange={e => setSearch(e.target.value)} className="input-field w-full pl-9 h-11" />
             </div>
           </div>
           <div className="w-full lg:w-auto">
-            <label className="block text-sm text-gray-400 mb-1">Tipe Transaksi</label>
+            <label className="block text-sm text-zinc-400 mb-1">Tipe Transaksi</label>
             <select
               value={typeFilter}
               onChange={e => setTypeFilter(e.target.value)}
@@ -284,7 +284,7 @@ export default function ManagePayments() {
             </select>
           </div>
           <div className="w-full lg:w-auto">
-            <label className="block text-sm text-gray-400 mb-1">Metode</label>
+            <label className="block text-sm text-zinc-400 mb-1">Metode</label>
             <select
               value={metodeFilter}
               onChange={e => setMetodeFilter(e.target.value)}
@@ -296,7 +296,7 @@ export default function ManagePayments() {
             </select>
           </div>
           <div className="w-full lg:w-auto">
-            <label className="block text-sm text-gray-400 mb-1">Status</label>
+            <label className="block text-sm text-zinc-400 mb-1">Status</label>
             <div className="flex gap-2 flex-wrap h-11 items-center">
               {STATUS_FILTERS.map(s => (
                 <button key={s}
@@ -304,7 +304,7 @@ export default function ManagePayments() {
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors h-full flex items-center ${
                     filter === s
                       ? 'bg-primary-400 text-dark-900 font-semibold'
-                      : 'bg-dark-700 text-gray-400 hover:bg-dark-600'
+                      : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.1]'
                   }`}
                 >
                   {s === 'all' ? 'Semua' : s.charAt(0).toUpperCase() + s.slice(1)}
@@ -325,23 +325,23 @@ export default function ManagePayments() {
           <div className="card overflow-x-auto p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-dark-700">
+                <tr className="border-b border-white/[0.07]">
                   {['#','Customer','Tipe','Referensi','Total','Metode','Bukti','Status','Aksi'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-gray-400 font-medium whitespace-nowrap">{h}</th>
+                    <th key={h} className="text-left px-4 py-3 text-zinc-400 font-medium whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {paginatedData.length === 0 ? (
-                  <tr><td colSpan={9} className="px-4 py-8 text-center text-gray-500">Tidak ada pembayaran ditemukan.</td></tr>
+                  <tr><td colSpan={9} className="px-4 py-8 text-center text-zinc-500">Tidak ada pembayaran ditemukan.</td></tr>
                 ) : (
                   paginatedData.map((p, index) => (
                     // Gunakan React.Fragment dengan key (bukan shorthand <>) agar key didukung
-                    <tr key={p.id_transaction} className="border-b border-dark-700/50 hover:bg-dark-700/30 transition-colors">
-                      <td className="px-4 py-3 text-gray-500">{startIdx + index + 1}</td>
+                    <tr key={p.id_transaction} className="border-b border-white/[0.07]/50 hover:bg-white/[0.025] transition-colors">
+                      <td className="px-4 py-3 text-zinc-500">{startIdx + index + 1}</td>
                       <td className="px-4 py-3">
                         <p className="font-medium text-white">{p.nama_customer}</p>
-                        <p className="text-gray-500 text-xs">{p.email}</p>
+                        <p className="text-zinc-500 text-xs">{p.email}</p>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-1 items-start">
@@ -372,21 +372,21 @@ export default function ManagePayments() {
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-300">{p.reference_name}</td>
+                      <td className="px-4 py-3 text-zinc-300">{p.reference_name}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <p className="text-primary-400 font-medium">{formatRupiah(p.total_harga)}</p>
                         {p.transaction_type === 'booking' && (
-                          <p className="text-gray-500 text-xs">
-                            Bayar: <span className="text-gray-300 font-semibold">{p.tipe_pembayaran === 'lunas' ? formatRupiah(p.total_harga) : formatRupiah(20000)}</span>
+                          <p className="text-zinc-500 text-xs">
+                            Bayar: <span className="text-zinc-300 font-semibold">{p.tipe_pembayaran === 'lunas' ? formatRupiah(p.total_harga) : formatRupiah(20000)}</span>
                           </p>
                         )}
                         {p.transaction_type === 'event' && (
-                          <p className="text-gray-500 text-xs">
-                            Bayar: <span className="text-gray-300 font-semibold">{formatRupiah(p.jumlah_bayar)}</span>
+                          <p className="text-zinc-500 text-xs">
+                            Bayar: <span className="text-zinc-300 font-semibold">{formatRupiah(p.jumlah_bayar)}</span>
                           </p>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-300 capitalize">{p.metode || <span className="text-gray-600 italic text-xs">–</span>}</td>
+                      <td className="px-4 py-3 text-zinc-300 capitalize">{p.metode || <span className="text-zinc-600 italic text-xs">–</span>}</td>
                       <td className="px-4 py-3">
                         {p.bukti_transfer ? (
                           <button
@@ -395,7 +395,7 @@ export default function ManagePayments() {
                           >
                             <FaImage /> Lihat
                           </button>
-                        ) : <span className="text-gray-600 text-xs">–</span>}
+                        ) : <span className="text-zinc-600 text-xs">–</span>}
                       </td>
                       <td className="px-4 py-3"><StatusBadge status={p.status_payment} /></td>
                       <td className="px-4 py-3">
@@ -433,14 +433,14 @@ export default function ManagePayments() {
           {/* Pagination */}
           {filtered.length > 0 && (
             <div className="flex items-center justify-between mt-6 px-4">
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-zinc-400">
                 Menampilkan {Math.min(startIdx + 1, filtered.length)}–{Math.min(currentPage * itemsPerPage, filtered.length)} dari {filtered.length} data
               </span>
               <div className="flex gap-2">
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   ← Sebelumnya
                 </button>
@@ -452,7 +452,7 @@ export default function ManagePayments() {
                       className={`w-10 h-10 rounded-lg font-medium transition-colors ${
                         currentPage === page
                           ? 'bg-primary-400 text-dark-900'
-                          : 'bg-dark-700 text-gray-400 hover:bg-dark-600'
+                          : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.1]'
                       }`}
                     >
                       {page}
@@ -462,7 +462,7 @@ export default function ManagePayments() {
                 <button
                   onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   Selanjutnya →
                 </button>

@@ -120,7 +120,7 @@ export default function ManageShifts() {
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
             <FaCalendarAlt className="text-primary-400" /> Jadwal Standby Operator
           </h2>
-          <p className="text-gray-400 text-sm">Atur shift piket mingguan, pencatatan absensi, dan reminder WhatsApp operator.</p>
+          <p className="text-zinc-400 text-sm">Atur shift piket mingguan, pencatatan absensi, dan reminder WhatsApp operator.</p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
@@ -133,21 +133,21 @@ export default function ManageShifts() {
       {/* Ringkasan Absensi Operator */}
       <div className="grid sm:grid-cols-3 gap-4 mb-6">
         {stats.length === 0 ? (
-          <div className="card col-span-3 text-center text-gray-400 py-4">
+          <div className="card col-span-3 text-center text-zinc-400 py-4">
             Belum ada user dengan role <span className="text-primary-400 font-semibold">Operator</span> terdaftar. Anda dapat mengubah role pengguna di menu <span className="text-white font-medium">Pengguna</span>.
           </div>
         ) : (
           stats.map(op => (
-            <div key={op.id_user} className="card relative overflow-hidden border-dark-600">
+            <div key={op.id_user} className="card relative overflow-hidden border-white/[0.1]">
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-bold text-white text-base">{op.nama_operator}</h3>
-                <span className="text-xs bg-dark-700 text-primary-400 px-2 py-0.5 rounded font-mono">
+                <span className="text-xs bg-white/[0.04] text-primary-400 px-2 py-0.5 rounded font-mono">
                   {op.no_hp || 'No WA (-)'}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center text-xs mt-3">
-                <div className="bg-dark-900/60 p-2 rounded-lg border border-dark-700">
-                  <p className="text-gray-400 mb-0.5">Total Shift</p>
+                <div className="bg-dark-900/60 p-2 rounded-lg border border-white/[0.07]">
+                  <p className="text-zinc-400 mb-0.5">Total Shift</p>
                   <p className="text-base font-bold text-white">{op.total_shift || 0}</p>
                 </div>
                 <div className="bg-green-500/10 p-2 rounded-lg border border-green-500/20">
@@ -171,35 +171,35 @@ export default function ManageShifts() {
         <div className="card overflow-x-auto p-0">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-dark-700">
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">#</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Tanggal</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Operator Piket</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Jam Standby</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Status Kehadiran</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Catatan</th>
-                <th className="text-center px-4 py-3 text-gray-400 font-medium">Aksi / Reminder WA</th>
+              <tr className="border-b border-white/[0.07]">
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">#</th>
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">Tanggal</th>
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">Operator Piket</th>
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">Jam Standby</th>
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">Status Kehadiran</th>
+                <th className="text-left px-4 py-3 text-zinc-400 font-medium">Catatan</th>
+                <th className="text-center px-4 py-3 text-zinc-400 font-medium">Aksi / Reminder WA</th>
               </tr>
             </thead>
             <tbody>
               {shifts.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={7} className="px-4 py-8 text-center text-zinc-500">
                     Belum ada jadwal shift operator. Klik tombol "+ Tambah Shift Operator" di atas.
                   </td>
                 </tr>
               ) : (
                 shifts.map((s, idx) => (
-                  <tr key={s.id_shift} className="border-b border-dark-700/50 hover:bg-dark-700/30">
-                    <td className="px-4 py-3 text-gray-500">{idx + 1}</td>
+                  <tr key={s.id_shift} className="border-b border-white/[0.07]/50 hover:bg-white/[0.025]">
+                    <td className="px-4 py-3 text-zinc-500">{idx + 1}</td>
                     <td className="px-4 py-3 text-white font-medium whitespace-nowrap">
                       {s.tanggal}
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-primary-400">{s.nama_operator}</p>
-                      <p className="text-xs text-gray-500">{s.no_hp || s.email}</p>
+                      <p className="text-xs text-zinc-500">{s.no_hp || s.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-gray-300 whitespace-nowrap font-mono">
+                    <td className="px-4 py-3 text-zinc-300 whitespace-nowrap font-mono">
                       {s.jam_mulai?.substring(0, 5)} - {s.jam_selesai?.substring(0, 5)}
                     </td>
                     <td className="px-4 py-3">
@@ -219,7 +219,7 @@ export default function ManageShifts() {
                         {s.status_shift === 'present' ? 'Hadir' : s.status_shift === 'absent' ? 'Absen / Off' : s.status_shift === 'replaced' ? 'Digantikan' : 'Terjadwal'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-gray-400 text-xs italic">
+                    <td className="px-4 py-3 text-zinc-400 text-xs italic">
                       {s.catatan || '–'}
                     </td>
                     <td className="px-4 py-3 text-center">
@@ -257,7 +257,7 @@ export default function ManageShifts() {
                         <button
                           onClick={() => handleDeleteShift(s.id_shift)}
                           title="Hapus Shift"
-                          className="p-1.5 bg-dark-700 hover:bg-red-900/40 text-gray-400 hover:text-red-400 rounded-lg transition-colors"
+                          className="p-1.5 bg-white/[0.04] hover:bg-red-900/40 text-zinc-400 hover:text-red-400 rounded-lg transition-colors"
                         >
                           <FaTrash />
                         </button>
@@ -274,11 +274,11 @@ export default function ManageShifts() {
       {/* Modal Tambah Shift */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-800 border border-dark-600 rounded-2xl max-w-md w-full p-6 relative">
+          <div className="bg-dark-800 border border-white/[0.1] rounded-2xl max-w-md w-full p-6 relative">
             <h3 className="text-white font-bold text-lg mb-4">Tambah Shift Operator Baru</h3>
             <form onSubmit={handleCreateShift} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Pilih Operator *</label>
+                <label className="block text-sm text-zinc-400 mb-1">Pilih Operator *</label>
                 {operators.length === 0 ? (
                   <p className="text-sm text-yellow-400 bg-yellow-500/10 p-3 rounded-lg border border-yellow-500/20">
                     Belum ada pengguna dengan role Operator. Ubah role user menjadi Operator terlebih dahulu di menu <strong>Pengguna</strong>.
@@ -301,7 +301,7 @@ export default function ManageShifts() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Tanggal Shift *</label>
+                <label className="block text-sm text-zinc-400 mb-1">Tanggal Shift *</label>
                 <input
                   type="date"
                   value={formData.tanggal}
@@ -313,7 +313,7 @@ export default function ManageShifts() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Jam Mulai *</label>
+                  <label className="block text-sm text-zinc-400 mb-1">Jam Mulai *</label>
                   <input
                     type="time"
                     value={formData.jam_mulai}
@@ -323,7 +323,7 @@ export default function ManageShifts() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Jam Selesai *</label>
+                  <label className="block text-sm text-zinc-400 mb-1">Jam Selesai *</label>
                   <input
                     type="time"
                     value={formData.jam_selesai}
@@ -335,7 +335,7 @@ export default function ManageShifts() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Catatan Shift (Opsional)</label>
+                <label className="block text-sm text-zinc-400 mb-1">Catatan Shift (Opsional)</label>
                 <input
                   type="text"
                   placeholder="Misal: Piket pagi & persiapkan kabel drum"

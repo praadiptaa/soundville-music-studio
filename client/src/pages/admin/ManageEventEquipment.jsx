@@ -109,7 +109,7 @@ export default function ManageEventEquipment() {
     <AdminLayout title="Kelola Alat Event">
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6">
         <div className="flex-1 relative max-w-sm w-full">
-          <FaSearch className="absolute left-3 top-3 text-gray-500 text-sm" />
+          <FaSearch className="absolute left-3 top-3 text-zinc-500 text-sm" />
           <input
             type="text"
             placeholder="Cari alat..."
@@ -130,19 +130,19 @@ export default function ManageEventEquipment() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-dark-700">
-                  <th className="text-left px-4 py-3 font-semibold text-gray-300">Nama Alat</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-300">Spesifikasi</th>
-                  <th className="text-right px-4 py-3 font-semibold text-gray-300">Harga Sewa</th>
-                  <th className="text-center px-4 py-3 font-semibold text-gray-300">Durasi (Hari)</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-300">Status</th>
-                  <th className="text-center px-4 py-3 font-semibold text-gray-300">Aksi</th>
+                <tr className="border-b border-white/[0.07]">
+                  <th className="text-left px-4 py-3 font-semibold text-zinc-300">Nama Alat</th>
+                  <th className="text-left px-4 py-3 font-semibold text-zinc-300">Spesifikasi</th>
+                  <th className="text-right px-4 py-3 font-semibold text-zinc-300">Harga Sewa</th>
+                  <th className="text-center px-4 py-3 font-semibold text-zinc-300">Durasi (Hari)</th>
+                  <th className="text-left px-4 py-3 font-semibold text-zinc-300">Status</th>
+                  <th className="text-center px-4 py-3 font-semibold text-zinc-300">Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="text-center py-10 text-gray-500">
+                    <td colSpan="6" className="text-center py-10 text-zinc-500">
                       Alat tidak ditemukan.
                     </td>
                   </tr>
@@ -151,13 +151,13 @@ export default function ManageEventEquipment() {
                   const startIdx = (currentPage - 1) * itemsPerPage
                   const paginatedData = filtered.slice(startIdx, startIdx + itemsPerPage)
                   return paginatedData.map((eq) => (
-                    <tr key={eq.id_equipment} className="border-b border-dark-700 hover:bg-dark-700/50 transition-colors">
+                    <tr key={eq.id_equipment} className="border-b border-white/[0.07] hover:bg-white/[0.03] transition-colors">
                       <td className="px-4 py-3 text-white font-medium">{eq.nama_alat}</td>
-                      <td className="px-4 py-3 text-gray-400 text-sm">{eq.spesifikasi || '-'}</td>
+                      <td className="px-4 py-3 text-zinc-400 text-sm">{eq.spesifikasi || '-'}</td>
                       <td className="px-4 py-3 text-right text-primary-400 font-medium">
                         {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(eq.harga_sewa || 0)}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">{eq.durasi_hari || 1} hari</td>
+                      <td className="px-4 py-3 text-center text-zinc-300">{eq.durasi_hari || 1} hari</td>
                       <td className="px-4 py-3">
                         <span className={`px-2 py-1 rounded text-xs font-medium ${
                           eq.status === 'aktif'
@@ -197,7 +197,7 @@ export default function ManageEventEquipment() {
             const totalPages = Math.ceil(filtered.length / itemsPerPage)
             return (
               <div className="flex items-center justify-between mt-6 px-4">
-                <span className="text-sm text-gray-400">
+                <span className="text-sm text-zinc-400">
                   Menampilkan {Math.min((currentPage - 1) * itemsPerPage + 1, filtered.length)}-
                   {Math.min(currentPage * itemsPerPage, filtered.length)} dari {filtered.length} data
                 </span>
@@ -205,7 +205,7 @@ export default function ManageEventEquipment() {
                   <button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     ← Sebelumnya
                   </button>
@@ -217,7 +217,7 @@ export default function ManageEventEquipment() {
                         className={`w-10 h-10 rounded-lg font-medium transition-colors ${
                           currentPage === page
                             ? 'bg-primary-400 text-dark-900'
-                            : 'bg-dark-700 text-gray-400 hover:bg-dark-600'
+                            : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.1]'
                         }`}
                       >
                         {page}
@@ -227,7 +227,7 @@ export default function ManageEventEquipment() {
                   <button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Selanjutnya →
                   </button>
@@ -241,13 +241,13 @@ export default function ManageEventEquipment() {
       {/* Modal */}
       {modal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-800 rounded-xl border border-dark-700 w-full max-w-2xl max-h-[85vh] flex flex-col">
-            <div className="p-6 border-b border-dark-700">
+          <div className="bg-dark-800 rounded-xl border border-white/[0.07] w-full max-w-2xl max-h-[85vh] flex flex-col">
+            <div className="p-6 border-b border-white/[0.07]">
               <div className="flex items-center justify-between">
                 <h2 className="font-semibold text-white text-lg">
                   {editId ? 'Edit Alat Event' : 'Tambah Alat Event'}
                 </h2>
-                <button onClick={() => setModal(false)} className="text-gray-400 hover:text-white">
+                <button onClick={() => setModal(false)} className="text-zinc-400 hover:text-white">
                   <FaTimes />
                 </button>
               </div>
@@ -255,7 +255,7 @@ export default function ManageEventEquipment() {
             <form id="eq-form" onSubmit={handleSave} className="space-y-4 overflow-y-auto flex-1 px-6 py-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                     Nama Alat *
                   </label>
                   <input
@@ -268,7 +268,7 @@ export default function ManageEventEquipment() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                     Harga Sewa (Rp)
                   </label>
                   <input
@@ -283,7 +283,7 @@ export default function ManageEventEquipment() {
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                     Durasi (Hari)
                   </label>
                   <input
@@ -296,7 +296,7 @@ export default function ManageEventEquipment() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                     Status
                   </label>
                   <select
@@ -310,7 +310,7 @@ export default function ManageEventEquipment() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                   Spesifikasi
                 </label>
                 <textarea
@@ -323,7 +323,7 @@ export default function ManageEventEquipment() {
               </div>
               {editId && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
                     Upload Gambar Alat (opsional)
                   </label>
                   <input
@@ -340,7 +340,7 @@ export default function ManageEventEquipment() {
                 </div>
               )}
             </form>
-            <div className="flex gap-3 p-6 border-t border-dark-700 bg-dark-800 sticky bottom-0">
+            <div className="flex gap-3 p-6 border-t border-white/[0.07] bg-dark-800 sticky bottom-0">
               <button type="button" onClick={() => setModal(false)} className="flex-1 btn-secondary">
                 Batal
               </button>

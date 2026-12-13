@@ -29,12 +29,12 @@ function EditUserModal({ user, onConfirm, onCancel, isLoading }) {
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-dark-800 rounded-xl max-w-md w-full p-6 border border-dark-600">
+      <div className="bg-dark-800 rounded-xl max-w-md w-full p-6 border border-white/[0.1]">
         <h2 className="text-xl font-bold text-white mb-4">Edit Data & Role Pengguna</h2>
         
         <div className="space-y-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Nama</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-1.5">Nama</label>
             <input 
               type="text" 
               value={form.nama}
@@ -45,7 +45,7 @@ function EditUserModal({ user, onConfirm, onCancel, isLoading }) {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Email</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-1.5">Email</label>
             <input 
               type="email" 
               value={form.email}
@@ -56,7 +56,7 @@ function EditUserModal({ user, onConfirm, onCancel, isLoading }) {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">No. HP</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-1.5">No. HP</label>
             <input 
               type="text" 
               value={form.no_hp}
@@ -67,7 +67,7 @@ function EditUserModal({ user, onConfirm, onCancel, isLoading }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Role Pengguna *</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-1.5">Role Pengguna *</label>
             <select 
               value={form.role}
               onChange={e => setForm({...form, role: e.target.value})}
@@ -84,7 +84,7 @@ function EditUserModal({ user, onConfirm, onCancel, isLoading }) {
           <button
             onClick={onCancel}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-dark-700 text-white rounded-lg font-medium hover:bg-dark-600 transition-colors disabled:opacity-50"
+            className="flex-1 px-4 py-2 bg-white/[0.04] text-white rounded-lg font-medium hover:bg-white/[0.1] transition-colors disabled:opacity-50"
           >
             Batal
           </button>
@@ -174,7 +174,7 @@ export default function ManageUsers() {
     <AdminLayout title="Kelola Pengguna">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div className="relative flex-1 max-w-sm w-full">
-          <FaSearch className="absolute left-3 top-3.5 text-gray-500 text-sm" />
+          <FaSearch className="absolute left-3 top-3.5 text-zinc-500 text-sm" />
           <input
             type="text"
             placeholder="Cari pengguna berdasarkan nama, email, atau role..."
@@ -204,22 +204,22 @@ export default function ManageUsers() {
           <div className="card overflow-x-auto p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-dark-700">
+                <tr className="border-b border-white/[0.07]">
                   {['#','Nama','Email','No. HP','Role','Terdaftar','Aksi'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-gray-400 font-medium">{h}</th>
+                    <th key={h} className="text-left px-4 py-3 text-zinc-400 font-medium">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filtered.length === 0 ? (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-gray-500">Tidak ada user ditemukan.</td></tr>
+                  <tr><td colSpan={7} className="px-4 py-8 text-center text-zinc-500">Tidak ada user ditemukan.</td></tr>
                 ) : (() => {
                   const totalPages = Math.ceil(filtered.length / itemsPerPage)
                   const startIdx = (currentPage - 1) * itemsPerPage
                   const paginatedData = filtered.slice(startIdx, startIdx + itemsPerPage)
                   return paginatedData.map((u, index) => (
-                    <tr key={u.id_user} className="border-b border-dark-700/50 hover:bg-dark-700/30">
-                      <td className="px-4 py-3 text-gray-500">{startIdx + index + 1}</td>
+                    <tr key={u.id_user} className="border-b border-white/[0.07]/50 hover:bg-white/[0.025]">
+                      <td className="px-4 py-3 text-zinc-500">{startIdx + index + 1}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 bg-primary-400/20 rounded-full flex items-center justify-center text-xs font-bold text-primary-300">
@@ -228,15 +228,15 @@ export default function ManageUsers() {
                           <span className="font-medium text-white">{u.nama}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-400">{u.email}</td>
-                      <td className="px-4 py-3 text-gray-400 font-mono text-xs">{u.no_hp || '–'}</td>
+                      <td className="px-4 py-3 text-zinc-400">{u.email}</td>
+                      <td className="px-4 py-3 text-zinc-400 font-mono text-xs">{u.no_hp || '–'}</td>
                       <td className="px-4 py-3">
                         <span className={`flex items-center gap-1 w-fit px-2.5 py-1 rounded-full text-xs font-semibold ${
                           u.role === 'admin'
                             ? 'bg-primary-400/20 text-primary-300 border border-primary-400/30'
                             : u.role === 'operator'
                             ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                            : 'bg-dark-700 text-gray-400'
+                            : 'bg-white/[0.04] text-zinc-400'
                         }`}>
                           {u.role === 'admin' && <FaUserShield />}
                           {u.role === 'operator' && <FaUserClock />}
@@ -244,7 +244,7 @@ export default function ManageUsers() {
                           {u.role === 'operator' ? 'Operator' : u.role === 'admin' ? 'Admin' : 'Customer'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">
+                      <td className="px-4 py-3 text-zinc-500 text-xs whitespace-nowrap">
                         {new Date(u.created_at).toLocaleDateString('id-ID')}
                       </td>
                       <td className="px-4 py-3 flex gap-2">
@@ -263,7 +263,7 @@ export default function ManageUsers() {
                             )}
                           </>
                         ) : (
-                          <span className="text-xs text-gray-600 italic flex items-center gap-1">
+                          <span className="text-xs text-zinc-600 italic flex items-center gap-1">
                             <FaLock /> View Only
                           </span>
                         )}
@@ -280,21 +280,21 @@ export default function ManageUsers() {
             const totalPages = Math.ceil(filtered.length / itemsPerPage)
             return (
               <div className="flex items-center justify-between mt-6 px-4">
-                <span className="text-sm text-gray-400">
+                <span className="text-sm text-zinc-400">
                   Menampilkan {Math.min((currentPage - 1) * itemsPerPage + 1, filtered.length)}-{Math.min(currentPage * itemsPerPage, filtered.length)} dari {filtered.length} pengguna
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     ← Sebelumnya
                   </button>
                   <button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     Selanjutnya →
                   </button>

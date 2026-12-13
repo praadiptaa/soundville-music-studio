@@ -158,7 +158,7 @@ export default function ManageEventPackages() {
     <AdminLayout title="Kelola Paket Event">
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6">
         <div className="flex-1 relative max-w-sm w-full">
-          <FaSearch className="absolute left-3 top-3 text-gray-500 text-sm" />
+          <FaSearch className="absolute left-3 top-3 text-zinc-500 text-sm" />
           <input type="text" placeholder="Cari paket..."
             value={search} onChange={e => setSearch(e.target.value)} className="input-field w-full pl-9" />
         </div>
@@ -171,7 +171,7 @@ export default function ManageEventPackages() {
         <>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.length === 0 ? (
-              <div className="col-span-full card text-center py-10 text-gray-500">Paket tidak ditemukan.</div>
+              <div className="col-span-full card text-center py-10 text-zinc-500">Paket tidak ditemukan.</div>
             ) : (() => {
               const totalPages = Math.ceil(filtered.length / itemsPerPage)
               const startIdx = (currentPage - 1) * itemsPerPage
@@ -187,15 +187,15 @@ export default function ManageEventPackages() {
                       {p.status}
                     </span>
                   </div>
-                  {p.deskripsi && <p className="text-gray-400 text-sm mb-3">{p.deskripsi}</p>}
+                  {p.deskripsi && <p className="text-zinc-400 text-sm mb-3">{p.deskripsi}</p>}
                   {p.fasilitas && (
                     <div className="flex flex-wrap gap-1 mb-3">
                       {p.fasilitas.split(',').slice(0,3).map((f, i) => (
-                        <span key={i} className="px-1.5 py-0.5 bg-dark-700 rounded text-xs text-gray-400">{f.trim()}</span>
+                        <span key={i} className="px-1.5 py-0.5 bg-white/[0.04] rounded text-xs text-zinc-400">{f.trim()}</span>
                       ))}
                     </div>
                   )}
-                  <div className="flex gap-2 pt-3 border-t border-dark-700">
+                  <div className="flex gap-2 pt-3 border-t border-white/[0.07]">
                     <button onClick={() => openEdit(p)} className="flex-1 btn-secondary text-xs py-1.5 flex items-center justify-center gap-1">
                       <FaEdit /> Edit
                     </button>
@@ -216,14 +216,14 @@ export default function ManageEventPackages() {
             const totalPages = Math.ceil(filtered.length / itemsPerPage)
             return (
               <div className="flex items-center justify-between mt-6 px-4">
-                <span className="text-sm text-gray-400">
+                <span className="text-sm text-zinc-400">
                   Menampilkan {Math.min((currentPage - 1) * itemsPerPage + 1, filtered.length)}-{Math.min(currentPage * itemsPerPage, filtered.length)} dari {filtered.length} data
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     ← Sebelumnya
                   </button>
@@ -235,7 +235,7 @@ export default function ManageEventPackages() {
                         className={`w-10 h-10 rounded-lg font-medium transition-colors ${
                           currentPage === page
                             ? 'bg-primary-400 text-dark-900'
-                            : 'bg-dark-700 text-gray-400 hover:bg-dark-600'
+                            : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.1]'
                         }`}
                       >
                         {page}
@@ -245,7 +245,7 @@ export default function ManageEventPackages() {
                   <button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="px-4 py-2 bg-dark-700 text-gray-400 rounded-lg font-medium hover:bg-dark-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-white/[0.04] text-zinc-400 rounded-lg font-medium hover:bg-white/[0.1] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Selanjutnya →
                   </button>
@@ -259,23 +259,23 @@ export default function ManageEventPackages() {
       {/* Modal */}
       {modal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-800 rounded-xl border border-dark-700 w-full max-w-2xl max-h-[85vh] flex flex-col">
-            <div className="p-6 border-b border-dark-700">
+          <div className="bg-dark-800 rounded-xl border border-white/[0.07] w-full max-w-2xl max-h-[85vh] flex flex-col">
+            <div className="p-6 border-b border-white/[0.07]">
               <div className="flex items-center justify-between">
                 <h2 className="font-semibold text-white text-lg">{editId ? 'Edit Paket Event' : 'Tambah Paket Event'}</h2>
-                <button onClick={() => setModal(false)} className="text-gray-400 hover:text-white"><FaTimes /></button>
+                <button onClick={() => setModal(false)} className="text-zinc-400 hover:text-white"><FaTimes /></button>
               </div>
             </div>
             <form id="pkg-form" onSubmit={handleSave} className="space-y-4 overflow-y-auto flex-1 px-6 py-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Nama Paket *</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Nama Paket *</label>
                   <input type="text" placeholder="Paket Premium" value={form.nama_paket}
                     onChange={e => setForm({...form, nama_paket: e.target.value})}
                     className="input-field" required />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Harga (Rp) *</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Harga (Rp) *</label>
                   <input type="number" placeholder="10000000" value={form.harga}
                     onChange={e => setForm({...form, harga: e.target.value})}
                     className="input-field" required />
@@ -283,7 +283,7 @@ export default function ManageEventPackages() {
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Status</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Status</label>
                   <select value={form.status} onChange={e => setForm({...form, status: e.target.value})} className="input-field">
                     <option value="aktif">Aktif</option>
                     <option value="nonaktif">Nonaktif</option>
@@ -291,25 +291,25 @@ export default function ManageEventPackages() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">Deskripsi</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">Deskripsi</label>
                 <textarea rows={2} value={form.deskripsi} onChange={e => setForm({...form, deskripsi: e.target.value})}
                   placeholder="Deskripsi paket..." className="input-field resize-none" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">Fasilitas (pisah koma)</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">Fasilitas (pisah koma)</label>
                 <input type="text" value={form.fasilitas} onChange={e => setForm({...form, fasilitas: e.target.value})}
                   placeholder="Sound System, Lighting, MC" className="input-field" />
               </div>
               {editId && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Upload Gambar Paket (opsional)</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Upload Gambar Paket (opsional)</label>
                   <input type="file" accept="image/*" onChange={handleUploadImage} disabled={uploadingImage}
                     className="input-field" />
-                  <p className="text-xs text-gray-500 mt-1">{uploadingImage ? 'Uploading...' : 'JPG, PNG, WebP max 5MB'}</p>
+                  <p className="text-xs text-zinc-500 mt-1">{uploadingImage ? 'Uploading...' : 'JPG, PNG, WebP max 5MB'}</p>
                 </div>
               )}
             </form>
-            <div className="flex gap-3 p-6 border-t border-dark-700 bg-dark-800 sticky bottom-0">
+            <div className="flex gap-3 p-6 border-t border-white/[0.07] bg-dark-800 sticky bottom-0">
               <button type="button" onClick={() => setModal(false)} className="flex-1 btn-secondary">Batal</button>
               <button form="pkg-form" type="submit" disabled={saving} className="flex-1 btn-primary">
                 {saving ? 'Menyimpan...' : 'Simpan'}
@@ -322,10 +322,10 @@ export default function ManageEventPackages() {
       {/* Equipment Modal */}
       {equipModal && selectedPkg && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-800 rounded-xl border border-dark-700 w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-dark-800 rounded-xl border border-white/[0.07] w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-semibold text-white text-lg">Kelola Alat - {selectedPkg.nama_paket}</h2>
-              <button onClick={() => setEquipModal(false)} className="text-gray-400 hover:text-white"><FaTimes /></button>
+              <button onClick={() => setEquipModal(false)} className="text-zinc-400 hover:text-white"><FaTimes /></button>
             </div>
 
             <div className="space-y-6">
@@ -333,14 +333,14 @@ export default function ManageEventPackages() {
               <div>
                 <h3 className="text-sm font-semibold text-white mb-3">Alat yang Dipilih ({pkgEquipment.length})</h3>
                 {pkgEquipment.length === 0 ? (
-                  <p className="text-gray-400 text-sm">Belum ada alat yang dipilih.</p>
+                  <p className="text-zinc-400 text-sm">Belum ada alat yang dipilih.</p>
                 ) : (
                   <div className="space-y-2">
                     {pkgEquipment.map(eq => (
-                      <div key={eq.id_equipment} className="flex items-start justify-between p-3 bg-dark-700 rounded-lg">
+                      <div key={eq.id_equipment} className="flex items-start justify-between p-3 bg-white/[0.04] rounded-lg">
                         <div>
                           <p className="font-medium text-white text-sm">{eq.nama_alat}</p>
-                          {eq.spesifikasi && <p className="text-gray-400 text-xs mt-1">{eq.spesifikasi}</p>}
+                          {eq.spesifikasi && <p className="text-zinc-400 text-xs mt-1">{eq.spesifikasi}</p>}
                         </div>
                         <button
                           onClick={() => handleRemoveEquipment(eq.id_equipment)}
@@ -359,13 +359,13 @@ export default function ManageEventPackages() {
                 <h3 className="text-sm font-semibold text-white mb-3">Alat Tersedia</h3>
                 <div className="space-y-2 max-h-64 overflow-y-auto">
                   {equipment.filter(eq => !pkgEquipment.some(pe => pe.id_equipment === eq.id_equipment)).length === 0 ? (
-                    <p className="text-gray-400 text-sm">Semua alat sudah dipilih.</p>
+                    <p className="text-zinc-400 text-sm">Semua alat sudah dipilih.</p>
                   ) : (
                     equipment.filter(eq => !pkgEquipment.some(pe => pe.id_equipment === eq.id_equipment)).map(eq => (
-                      <div key={eq.id_equipment} className="flex items-start justify-between p-3 border border-dark-600 rounded-lg hover:border-dark-500 transition-colors">
+                      <div key={eq.id_equipment} className="flex items-start justify-between p-3 border border-white/[0.1] rounded-lg hover:border-dark-500 transition-colors">
                         <div>
                           <p className="font-medium text-white text-sm">{eq.nama_alat}</p>
-                          {eq.spesifikasi && <p className="text-gray-400 text-xs mt-1">{eq.spesifikasi}</p>}
+                          {eq.spesifikasi && <p className="text-zinc-400 text-xs mt-1">{eq.spesifikasi}</p>}
                         </div>
                         <button
                           onClick={() => handleAddEquipment(eq.id_equipment)}
@@ -380,7 +380,7 @@ export default function ManageEventPackages() {
               </div>
             </div>
 
-            <div className="flex gap-3 pt-6 border-t border-dark-700 mt-6">
+            <div className="flex gap-3 pt-6 border-t border-white/[0.07] mt-6">
               <button
                 type="button"
                 onClick={() => setEquipModal(false)}

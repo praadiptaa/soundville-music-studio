@@ -89,7 +89,7 @@ export default function ManageStudios() {
     <AdminLayout title="Kelola Studio">
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6">
         <div className="flex-1 relative max-w-sm w-full">
-          <FaSearch className="absolute left-3 top-3 text-gray-500 text-sm" />
+          <FaSearch className="absolute left-3 top-3 text-zinc-500 text-sm" />
           <input type="text" placeholder="Cari studio..."
             value={search} onChange={e => setSearch(e.target.value)} className="input-field w-full pl-9" />
         </div>
@@ -101,7 +101,7 @@ export default function ManageStudios() {
       {loading ? <LoadingSpinner /> : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.length === 0 ? (
-            <div className="col-span-full card text-center py-10 text-gray-500">Studio tidak ditemukan.</div>
+            <div className="col-span-full card text-center py-10 text-zinc-500">Studio tidak ditemukan.</div>
           ) : filtered.map(s => (
             <div key={s.id_studio} className="card">
               <div className="flex items-start justify-between mb-3">
@@ -113,15 +113,15 @@ export default function ManageStudios() {
                   {s.status}
                 </span>
               </div>
-              {s.deskripsi && <p className="text-gray-400 text-sm mb-3 line-clamp-2">{s.deskripsi}</p>}
+              {s.deskripsi && <p className="text-zinc-400 text-sm mb-3 line-clamp-2">{s.deskripsi}</p>}
               {s.fasilitas && (
                 <div className="flex flex-wrap gap-1 mb-3">
                   {s.fasilitas.split(',').slice(0,3).map((f,i) => (
-                    <span key={i} className="px-1.5 py-0.5 bg-dark-700 rounded text-xs text-gray-400">{f.trim()}</span>
+                    <span key={i} className="px-1.5 py-0.5 bg-white/[0.04] rounded text-xs text-zinc-400">{f.trim()}</span>
                   ))}
                 </div>
               )}
-              <div className="flex gap-2 pt-3 border-t border-dark-700">
+              <div className="flex gap-2 pt-3 border-t border-white/[0.07]">
                 <button onClick={() => openEdit(s)} className="flex-1 btn-secondary text-xs py-1.5 flex items-center justify-center gap-1">
                   <FaEdit /> Edit
                 </button>
@@ -137,23 +137,23 @@ export default function ManageStudios() {
       {/* Modal */}
       {modal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-dark-800 rounded-xl border border-dark-700 w-full max-w-2xl max-h-[85vh] flex flex-col">
+          <div className="bg-dark-800 rounded-xl border border-white/[0.07] w-full max-w-2xl max-h-[85vh] flex flex-col">
             <div className="p-6">
               <div className="flex items-center justify-between">
                 <h2 className="font-semibold text-white text-lg">{editId ? 'Edit Studio' : 'Tambah Studio'}</h2>
-                <button onClick={() => setModal(false)} className="text-gray-400 hover:text-white"><FaTimes /></button>
+                <button onClick={() => setModal(false)} className="text-zinc-400 hover:text-white"><FaTimes /></button>
               </div>
             </div>
             <form id="studio-form" onSubmit={handleSave} className="space-y-4 overflow-y-auto flex-1 px-6 py-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Nama Studio</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Nama Studio</label>
                   <input type="text" placeholder="Studio A" value={form.nama_studio}
                     onChange={e => setForm({...form, nama_studio: e.target.value})}
                     className="input-field" required />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Harga per Jam (Rp)</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Harga per Jam (Rp)</label>
                   <input type="number" placeholder="150000" value={form.harga_per_jam}
                     onChange={e => setForm({...form, harga_per_jam: e.target.value})}
                     className="input-field" required />
@@ -161,7 +161,7 @@ export default function ManageStudios() {
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Status</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Status</label>
                   <select value={form.status} onChange={e => setForm({...form, status: e.target.value})} className="input-field">
                     <option value="aktif">Aktif</option>
                     <option value="nonaktif">Nonaktif</option>
@@ -169,18 +169,18 @@ export default function ManageStudios() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">Deskripsi</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">Deskripsi</label>
                 <textarea rows={2} value={form.deskripsi} onChange={e => setForm({...form, deskripsi: e.target.value})}
                   placeholder="Deskripsi studio..." className="input-field resize-none" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">Fasilitas (pisah koma)</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">Fasilitas (pisah koma)</label>
                 <input type="text" value={form.fasilitas} onChange={e => setForm({...form, fasilitas: e.target.value})}
                   placeholder="Drum Kit, Guitar Amp, Bass Amp" className="input-field" />
               </div>
               {editId && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Upload Gambar Studio (opsional)</label>
+                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">Upload Gambar Studio (opsional)</label>
                   <input
                     type="file"
                     accept="image/jpeg,image/jpg,image/png,image/webp"
@@ -195,7 +195,7 @@ export default function ManageStudios() {
                 </div>
               )}
             </form>
-            <div className="flex gap-3 p-6 border-t border-dark-700 bg-dark-800 sticky bottom-0">
+            <div className="flex gap-3 p-6 border-t border-white/[0.07] bg-dark-800 sticky bottom-0">
               <button type="button" onClick={() => setModal(false)} className="flex-1 btn-secondary">Batal</button>
               <button form="studio-form" type="submit" disabled={saving} className="flex-1 btn-primary">
                 {saving ? 'Menyimpan...' : 'Simpan'}
