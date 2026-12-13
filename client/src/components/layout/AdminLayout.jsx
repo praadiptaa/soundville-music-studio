@@ -182,16 +182,38 @@ export default function AdminLayout({ children, title }) {
     return p
   }
 
+  const formatDayAndDate = (rawDate) => {
+    if (!rawDate) return '-'
+    const datePart = String(rawDate).split('T')[0]
+    const d = new Date(`${datePart}T00:00:00`)
+    if (Number.isNaN(d.getTime())) return datePart
+    return d.toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    })
+  }
+
+  const formatPaymentLabel = (tipe) => {
+    if (!tipe) return 'Belum Upload Bukti'
+    if (tipe === 'dp') return 'DP (Down Payment)'
+    if (tipe === 'lunas' || tipe === 'full_payment') return 'Lunas'
+    return String(tipe).toUpperCase()
+  }
+
   const sendOperatorReminder = (booking, operator) => {
-    const tgl = booking.tanggal ? String(booking.tanggal).split('T')[0] : '-'
+    const hariTanggal = formatDayAndDate(booking.tanggal)
     const jam = `${String(booking.jam_mulai || '').substring(0, 5)} - ${String(booking.jam_selesai || '').substring(0, 5)}`
     const opText = operator?.nama ? ` (Piket: *${operator.nama}*)` : ''
+    const jenisBayar = formatPaymentLabel(booking.tipe_pembayaran)
     const msg =
       `*INFO BOOKING MASUK - SOUNDVILLE*${opText}\n\n` +
       `• Studio: *${booking.nama_studio}*\n` +
-      `• Tanggal: ${tgl}\n` +
+      `• Hari/Tanggal: *${hariTanggal}*\n` +
       `• Jam: ${jam}\n` +
       `• Customer: ${booking.nama_customer} (${booking.no_hp_customer || '-'})\n` +
+      `• Pembayaran: *${jenisBayar}*\n` +
       `• Total: Rp ${Number(booking.total_harga || 0).toLocaleString('id-ID')}\n\n` +
       `Mohon dicek & dikonfirmasi di panel admin ya!`
     // Tanpa nomor tujuan agar langsung muncul pilihan Grup Kantor di WhatsApp
@@ -199,11 +221,12 @@ export default function AdminLayout({ children, title }) {
   }
 
   const sendShiftReminder = (shift) => {
+    const hariTanggal = formatDayAndDate(shift.tanggal)
     const jam = `${String(shift.jam_mulai || '').substring(0, 5)} - ${String(shift.jam_selesai || '').substring(0, 5)}`
     const msg =
       `*REMINDER SHIFT PIKET - SOUNDVILLE*\n\n` +
       `• Operator Piket: *${shift.nama_operator}*\n` +
-      `• Tanggal: ${shift.tanggal}\n` +
+      `• Hari/Tanggal: *${hariTanggal}*\n` +
       `• Jam Piket: ${jam}\n` +
       (shift.catatan ? `• Catatan: ${shift.catatan}\n` : '') +
       `\nMohon bersiap dan konfirmasi kehadiran di grup ya. Terima kasih!`

@@ -542,10 +542,12 @@ const getBookingNotifications = async (req, res) => {
   try {
     const [pendingRows] = await db.query(`
       SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
-             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer
+             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer,
+             p.tipe_pembayaran, p.status_payment
       FROM bookings b
       JOIN studios s ON b.id_studio = s.id_studio
       JOIN users u   ON b.id_user   = u.id_user
+      LEFT JOIN payments p ON p.id_booking = b.id_booking
       WHERE b.status_booking = 'pending'
       ORDER BY b.created_at DESC
       LIMIT 10
@@ -557,10 +559,12 @@ const getBookingNotifications = async (req, res) => {
 
     const [historyRows] = await db.query(`
       SELECT b.id_booking, b.tanggal, b.jam_mulai, b.jam_selesai, b.total_harga, b.status_booking, b.created_at,
-             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer
+             s.nama_studio, u.nama AS nama_customer, u.no_hp AS no_hp_customer,
+             p.tipe_pembayaran, p.status_payment
       FROM bookings b
       JOIN studios s ON b.id_studio = s.id_studio
       JOIN users u   ON b.id_user   = u.id_user
+      LEFT JOIN payments p ON p.id_booking = b.id_booking
       ORDER BY b.created_at DESC
       LIMIT 25
     `);
