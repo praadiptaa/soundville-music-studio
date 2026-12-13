@@ -3,7 +3,7 @@
  * Handles local development, production, absolute URLs, and Base64 Data URLs
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000'
+const API_BASE = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, '') || ''
 
 /**
  * Get full image URL

@@ -4,7 +4,8 @@
   "description": "Soundville Music Studio Backend API for Vercel",
   "main": "api/index.js",
   "scripts": {
-    "start": "node api/index.js"
+    "start": "node api/index.js",
+    "build": "npm --prefix client run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.9",
