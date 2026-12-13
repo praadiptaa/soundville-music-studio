@@ -224,19 +224,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SIDE B — VINTAGE CRIMSON RED SECTION */}
-      <section id="event" className="bg-[#C9332B] text-white border-b-2 border-black">
+      {/* SIDE B — SOUNDVILLE YELLOW SECTION */}
+      <section id="event" className="bg-primary-400 text-black border-b-2 border-black">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 py-20">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <ScrollAnimation animation="slide-in-left">
               <div>
-                <span className="comic-sticker bg-[#FFF8E7] text-black text-base -rotate-2 mb-3">
+                <span className="comic-sticker bg-[#C9332B] text-white text-base -rotate-2 mb-3">
                   SIDE B · LIVE &amp; EO
                 </span>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-comic-shadow mb-5 leading-tight">
+                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-black mb-5 leading-tight">
                   Bikin gigs &amp;<br />event musikmu pecah.
                 </h2>
-                <p className="text-white/90 text-sm sm:text-base leading-relaxed mb-8 max-w-lg">
+                <p className="text-black/80 font-medium text-sm sm:text-base leading-relaxed mb-8 max-w-lg">
                   Selain studio, tim EO SoundVille juga handle produksi event musik skala intim hingga menengah. Tinggal pilih paket atau alat yang kamu butuhin.
                 </p>
 
@@ -259,10 +259,10 @@ export default function Home() {
                   ))}
                 </div>
 
-                <Link to="/event-request" className="btn-primary px-8 py-3.5 group">
-                  Request Event
-                  <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
-                </Link>
+              <Link to="/event-request" className="inline-flex items-center justify-center gap-2 bg-black hover:bg-[#1E1E24] text-primary-400 font-bold text-sm px-8 py-3.5 rounded-xl border-2 border-black shadow-[4px_4px_0_#C9332B] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all group">
+                Request Event
+                <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+              </Link>
               </div>
             </ScrollAnimation>
 
@@ -424,9 +424,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t-2 border-white/15 bg-[#0A0A0C] py-8 safe-bottom">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary-400 border border-black" />
-            <span className="font-comic text-base tracking-wider text-white">SOUNDVILLE</span>
+          <div className="flex items-center gap-3">
+            <img src="/logo.png" alt="Soundville" className="h-9 w-auto object-contain" />
             <span>· Music Studio &amp; Creative Space</span>
           </div>
           <p className="font-mono text-[11px]">© 2026 Soundville Music Studio</p>
