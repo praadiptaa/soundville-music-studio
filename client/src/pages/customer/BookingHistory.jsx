@@ -328,32 +328,22 @@ export default function BookingHistory() {
                   {/* Action */}
                   <div className="flex gap-2 flex-wrap">
                     {b.status_booking === 'pending' && (!b.bukti_transfer || b.status_payment === 'rejected') && (
-                      <>
-                        <Link to={`/payment/${b.id_booking}`} className="btn-primary text-sm flex items-center gap-1 whitespace-nowrap">
-                          Upload Bukti <FaArrowRight className="text-xs" />
-                        </Link>
-                        <button
-                          onClick={() => handleCancelClick(b)}
-                          className="btn-danger text-sm flex items-center gap-1 whitespace-nowrap"
-                        >
-                          <FaTimes /> Batalkan
-                        </button>
-                      </>
+                      <Link to={`/payment/${b.id_booking}`} className="btn-primary text-sm flex items-center gap-1 whitespace-nowrap">
+                        Upload Bukti <FaArrowRight className="text-xs" />
+                      </Link>
                     )}
-                    {b.status_booking === 'confirmed' && (
-                      <>
-                        {b.tipe_pembayaran === 'dp' && !b.metode && (
-                          <Link to={`/payment/${b.id_booking}`} className="btn-primary text-sm flex items-center gap-1 bg-green-600 hover:bg-green-700 whitespace-nowrap">
-                            Pelunasan <FaArrowRight className="text-xs" />
-                          </Link>
-                        )}
-                        <button
-                          onClick={() => handleCancelClick(b)}
-                          className="btn-danger text-sm flex items-center gap-1 whitespace-nowrap"
-                        >
-                          <FaTimes /> Batalkan
-                        </button>
-                      </>
+                    {b.status_booking === 'confirmed' && b.tipe_pembayaran === 'dp' && !b.metode && (
+                      <Link to={`/payment/${b.id_booking}`} className="btn-primary text-sm flex items-center gap-1 bg-green-600 hover:bg-green-700 whitespace-nowrap">
+                        Pelunasan <FaArrowRight className="text-xs" />
+                      </Link>
+                    )}
+                    {!['cancelled', 'rejected'].includes(b.status_booking) && (
+                      <button
+                        onClick={() => handleCancelClick(b)}
+                        className="btn-danger text-sm flex items-center gap-1 whitespace-nowrap"
+                      >
+                        <FaTimes /> Reschedule / Batalkan
+                      </button>
                     )}
                   </div>
                 </div>
