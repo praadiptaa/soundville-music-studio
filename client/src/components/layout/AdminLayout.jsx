@@ -128,21 +128,25 @@ export default function AdminLayout({ children, title }) {
 
   const playChime = () => {
     try {
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200])
+      }
       unlockAudio()
       const ctx = audioCtxRef.current
-      if (!ctx) return
-      const now = ctx.currentTime
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.type = 'sine'
-      osc.frequency.setValueAtTime(880, now)
-      osc.frequency.setValueAtTime(1174.66, now + 0.14)
-      gain.gain.setValueAtTime(0.25, now)
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
-      osc.connect(gain)
-      gain.connect(ctx.destination)
-      osc.start(now)
-      osc.stop(now + 0.45)
+      if (ctx) {
+        const now = ctx.currentTime
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(880, now)
+        osc.frequency.setValueAtTime(1174.66, now + 0.14)
+        gain.gain.setValueAtTime(0.3, now)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start(now)
+        osc.stop(now + 0.45)
+      }
     } catch {
       // Ignore audio autoplay restrictions
     }
@@ -348,12 +352,21 @@ export default function AdminLayout({ children, title }) {
                       <span className="font-display font-bold text-sm text-white">
                         Notifikasi Booking
                       </span>
-                      <button
-                        onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
-                        className="font-mono text-[10px] uppercase tracking-wider text-primary-400 hover:underline"
-                      >
-                        Lihat Semua
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={playChime}
+                          className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 hover:text-primary-400"
+                        >
+                          Tes Suara
+                        </button>
+                        <button
+                          onClick={() => { setNotifOpen(false); navigate('/admin/bookings') }}
+                          className="font-mono text-[10px] uppercase tracking-wider text-primary-400 hover:underline"
+                        >
+                          Lihat Semua
+                        </button>
+                      </div>
                     </div>
                     <div className="grid grid-cols-3 gap-1 bg-[#101015] p-1 rounded-xl border border-white/10">
                       <button
