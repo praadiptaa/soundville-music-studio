@@ -425,7 +425,7 @@ export default function Home() {
       <footer className="border-t-2 border-white/15 bg-[#0A0A0C] py-8 safe-bottom">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Soundville" className="h-9 w-auto object-contain" />
+            <img src="/logo.png" alt="Soundville" className="h-14 w-auto object-contain" />
             <span>· Music Studio &amp; Creative Space</span>
           </div>
           <p className="font-mono text-[11px]">© 2026 Soundville Music Studio</p>
