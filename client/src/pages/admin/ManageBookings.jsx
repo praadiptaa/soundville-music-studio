@@ -414,6 +414,40 @@ export default function ManageBookings() {
                                   Cancel / Reschedule
                                 </button>
                               )}
+                              {String(b.catatan || '').includes('[RESCHEDULED]') && (
+                                <>
+                                  <button
+                                    onClick={async () => {
+                                      try {
+                                        await bookingService.rescheduleDecision(b.id_booking, 'approve')
+                                        toast.success('Reschedule disetujui!')
+                                        load(false)
+                                      } catch (err) {
+                                        toast.error(err.response?.data?.message || 'Gagal menyetujui reschedule')
+                                      }
+                                    }}
+                                    className="w-full max-w-[110px] justify-center px-2 py-1 bg-primary-400 hover:bg-primary-300 text-black rounded-lg text-[11px] font-bold transition-colors"
+                                  >
+                                    Setujui Reschedule
+                                  </button>
+                                  <button
+                                    onClick={async () => {
+                                      const note = window.prompt('Masukkan note alasan penolakan reschedule:')
+                                      if (!note || !note.trim()) return
+                                      try {
+                                        await bookingService.rescheduleDecision(b.id_booking, 'reject', note.trim())
+                                        toast.success('Reschedule ditolak dengan note.')
+                                        load(false)
+                                      } catch (err) {
+                                        toast.error(err.response?.data?.message || 'Gagal menolak reschedule')
+                                      }
+                                    }}
+                                    className="w-full max-w-[110px] justify-center px-2 py-1 bg-zinc-700 hover:bg-zinc-600 text-white rounded-lg text-[11px] font-medium transition-colors"
+                                  >
+                                    Tolak Reschedule
+                                  </button>
+                                </>
+                              )}
                             </div>
                           </td>
                         </tr>

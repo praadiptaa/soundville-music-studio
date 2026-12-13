@@ -686,11 +686,66 @@ const rescheduleBooking = async (req, res) => {
   }
 };
 
+/**
+ * Setujui atau tolak pengajuan reschedule (Admin atau Customer)
+ * @route PUT /api/bookings/:id/reschedule-decision
+ */
+const decideReschedule = async (req, res) => {
+  try {
+    const id_booking = req.params.id;
+    const { decision, note } = req.body;
+
+    if (!['approve', 'reject'].includes(decision)) {
+      return res.status(400).json({ success: false, message: 'Decision harus approve atau reject.' });
+    }
+    if (decision === 'reject' && (!note || !note.trim())) {
+      return res.status(400).json({ success: false, message: 'Note alasan penolakan reschedule wajib diisi.' });
+    }
+
+    const booking = await BookingModel.findById(id_booking);
+    if (!booking) {
+      return res.status(404).json({ success: false, message: 'Booking tidak ditemukan.' });
+    }
+
+    const isStaff = ['admin', 'operator'].includes(req.user.role);
+    if (!isStaff && booking.id_user !== req.user.id_user) {
+      return res.status(403).json({ success: false, message: 'Akses ditolak.' });
+    }
+
+    const cleanNote = String(booking.catatan || '').replace(/\[RESCHEDULED\]\s*/g, '').trim();
+    if (decision === 'approve') {
+      const nextCatatan = `[RESCHEDULE DISETUJUI] ${cleanNote}`.trim();
+      await db.query(
+        `UPDATE bookings SET status_booking = 'confirmed', catatan = ? WHERE id_booking = ?`,
+        [nextCatatan, id_booking]
+      );
+    } else {
+      const rejectNote = note.trim();
+      const nextCatatan = `[RESCHEDULE DITOLAK: ${rejectNote}] ${cleanNote}`.trim();
+      await db.query(
+        `UPDATE bookings SET status_booking = 'rejected', catatan_admin = ?, catatan = ? WHERE id_booking = ?`,
+        [rejectNote, nextCatatan, id_booking]
+      );
+    }
+
+    const updated = await BookingModel.findById(id_booking);
+    res.json({
+      success: true,
+      message: decision === 'approve' ? 'Reschedule disetujui!' : 'Reschedule ditolak.',
+      data: updated,
+    });
+  } catch (err) {
+    console.error('[ERROR] decideReschedule:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = {
   createBooking,
   createGuestBooking,
   getBookingNotifications,
   rescheduleBooking,
+  decideReschedule,
   getAllBookings,
   getMyBookings,
   getBookingsByUser,

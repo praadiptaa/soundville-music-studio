@@ -125,6 +125,7 @@ export const bookingService = {
    */
   updateStatus:    (id, status_booking, catatan_admin) => api.put(`/bookings/${id}`, { status_booking, catatan_admin }),
   reschedule:      (id, data)                          => api.put(`/bookings/${id}/reschedule`, data),
+  rescheduleDecision: (id, decision, note)             => api.put(`/bookings/${id}/reschedule-decision`, { decision, note }),
   cancelWithNote:  (id, catatan_cancel)                => api.put(`/bookings/${id}/cancel`, { catatan_cancel }),
 
   /**

@@ -229,6 +229,43 @@ export default function BookingHistory() {
                       <p className="font-semibold text-white">{b.nama_studio}</p>
                       <StatusBadge status={b.status_booking} />
                     </div>
+                    {String(b.catatan || '').includes('[RESCHEDULED]') && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="px-2 py-0.5 rounded bg-primary-400 text-black font-mono text-[10px] font-bold uppercase">
+                          Reschedule Diajukan
+                        </span>
+                        <button
+                          onClick={async () => {
+                            try {
+                              await bookingService.rescheduleDecision(b.id_booking, 'approve')
+                              toast.success('Reschedule disetujui!')
+                              load()
+                            } catch (err) {
+                              toast.error(err.response?.data?.message || 'Gagal menyetujui reschedule')
+                            }
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-400 text-black text-xs font-bold hover:bg-emerald-300"
+                        >
+                          Setujui Reschedule
+                        </button>
+                        <button
+                          onClick={async () => {
+                            const note = window.prompt('Masukkan note alasan penolakan reschedule:')
+                            if (!note || !note.trim()) return
+                            try {
+                              await bookingService.rescheduleDecision(b.id_booking, 'reject', note.trim())
+                              toast.success('Reschedule ditolak dengan note.')
+                              load()
+                            } catch (err) {
+                              toast.error(err.response?.data?.message || 'Gagal menolak reschedule')
+                            }
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-[#C9332B] text-white text-xs font-bold hover:bg-[#DC433B]"
+                        >
+                          Tolak Reschedule
+                        </button>
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-4 mt-1 text-sm text-gray-400">
                       <span className="flex items-center gap-1">
                         <FaCalendarAlt className="text-xs" />
