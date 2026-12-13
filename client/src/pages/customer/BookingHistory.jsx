@@ -285,6 +285,21 @@ export default function BookingHistory() {
                       </div>
                     </div>
 
+                    {/* Reschedule rejection note */}
+                    {String(b.catatan || '').includes('[RESCHEDULE DITOLAK:') && (
+                      <div className="mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
+                        <div className="flex gap-2 items-start">
+                          <FaInfoCircle className="text-red-500 text-sm flex-shrink-0 mt-0.5" />
+                          <div>
+                            <p className="text-xs font-semibold text-red-400 mb-1">Reschedule Ditolak</p>
+                            <p className="text-sm text-red-300">
+                              {String(b.catatan).match(/\[RESCHEDULE DITOLAK:\s*([^\]]+)\]/)?.[1] || b.catatan_admin || 'Pengajuan reschedule ditolak.'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Rejection note */}
                     {b.status_booking === 'rejected' && b.catatan_admin && (
                       <div className="mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
