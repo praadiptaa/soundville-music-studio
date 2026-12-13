@@ -59,7 +59,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Sidebar Rail */}
       <aside
-        className={`fixed lg:sticky lg:top-0 lg:h-screen top-0 bottom-0 left-0 z-50 w-[260px] shrink-0 bg-dark-800/95 backdrop-blur-xl border-r border-white/[0.06] flex flex-col safe-top safe-bottom transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed lg:sticky lg:top-0 lg:h-screen top-0 bottom-0 left-0 z-50 w-[260px] shrink-0 bg-[#14141e] border-r-2 border-white/15 flex flex-col safe-top safe-bottom transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -104,10 +104,10 @@ export default function Sidebar({ isOpen, onClose }) {
                       end={item.end}
                       onClick={onClose}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-medium transition-all duration-150 ${
+                        `flex items-center gap-3 px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-semibold transition-all duration-150 ${
                           isActive
-                            ? 'bg-primary-400 text-dark-900 font-semibold shadow-[0_2px_16px_rgba(200,255,0,0.18)]'
-                            : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05]'
+                            ? 'bg-primary-400 text-black border-2 border-black shadow-[3px_3px_0_#000] -translate-x-0.5'
+                            : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border-2 border-transparent'
                         }`
                       }
                     >

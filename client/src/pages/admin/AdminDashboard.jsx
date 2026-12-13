@@ -16,10 +16,10 @@ function MetricCard({ icon, label, value, tag, onClick, accent = false }) {
   return (
     <button
       onClick={onClick}
-      className={`text-left rounded-2xl p-5 border transition-all duration-200 group flex flex-col justify-between min-h-[132px] ${
+      className={`text-left rounded-2xl p-5 border-2 transition-all duration-150 group flex flex-col justify-between min-h-[132px] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${
         accent
-          ? 'bg-primary-400 border-primary-400 text-dark-900 hover:bg-primary-300'
-          : 'bg-dark-800/80 border-white/[0.07] text-white hover:border-white/[0.16] hover:-translate-y-0.5'
+          ? 'bg-primary-400 bg-halftone-dark border-black text-black shadow-[5px_5px_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#FF3B6B]'
+          : 'bg-[#16161f] border-white/20 text-white shadow-[4px_4px_0_#000] hover:border-primary-400 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C8FF00]'
       }`}
     >
       <div className="flex items-center justify-between w-full">
@@ -245,10 +245,12 @@ export default function AdminDashboard() {
                   className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.025] border border-white/[0.06]"
                 >
                   <span
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center font-comic text-sm border-2 border-black shadow-[2px_2px_0_#000] shrink-0 ${
                       i === 0
-                        ? 'bg-primary-400 text-dark-900'
-                        : 'bg-white/[0.05] text-zinc-400'
+                        ? 'bg-primary-400 text-black'
+                        : i === 1
+                        ? 'bg-[#00E5FF] text-black'
+                        : 'bg-[#FFD600] text-black'
                     }`}
                   >
                     {String(i + 1).padStart(2, '0')}

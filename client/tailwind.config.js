@@ -41,7 +41,17 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        comic: ['"Bangers"', '"Space Grotesk"', 'cursive'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      boxShadow: {
+        'comic-sm': '3px 3px 0px #000000',
+        'comic': '4px 4px 0px #000000',
+        'comic-lg': '6px 6px 0px #000000',
+        'comic-lime': '4px 4px 0px #C8FF00',
+        'comic-lime-lg': '6px 6px 0px #C8FF00',
+        'comic-pink': '4px 4px 0px #FF3B6B',
+        'comic-cyan': '4px 4px 0px #00E5FF',
       },
       keyframes: {
         'pulse-glow': {

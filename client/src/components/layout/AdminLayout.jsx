@@ -119,7 +119,7 @@ export default function AdminLayout({ children, title }) {
 
       <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
         {/* Sticky Translucent Command Header */}
-        <header className="sticky top-0 z-30 h-16 bg-dark-900/75 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 safe-top">
+        <header className="sticky top-0 z-30 h-16 bg-[#101016]/95 backdrop-blur-md border-b-2 border-white/15 shadow-[0_3px_0_#000] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 safe-top">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -133,9 +133,8 @@ export default function AdminLayout({ children, title }) {
                 <h1 className="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">
                   {title || 'Console'}
                 </h1>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-400/10 border border-primary-400/20 font-mono text-[10px] uppercase tracking-wider text-primary-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-                  Live
+                <span className="hidden sm:inline-flex comic-sticker bg-primary-400 text-black text-xs -rotate-2 py-0.5 px-2.5">
+                  LIVE!
                 </span>
               </div>
             </div>
@@ -144,7 +143,7 @@ export default function AdminLayout({ children, title }) {
           {/* Global Command Palette Trigger (MacBook Cmd+K feel) */}
           <button
             onClick={() => setCmdOpen(true)}
-            className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-zinc-400 hover:text-zinc-200 text-xs transition-all shrink-0"
+            className="flex items-center gap-2.5 h-9 px-3 sm:px-3.5 rounded-xl bg-[#1a1a24] hover:bg-primary-400 hover:text-black border-2 border-white/20 hover:border-black shadow-[2px_2px_0_#000] text-zinc-300 text-xs font-semibold transition-all shrink-0 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             <FaSearch className="text-[11px]" />
             <span className="hidden sm:inline">Cari fitur...</span>

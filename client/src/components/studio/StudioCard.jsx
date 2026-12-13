@@ -29,15 +29,15 @@ export default function StudioCard({ studio }) {
           </div>
         )}
 
-        {/* Status pill */}
+        {/* Status sticker */}
         <span
-          className={`absolute top-3 left-3 px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider backdrop-blur-md border ${
+          className={`absolute top-3 left-3 comic-sticker text-sm -rotate-3 ${
             isActive
-              ? 'bg-dark-900/75 text-primary-400 border-primary-400/30'
-              : 'bg-dark-900/75 text-accent-400 border-accent-500/30'
+              ? 'bg-primary-400 text-black'
+              : 'bg-[#FF3B6B] text-white'
           }`}
         >
-          {isActive ? '● Available' : '○ Unavailable'}
+          {isActive ? 'AVAILABLE!' : 'FULL!'}
         </span>
       </div>
 

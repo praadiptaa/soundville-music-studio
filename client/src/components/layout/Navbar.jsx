@@ -43,10 +43,10 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 z-50 safe-top transition-all duration-300 ${
+      className={`sticky top-0 z-50 safe-top transition-all duration-200 ${
         scrolled
-          ? 'bg-dark-900/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)]'
-          : 'bg-dark-900/40 backdrop-blur-md border-b border-white/[0.04]'
+          ? 'bg-[#101016]/95 backdrop-blur-md border-b-2 border-primary-400 shadow-[0_4px_0_#000]'
+          : 'bg-[#101016]/85 backdrop-blur-md border-b-2 border-white/15'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
